@@ -3,553 +3,874 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AVENZO | Global Trade Marketplace</title>
-<meta name="description" content="AVENZO global B2B marketplace for products, suppliers and international trade.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102c4b">
+<meta name="description" content="AVENZO — International product discovery and B2B marketplace.">
+<title>AVENZO | Global Marketplace</title>
+
 <style>
-:root{--navy:#10213c;--blue:#2259d6;--gold:#f3b72f;--bg:#f4f6fa;--ink:#17253c;--muted:#69778c;--line:#e0e6ef;--green:#168454;--red:#c63737}
+:root{
+  --navy:#102c4b;
+  --blue:#1769aa;
+  --gold:#f5b942;
+  --bg:#f3f6fa;
+  --white:#fff;
+  --text:#1c2c3e;
+  --muted:#69788a;
+  --border:#e1e8f0;
+  --green:#13845b;
+  --red:#c0392b;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--text);
+  background:var(--bg);
+}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-a{text-decoration:none;color:inherit}
-.top{background:#0b1629;color:#dce5f7;text-align:center;padding:9px;font-size:12px;letter-spacing:.5px}
-header{background:white;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px #0a1c3710}
-.head{max-width:1300px;margin:auto;padding:14px 22px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
-.brand{font-size:27px;font-weight:900;letter-spacing:2px;color:var(--navy);white-space:nowrap}
-.brand span{color:var(--blue)}
-.brand small{display:block;font-size:8px;letter-spacing:3px;color:#78849a;margin-top:3px}
-.search{display:flex;flex:1;min-width:220px}
-.search input{flex:1;min-width:0;padding:12px;border:2px solid var(--blue);border-radius:7px 0 0 7px;outline:0}
-.search button{background:var(--blue);color:white;border-radius:0 7px 7px 0;padding:0 22px;font-weight:bold}
-.btn{border:0;border-radius:7px;padding:11px 15px;font-weight:bold;display:inline-flex;justify-content:center;align-items:center;gap:6px}
-.blue{background:var(--blue);color:white}
-.gold{background:var(--gold);color:#1b2a40}
-.light{background:#eaf0ff;color:var(--blue)}
-.dark{background:var(--navy);color:white}
-.red{background:#fff0f0;color:var(--red)}
-.small{font-size:12px;padding:8px 10px}
-.nav{max-width:1300px;margin:auto;padding:0 20px 12px;display:flex;gap:7px;overflow:auto}
-.nav button{background:transparent;color:#42516a;padding:10px 13px;border-radius:6px;white-space:nowrap;border:0}
-.nav button:hover,.nav button.active{background:#eaf0ff;color:var(--blue)}
-.wrap{max-width:1300px;margin:24px auto;padding:0 20px}
-.page.hidden,.hidden{display:none!important}
-.hero{background:linear-gradient(115deg,#0d1a30,#173d82 65%,#2865df);border-radius:16px;color:white;padding:45px 38px;display:grid;grid-template-columns:1.4fr .6fr;gap:25px;align-items:center;overflow:hidden}
-.hero .eyebrow{font-size:12px;letter-spacing:2.5px;font-weight:bold;color:#ffd36d}
-.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.08;margin:15px 0}
-.hero p{color:#d9e5ff;line-height:1.8;max-width:660px}
-.heroart{text-align:center;font-size:105px;filter:drop-shadow(0 10px 20px #0004)}
-.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:28px 0 15px}
-.sectionhead h2{font-size:23px;margin:0}
-.muted{color:var(--muted);font-size:13px;line-height:1.7}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
-.stat,.panel,.feature{background:white;border:1px solid var(--line);border-radius:12px;padding:18px}
-.stat strong{display:block;font-size:23px;margin-top:7px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.product{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0;transition:.2s}
-.product:hover{transform:translateY(-3px);box-shadow:0 9px 24px #10213c12}
-.photo{height:190px;background:#e9eef7;display:flex;align-items:center;justify-content:center;font-size:45px;color:#8290a5;overflow:hidden}
-.photo img{width:100%;height:100%;object-fit:cover}
-.pbody{padding:13px}
-.pbody h3{font-size:16px;line-height:1.4;margin:8px 0;overflow-wrap:anywhere}
-.price{font-size:20px;color:var(--blue);font-weight:800;margin:8px 0}
-.tag{display:inline-block;border-radius:20px;background:#edf2ff;color:#3155b6;padding:5px 8px;font-size:11px}
-.meta{font-size:12px;color:var(--muted);line-height:1.8;overflow-wrap:anywhere}
-.pbody .btn{width:100%;margin-top:10px}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chips button{background:white;border:1px solid var(--line);padding:9px 12px;border-radius:22px}
-.chips button:hover{background:#eaf0ff;color:var(--blue)}
-.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.field{display:flex;flex-direction:column;gap:7px;min-width:0}
-.field.full{grid-column:1/-1}
-.field label{font-size:13px;font-weight:bold}
-.field input,.field select,.field textarea{width:100%;min-width:0;border:1px solid #cbd5e4;border-radius:7px;padding:12px;background:white}
+button:disabled{opacity:.55;cursor:not-allowed}
+a{color:inherit}
+.topbar{
+  background:#0b2038;color:#fff;text-align:center;
+  padding:9px 14px;font-size:12px;letter-spacing:.5px
+}
+header{
+  background:var(--navy);color:white;padding:17px 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:18px;flex-wrap:wrap
+}
+.logo{font-size:29px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--gold)}
+.tagline{font-size:11px;color:#d1deeb;margin-top:5px;letter-spacing:1px}
+.header-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.btn{
+  border:0;border-radius:8px;padding:11px 15px;font-weight:700;
+  background:var(--blue);color:white
+}
+.btn:hover{filter:brightness(1.08)}
+.btn-gold{background:var(--gold);color:#172a3b}
+.btn-outline{background:transparent;border:1px solid #b9c9d9;color:inherit}
+.btn-danger{background:#b93832;color:white}
+.btn-small{padding:7px 10px;font-size:12px}
+.hero{
+  color:white;padding:55px 6%;
+  background:linear-gradient(115deg,rgba(8,29,52,.98),rgba(18,83,131,.91)),
+  url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=85") center/cover;
+}
+.hero-inner{max-width:1150px;margin:auto}
+.hero h1{font-size:clamp(32px,5vw,53px);line-height:1.12;max-width:720px;margin:0 0 18px}
+.hero h1 span{color:var(--gold)}
+.hero p{line-height:1.7;color:#e0e9f2;max-width:680px}
+.searchbar{
+  display:flex;gap:8px;background:white;border-radius:11px;
+  padding:7px;max-width:780px;margin-top:25px
+}
+.searchbar input{flex:1;min-width:0;border:0;padding:12px;outline:none;color:#172a3b}
+main{max-width:1250px;margin:auto;padding:25px 18px 50px}
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:13px;
+  margin-bottom:25px
+}
+.stat{
+  background:white;border:1px solid var(--border);border-radius:12px;
+  padding:18px;text-align:center
+}
+.stat strong{display:block;font-size:23px;color:var(--blue);margin-bottom:5px}
+.stat span{font-size:12px;color:var(--muted)}
+.section{
+  background:white;border:1px solid var(--border);border-radius:13px;
+  padding:22px;margin-bottom:23px
+}
+.section-head{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;flex-wrap:wrap;margin-bottom:18px
+}
+h2{font-size:22px;margin:0}
+h3{margin:0 0 13px}
+.muted{color:var(--muted);font-size:13px;line-height:1.6}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}
+.filters input,.filters select{
+  border:1px solid var(--border);border-radius:8px;padding:11px;
+  background:white;min-width:150px;flex:1
+}
+.grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px
+}
+.product{
+  border:1px solid var(--border);border-radius:11px;overflow:hidden;
+  background:white;display:flex;flex-direction:column;min-width:0
+}
+.product img{width:100%;height:180px;object-fit:cover;background:#edf2f7}
+.product-body{padding:13px;display:flex;flex-direction:column;gap:9px;flex:1}
+.product h3{font-size:16px;line-height:1.4;margin:0}
+.price{font-size:19px;font-weight:800;color:var(--blue)}
+.pill{
+  display:inline-block;padding:5px 8px;border-radius:20px;
+  background:#eaf3fc;color:#1a5e94;font-size:11px;font-weight:700
+}
+.product-desc{font-size:13px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
+.product-footer{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}
+.product-footer .btn{flex:1}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{font-size:13px;font-weight:700}
+.field input,.field select,.field textarea{
+  width:100%;border:1px solid #d7e0ea;border-radius:8px;
+  padding:12px;background:white;color:var(--text)
+}
 .field textarea{min-height:100px;resize:vertical}
-.field input:focus,.field textarea:focus,.field select:focus{outline:2px solid #d8e3ff;border-color:var(--blue)}
-.notice{padding:13px;border-radius:8px;background:#fff5dc;color:#785816;font-size:13px;line-height:1.7}
-.success{background:#e5f8ed;color:#166741}
-.error{background:#fff0f0;color:#a72c2c}
-.empty{padding:32px;text-align:center;border:1px dashed #c9d4e4;border-radius:12px;background:white;color:var(--muted);grid-column:1/-1}
-.featuregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.feature .emoji{font-size:30px}
-.feature h3{margin-bottom:7px}
-.tablewrap{overflow-x:auto}
-table{width:100%;min-width:640px;border-collapse:collapse}
-th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}
-th{background:#f5f7fb}
-.status{display:inline-block;padding:5px 8px;border-radius:5px;background:#fff1d1;color:#805b0a;font-size:11px}
-.status.approved{background:#e4f7eb;color:#146a42}
-.status.rejected{background:#fff0f0;color:#ae2929}
-.actions{display:flex;gap:6px;flex-wrap:wrap}
-footer{background:#0b1629;color:#d5e0f4;margin-top:45px;padding:35px 20px}
-.foot{max-width:1300px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}
-footer p,footer a{font-size:13px;color:#aebed8;line-height:1.9}
-footer h3{color:white}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#10213c;color:white;padding:13px 18px;border-radius:9px;z-index:100;max-width:92%;box-shadow:0 6px 25px #0003}
-@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{grid-template-columns:1fr}.heroart{display:none}}
-@media(max-width:620px){.head{gap:12px;padding:13px}.brand{font-size:23px}.search{order:3;flex-basis:100%}.wrap{padding:0 12px}.hero{padding:28px 20px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.photo{height:140px}.pbody{padding:9px}.pbody h3{font-size:14px}.price{font-size:17px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.stats{grid-template-columns:repeat(2,1fr)}.featuregrid,.foot{grid-template-columns:1fr}}
+.full{grid-column:1/-1}
+.notice{
+  padding:12px;border-radius:8px;background:#edf5ff;color:#244d76;
+  font-size:13px;line-height:1.6;margin-bottom:14px
+}
+.message{font-size:13px;line-height:1.6;margin:10px 0;overflow-wrap:anywhere}
+.message.error{color:var(--red)}
+.message.success{color:var(--green)}
+.hidden{display:none!important}
+.empty{
+  text-align:center;padding:32px 10px;color:var(--muted);
+  border:1px dashed var(--border);border-radius:10px
+}
+.owner-badge{font-size:11px;background:#e5f7ed;color:#176a45;border-radius:20px;padding:6px 9px}
+footer{background:#0b2038;color:white;padding:30px 6%;text-align:center}
+footer p{font-size:12px;color:#cfdae6;line-height:1.8}
+footer a{color:var(--gold)}
+hr{border:0;border-top:1px solid var(--border);margin:18px 0}
+@media(max-width:950px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){
+  header{padding:15px 4%}.logo{font-size:25px}
+  .hero{padding:40px 5%}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .product img{height:145px}
+  .section{padding:15px}
+  .form-grid{grid-template-columns:1fr}
+  .full{grid-column:auto}
+  .stats{gap:7px}
+  .stat{padding:13px 5px}
+  .stat strong{font-size:19px}
+  .stat span{font-size:10px}
+}
+@media(max-width:390px){
+  .grid{grid-template-columns:1fr}
+  .product img{height:200px}
+  .searchbar{flex-wrap:wrap}
+  .searchbar input{flex-basis:100%}
+}
 </style>
 </head>
+
 <body>
-<div class="top">🌍 AVENZO GLOBAL TRADE · CONNECTING BUYERS AND SELLERS WORLDWIDE</div>
+<div class="topbar">
+  AVENZO GLOBAL MARKETPLACE · DISCOVER PRODUCTS · CONNECT WITH SUPPLIERS
+</div>
+
 <header>
-  <div class="head">
-    <a href="#" class="brand" onclick="showPage('home');return false">AVEN<span>ZO</span><small>GLOBAL TRADE NETWORK</small></a>
-    <form id="searchForm" class="search">
-      <input id="searchInput" placeholder="Search products, suppliers, categories..." aria-label="Search products">
-      <button>Search</button>
-    </form>
-    <button class="btn light" id="accountButton" onclick="showPage('account')">Login / Join</button>
+  <div>
+    <div class="logo">AVEN<span>ZO</span></div>
+    <div class="tagline">YOUR GATEWAY TO GLOBAL TRADE</div>
   </div>
-  <nav class="nav">
-    <button data-page="home" class="active" onclick="showPage('home')">Home</button>
-    <button data-page="products" onclick="showPage('products')">Products</button>
-    <button data-page="sell" onclick="showPage('sell')">List a Product</button>
-    <button data-page="countries" onclick="showPage('countries')">Countries</button>
-    <button data-page="account" onclick="showPage('account')">My Account</button>
-    <button data-page="owner" onclick="showPage('owner')">Owner & Team</button>
-    <button data-page="about" onclick="showPage('about')">About AVENZO</button>
-  </nav>
+  <div class="header-actions">
+    <button class="btn btn-outline" id="loginTop">Sign in</button>
+    <button class="btn btn-gold" id="listTop">List a Product</button>
+  </div>
 </header>
 
-<main class="wrap">
-<section id="page-home" class="page">
-  <div class="hero">
-    <div>
-      <div class="eyebrow">YOUR GATEWAY TO GLOBAL TRADE</div>
-      <h1>Trade beyond<br>every border.</h1>
-      <p>Discover products, present your business and connect with potential buyers. AVENZO brings global product discovery into one marketplace.</p>
-      <div class="hero-actions">
-        <button class="btn gold" onclick="showPage('products')">Explore Products →</button>
-        <button class="btn" style="background:white;color:#17366e" onclick="showPage('sell')">List Your Product</button>
+<section class="hero">
+  <div class="hero-inner">
+    <h1>Discover Products.<br><span>Connect Globally.</span></h1>
+    <p>
+      Explore products from different categories and countries.
+      Find suppliers, compare prices and contact businesses directly.
+    </p>
+    <div class="searchbar">
+      <input id="heroSearch" placeholder="Search products, categories or suppliers...">
+      <button class="btn btn-gold" id="heroSearchBtn">Search Products</button>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="stats">
+    <div class="stat"><strong id="productCount">0</strong><span>Published Products</span></div>
+    <div class="stat"><strong>Global</strong><span>Product Discovery</span></div>
+    <div class="stat"><strong>Direct</strong><span>Supplier Contact</span></div>
+  </div>
+
+  <section class="section" id="authSection">
+    <div class="section-head">
+      <h2>Account Access</h2>
+      <span class="muted">Owner-only product management</span>
+    </div>
+    <div class="notice">
+      Public visitors can browse published products. Only the authorised
+      AVENZO owner account can add, edit or delete listings.
+    </div>
+    <div id="signedIn" class="hidden">
+      <p id="accountLine"></p>
+      <div id="ownerState" class="message"></div>
+      <button class="btn btn-outline" id="signOutBtn">Sign out</button>
+    </div>
+    <div id="signedOut">
+      <div class="form-grid">
+        <div class="field">
+          <label for="authEmail">Email address</label>
+          <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="authPassword">Password</label>
+          <input id="authPassword" type="password" autocomplete="current-password" placeholder="Your password">
+        </div>
+      </div>
+      <div class="header-actions" style="margin-top:13px">
+        <button class="btn" id="loginBtn">Sign in</button>
+        <button class="btn btn-outline" id="registerBtn">Create account</button>
+        <button class="btn btn-gold" id="googleBtn">Continue with Google</button>
       </div>
     </div>
-    <div class="heroart">🌐<br>📦</div>
-  </div>
-  <div class="stats">
-    <div class="stat"><span class="muted">Approved products</span><strong id="totalProducts">0</strong></div>
-    <div class="stat"><span class="muted">Trade categories</span><strong>7+</strong></div>
-    <div class="stat"><span class="muted">Countries</span><strong>Worldwide</strong></div>
-    <div class="stat"><span class="muted">Account</span><strong id="accountStatus" style="font-size:17px">Guest</strong></div>
-  </div>
-  <div class="sectionhead"><h2>Explore categories</h2></div>
-  <div class="chips" id="categoryChips"></div>
-  <div class="sectionhead"><h2>Featured products</h2><button class="btn light small" onclick="showPage('products')">View all →</button></div>
-  <div id="featuredGrid" class="grid"></div>
-  <div class="sectionhead"><h2>Built for global business</h2></div>
-  <div class="featuregrid">
-    <div class="feature"><div class="emoji">🌍</div><h3>International discovery</h3><p class="muted">Browse approved products by category and country.</p></div>
-    <div class="feature"><div class="emoji">🏢</div><h3>Seller team workflow</h3><p class="muted">Authorized staff can submit listings for owner review.</p></div>
-    <div class="feature"><div class="emoji">🔐</div><h3>Firebase authentication</h3><p class="muted">Sign-in and database permissions are managed through Firebase.</p></div>
-  </div>
-</section>
+    <div id="authMessage" class="message" aria-live="polite"></div>
+  </section>
 
-<section id="page-products" class="page hidden">
-  <div class="sectionhead"><h2>International product directory</h2><span id="productCount" class="muted"></span></div>
-  <div class="panel">
-    <div class="formgrid">
-      <div class="field"><label>Category</label><select id="categoryFilter"><option>All</option><option>Electronics</option><option>Fashion</option><option>Home & Living</option><option>Food & Agriculture</option><option>Beauty & Personal Care</option><option>Machinery</option><option>Other</option></select></div>
-      <div class="field"><label>Country</label><select id="countryFilter"></select></div>
+  <section class="section hidden" id="listingSection">
+    <div class="section-head">
+      <h2 id="listingHeading">List a Product</h2>
+      <span class="owner-badge">OWNER ACCESS</span>
     </div>
-  </div>
-  <div id="productsGrid" class="grid"></div>
-</section>
-
-<section id="page-sell" class="page hidden">
-  <div class="sectionhead"><h2>List your product</h2></div>
-  <div class="notice">Only the owner and authorized team members can submit products. All new listings require owner approval before appearing publicly. This version uses image URLs, not file uploads.</div>
-  <div class="panel">
-    <form id="productForm" class="formgrid">
-      <div class="field"><label>Product name *</label><input id="pName" maxlength="120" required placeholder="e.g. Premium natural honey"></div>
-      <div class="field"><label>Category *</label><select id="pCategory" required><option value="">Select category</option><option>Electronics</option><option>Fashion</option><option>Home & Living</option><option>Food & Agriculture</option><option>Beauty & Personal Care</option><option>Machinery</option><option>Other</option></select></div>
-      <div class="field"><label>Price per unit *</label><input id="pPrice" type="number" min="0.01" step="0.01" required placeholder="25"></div>
-      <div class="field"><label>Currency *</label><select id="pCurrency"><option>USD</option><option>PKR</option><option>GBP</option><option>EUR</option><option>CNY</option><option>AED</option><option>SAR</option><option>CAD</option><option>AUD</option></select></div>
-      <div class="field"><label>Available quantity *</label><input id="pQuantity" type="number" min="1" step="1" required placeholder="100"></div>
-      <div class="field"><label>Minimum order quantity</label><input id="pMOQ" type="number" min="1" step="1" value="1"></div>
-      <div class="field"><label>Country *</label><select id="pCountry" required></select></div>
-      <div class="field"><label>City *</label><input id="pCity" maxlength="80" required placeholder="e.g. Swat"></div>
-      <div class="field full"><label>Product image URL *</label><input id="pImage" type="url" required placeholder="https://your-image-host.com/product.jpg"><span class="muted">Use a direct image URL ending in an image format when possible. Do not use a private or login-only link.</span></div>
-      <div class="field full"><label>Description *</label><textarea id="pDescription" maxlength="2500" required placeholder="Product specifications, material, quality, packaging and delivery terms..."></textarea></div>
-      <div class="field"><label>Seller / business name</label><input id="pBusiness" maxlength="120" placeholder="Your business name"></div>
-      <div class="field"><label>Seller WhatsApp (optional)</label><input id="pWhatsApp" placeholder="e.g. +923001234567"></div>
-      <div class="field full"><button class="btn blue" id="submitProduct" type="submit">Submit for owner approval</button></div>
+    <p class="muted">Enter accurate product information. Use a publicly accessible image URL.</p>
+    <div id="listingMessage" class="message" aria-live="polite"></div>
+    <form id="productForm">
+      <input type="hidden" id="editId">
+      <div class="form-grid">
+        <div class="field">
+          <label for="pName">Product name *</label>
+          <input id="pName" required maxlength="120" placeholder="e.g. Natural Honey">
+        </div>
+        <div class="field">
+          <label for="pCategory">Category *</label>
+          <select id="pCategory" required>
+            <option value="">Choose category</option>
+            <option>Food & Agriculture</option>
+            <option>Clothing & Fashion</option>
+            <option>Electronics</option>
+            <option>Home & Kitchen</option>
+            <option>Beauty & Personal Care</option>
+            <option>Machinery & Tools</option>
+            <option>Industrial Supplies</option>
+            <option>Packaging</option>
+            <option>Sports & Outdoors</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="pPrice">Price *</label>
+          <input id="pPrice" type="number" required min="0" step="0.01" placeholder="e.g. 25">
+        </div>
+        <div class="field">
+          <label for="pCurrency">Currency *</label>
+          <select id="pCurrency" required>
+            <option value="USD">USD — US Dollar</option>
+            <option value="PKR">PKR — Pakistani Rupee</option>
+            <option value="GBP">GBP — British Pound</option>
+            <option value="EUR">EUR — Euro</option>
+            <option value="AED">AED — UAE Dirham</option>
+            <option value="SAR">SAR — Saudi Riyal</option>
+            <option value="CNY">CNY — Chinese Yuan</option>
+            <option value="CAD">CAD — Canadian Dollar</option>
+            <option value="AUD">AUD — Australian Dollar</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="pQuantity">Available quantity</label>
+          <input id="pQuantity" maxlength="60" placeholder="e.g. 500 pieces">
+        </div>
+        <div class="field">
+          <label for="pMoq">Minimum order quantity</label>
+          <input id="pMoq" maxlength="60" placeholder="e.g. 10 pieces">
+        </div>
+        <div class="field">
+          <label for="pCountry">Country *</label>
+          <select id="pCountry" required>
+            <option value="">Choose country</option>
+            <option>Pakistan</option><option>China</option><option>United Kingdom</option>
+            <option>United States</option><option>Canada</option><option>Australia</option>
+            <option>United Arab Emirates</option><option>Saudi Arabia</option>
+            <option>India</option><option>Turkey</option><option>Germany</option>
+            <option>France</option><option>Italy</option><option>Japan</option>
+            <option>South Korea</option><option>Malaysia</option><option>Indonesia</option>
+            <option>Bangladesh</option><option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="pCity">City</label>
+          <input id="pCity" maxlength="80" placeholder="e.g. Swat">
+        </div>
+        <div class="field full">
+          <label for="pImage">Product image URL *</label>
+          <input id="pImage" type="url" required placeholder="https://example.com/product.jpg">
+          <span class="muted">Use a direct HTTPS image link that you own or have permission to use.</span>
+        </div>
+        <div class="field">
+          <label for="pBusiness">Business / supplier name</label>
+          <input id="pBusiness" maxlength="120" placeholder="Your business name">
+        </div>
+        <div class="field">
+          <label for="pWhatsApp">Supplier WhatsApp (international format)</label>
+          <input id="pWhatsApp" type="tel" maxlength="20" placeholder="923001234567">
+        </div>
+        <div class="field full">
+          <label for="pDescription">Product description *</label>
+          <textarea id="pDescription" required maxlength="3000" placeholder="Describe quality, specifications, packaging and other product details..."></textarea>
+        </div>
+      </div>
+      <div class="header-actions" style="margin-top:17px">
+        <button class="btn btn-gold" id="saveProductBtn" type="submit">Publish Product</button>
+        <button class="btn btn-outline hidden" id="cancelEditBtn" type="button">Cancel Edit</button>
+      </div>
     </form>
-    <p id="productMessage" class="notice hidden"></p>
-  </div>
-</section>
+  </section>
 
-<section id="page-countries" class="page hidden">
-  <div class="sectionhead"><h2>Browse by country</h2></div>
-  <p class="muted">Choose a country to filter approved listings.</p>
-  <div id="countryChips" class="chips"></div>
-  <div class="sectionhead"><h2 id="countryHeading">Products worldwide</h2></div>
-  <div id="countryGrid" class="grid"></div>
-</section>
-
-<section id="page-account" class="page hidden">
-  <div class="sectionhead"><h2>AVENZO account</h2></div>
-  <div class="panel" id="loggedOut">
-    <h3>Login or create an account</h3>
-    <p class="muted">An account is required to access private seller features.</p>
-    <form id="authForm" class="formgrid">
-      <div class="field full"><label>Email</label><input id="email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
-      <div class="field full"><label>Password</label><input id="password" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters"></div>
-      <div class="field"><button class="btn blue" type="submit">Login</button></div>
-      <div class="field"><button class="btn light" id="register" type="button">Create account</button></div>
-    </form>
-    <button id="googleLogin" class="btn dark" style="width:100%;margin-top:12px">Continue with Google</button>
-    <p class="muted">Google sign-in must be enabled in Firebase Authentication.</p>
-    <p id="authMessage" class="notice hidden"></p>
-  </div>
-  <div class="panel hidden" id="loggedIn">
-    <h3>Account information</h3>
-    <p><b>Email:</b> <span id="userEmail"></span></p>
-    <p><b>Firebase UID:</b> <span id="userUID" style="overflow-wrap:anywhere"></span></p>
-    <p id="sellerPermission" class="notice"></p>
-    <div class="actions"><button class="btn blue" onclick="showPage('sell')">List a product</button><button class="btn red" id="logout">Sign out</button></div>
-    <div class="sectionhead"><h3>My product listings</h3></div>
-    <div id="myListings"></div>
-  </div>
-</section>
-
-<section id="page-owner" class="page hidden">
-  <div class="sectionhead"><h2>Owner & team dashboard</h2></div>
-  <div class="notice">Owner access depends on the exact Firebase Authentication UID configured in this file. Do not share your owner account password.</div>
-  <div class="panel" id="ownerLocked">
-    <h3>Owner access required</h3>
-    <p class="muted">Sign in using your owner account and set the correct owner UID in the code.</p>
-    <button class="btn blue" onclick="showPage('account')">Open login</button>
-  </div>
-  <div id="ownerContent" class="hidden">
-    <div class="stats">
-      <div class="stat"><span class="muted">Pending</span><strong id="pendingTotal">0</strong></div>
-      <div class="stat"><span class="muted">Approved</span><strong id="approvedTotal">0</strong></div>
-      <div class="stat"><span class="muted">Rejected</span><strong id="rejectedTotal">0</strong></div>
-      <div class="stat"><span class="muted">Team members</span><strong id="teamTotal">0</strong></div>
+  <section class="section" id="catalogue">
+    <div class="section-head">
+      <div>
+        <h2>Explore Products</h2>
+        <p class="muted">Browse available listings and contact suppliers directly.</p>
+      </div>
+      <span class="pill" id="resultLabel">Loading products...</span>
     </div>
-    <div class="panel"><h3>Product approval queue</h3><div id="pendingTable"></div></div>
-    <div class="panel">
-      <h3>Add a team member</h3>
-      <p class="muted">Create the team member's account first. Then copy their Firebase UID from Authentication → Users and add it here.</p>
-      <form id="teamForm" class="formgrid">
-        <div class="field"><label>Team member Firebase UID *</label><input id="teamUID" required placeholder="Paste exact UID"></div>
-        <div class="field"><label>Email label (optional)</label><input id="teamEmail" type="email" placeholder="team@example.com"></div>
-        <div class="field full"><button class="btn blue" type="submit">Authorize team member</button></div>
-      </form>
-      <div id="teamTable"></div>
+    <div class="filters">
+      <input id="catalogueSearch" placeholder="Search products or suppliers...">
+      <select id="categoryFilter">
+        <option value="">All categories</option>
+        <option>Food & Agriculture</option><option>Clothing & Fashion</option>
+        <option>Electronics</option><option>Home & Kitchen</option>
+        <option>Beauty & Personal Care</option><option>Machinery & Tools</option>
+        <option>Industrial Supplies</option><option>Packaging</option>
+        <option>Sports & Outdoors</option><option>Other</option>
+      </select>
+      <select id="countryFilter">
+        <option value="">All countries</option>
+        <option>Pakistan</option><option>China</option><option>United Kingdom</option>
+        <option>United States</option><option>Canada</option><option>Australia</option>
+        <option>United Arab Emirates</option><option>Saudi Arabia</option>
+        <option>India</option><option>Turkey</option><option>Germany</option>
+        <option>France</option><option>Italy</option><option>Japan</option>
+        <option>South Korea</option><option>Malaysia</option><option>Indonesia</option>
+        <option>Bangladesh</option><option>Other</option>
+      </select>
     </div>
-    <div class="panel"><h3>All marketplace listings</h3><div id="allListings"></div></div>
-  </div>
-</section>
+    <div id="catalogueMessage" class="message" aria-live="polite"></div>
+    <div id="productGrid" class="grid"></div>
+    <div id="emptyState" class="empty hidden">No products match your search yet.</div>
+  </section>
 
-<section id="page-about" class="page hidden">
-  <div class="hero">
-    <div><div class="eyebrow">THE AVENZO VISION</div><h1>One network.<br>Global opportunity.</h1><p>A marketplace concept designed to help businesses showcase products and discover suppliers across borders.</p></div>
-    <div class="heroart">🤝🌍</div>
-  </div>
-  <div class="panel">
-    <h2>Founder</h2><h3>Mian Abdullah Gulzar</h3>
-    <p class="muted">Founder of AVENZO International Marketplace.</p>
-    <p>AVENZO aims to make product discovery and seller listing simple. Buyers should confirm product quality, supplier identity, shipping costs and payment terms before placing an order.</p>
-    <a class="btn blue" href="https://wa.me/923474573824" target="_blank" rel="noopener">Contact on WhatsApp</a>
-  </div>
-</section>
+  <section class="section hidden" id="ownerProductsSection">
+    <div class="section-head">
+      <h2>Manage My Products</h2>
+      <span class="owner-badge">OWNER ONLY</span>
+    </div>
+    <p class="muted">Edit or delete your published product listings here.</p>
+    <div id="ownerProducts" class="grid"></div>
+  </section>
 </main>
 
 <footer>
-  <div class="foot">
-    <div><div class="brand" style="color:white">AVEN<span>ZO</span><small style="color:#aebed8">GLOBAL TRADE NETWORK</small></div><p>Discover products. Connect with suppliers. Explore global trade.</p><p>Founder: Mian Abdullah Gulzar</p></div>
-    <div><h3>Marketplace</h3><p><a href="#" onclick="showPage('products');return false">Products</a><br><a href="#" onclick="showPage('sell');return false">List a product</a><br><a href="#" onclick="showPage('countries');return false">Countries</a></p></div>
-    <div><h3>Contact</h3><p>WhatsApp: 0347 4573824<br><a href="https://wa.me/923474573824" target="_blank" rel="noopener">Message AVENZO</a></p></div>
-  </div>
-  <p style="text-align:center;border-top:1px solid #26334b;margin:25px auto 0;padding-top:15px">© <span id="year"></span> AVENZO. All rights reserved.</p>
+  <div class="logo">AVEN<span>ZO</span></div>
+  <p>International Product Discovery & Supplier Connections</p>
+  <p>Founder: Mian Abdullah Gulzar</p>
+  <p>For general enquiries: <a href="https://wa.me/923474573824" target="_blank" rel="noopener">Contact AVENZO on WhatsApp</a></p>
+  <p>AVENZO is a product discovery platform. Verify suppliers, product quality, shipping and payment terms before making a purchase.</p>
 </footer>
-<div id="toast" class="toast hidden"></div>
 
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import {
- getAuth,onAuthStateChanged,createUserWithEmailAndPassword,
- signInWithEmailAndPassword,GoogleAuthProvider,signInWithPopup,signOut
+  getAuth, onAuthStateChanged, signInWithEmailAndPassword,
+  createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup,
+  signOut
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 import {
- getFirestore,collection,doc,getDoc,getDocs,addDoc,setDoc,
- updateDoc,deleteDoc,query,where,serverTimestamp
+  getFirestore, collection, addDoc, getDocs, doc, updateDoc,
+  deleteDoc, query, where, orderBy, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
-/* Your AVENZO Firebase project */
-const firebaseConfig={
- apiKey:"AIzaSyDq0puWl2VBWe3JsfruT4WB4vhSs7xPmEA",
- authDomain:"avenzo-daf59.firebaseapp.com",
- projectId:"avenzo-daf59",
- storageBucket:"avenzo-daf59.firebasestorage.app",
- messagingSenderId:"181832116983",
- appId:"1:181832116983:web:e66851f5ebd7fb95ba41f2",
- measurementId:"G-06R0Z63N5X"
+/* AVENZO Firebase project */
+const firebaseConfig = {
+  apiKey: "AIzaSyDq0puWl2VBWe3JsfruT4WB4vhSs7xPmEA",
+  authDomain: "avenzo-daf59.firebaseapp.com",
+  projectId: "avenzo-daf59",
+  storageBucket: "avenzo-daf59.firebasestorage.app",
+  messagingSenderId: "181832116983",
+  appId: "1:181832116983:web:e66851f5ebd7fb95ba41f2",
+  measurementId: "G-06R0Z63N5X"
 };
 
-/* Replace with the owner's actual Firebase Authentication UID */
-const OWNER_UID="REPLACE_WITH_YOUR_OWNER_UID";
+/* Your supplied Owner UID */
+const OWNER_UID = "M1ImAeuKFZbGQqJYhjuuFUP46";
 
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
-const googleProvider=new GoogleAuthProvider();
-googleProvider.setCustomParameters({prompt:"select_account"});
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const googleProvider = new GoogleAuthProvider();
 
-const countries=[
-"Pakistan","United States","United Kingdom","Canada","Australia","China",
-"United Arab Emirates","Saudi Arabia","Germany","France","Italy","Spain",
-"Netherlands","Turkey","Japan","South Korea","India","Bangladesh","Malaysia",
-"Indonesia","Singapore","Thailand","Vietnam","Sri Lanka","New Zealand",
-"South Africa","Nigeria","Kenya","Brazil","Mexico","Egypt","Qatar","Oman",
-"Kuwait","Bahrain","Sweden","Norway","Switzerland","Poland","Portugal",
-"Belgium","Austria","Ireland","Greece","Philippines","Nepal","Afghanistan","Other"
-];
-const categories=["Electronics","Fashion","Home & Living","Food & Agriculture","Beauty & Personal Care","Machinery","Other"];
-let user=null,products=[],team=[];
-let toastTimer;
-const $=id=>document.getElementById(id);
-const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const owner=()=>!!user&&OWNER_UID!=="REPLACE_WITH_YOUR_OWNER_UID"&&user.uid===OWNER_UID;
+let currentUser = null;
+let products = [];
+let isOwner = false;
 
-function say(message,error=false){
- const t=$("toast");t.textContent=message;t.classList.remove("hidden");
- t.style.background=error?"#a72c2c":"#10213c";
- clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.add("hidden"),4500);
-}
-function message(id,text,type="notice"){
- const e=$(id);e.textContent=text;e.className=type;e.classList.remove("hidden");
-}
-function friendly(e){
- if(e?.code==="permission-denied")return "Access denied. Check Firestore Rules, owner UID and team authorization.";
- if(e?.code==="auth/invalid-credential")return "Email or password is incorrect.";
- if(e?.code==="auth/email-already-in-use")return "This email already has an account. Please log in.";
- if(e?.code==="auth/weak-password")return "Choose a stronger password of at least 6 characters.";
- if(e?.code==="auth/unauthorized-domain")return "Add your website domain under Firebase Authentication → Settings → Authorized domains.";
- if(e?.code==="auth/popup-closed-by-user")return "Google login was cancelled.";
- return e?.message||"Something went wrong. Please check Firebase settings.";
-}
-function populate(){
- $("year").textContent=new Date().getFullYear();
- const countryOptions=countries.map(c=>`<option>${esc(c)}</option>`).join("");
- $("pCountry").innerHTML='<option value="">Choose country</option>'+countryOptions;
- $("countryFilter").innerHTML='<option>All</option>'+countryOptions;
- $("categoryChips").innerHTML=categories.map(c=>`<button onclick="filterCategory('${esc(c)}')">${esc(c)}</button>`).join("");
- $("countryChips").innerHTML=countries.slice(0,30).map(c=>`<button onclick="filterCountry('${esc(c)}')">${esc(c)}</button>`).join("");
-}
-function money(p){
- try{return new Intl.NumberFormat("en-US",{style:"currency",currency:p.currency||"USD",maximumFractionDigits:2}).format(Number(p.price)||0)}
- catch{return `${esc(p.currency||"USD")} ${Number(p.price)||0}`}
-}
-function card(p){
- const image=typeof p.imageUrl==="string"&&/^https?:\/\//i.test(p.imageUrl)?p.imageUrl:"";
- return `<article class="product">
- <div class="photo">${image?`<img src="${esc(image)}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','📦')">`:"📦"}</div>
- <div class="pbody"><span class="tag">${esc(p.category||"Other")}</span>
- <h3>${esc(p.name)}</h3><div class="price">${money(p)} <span class="muted">/ unit</span></div>
- <div class="meta">📍 ${esc(p.city)}, ${esc(p.country)}<br>📦 Quantity: ${esc(p.quantity??"—")}<br>Minimum order: ${esc(p.moq??1)}</div>
- <p class="meta">${esc((p.description||"").slice(0,115))}${(p.description||"").length>115?"…":""}</p>
- <button class="btn blue small" onclick="contactSeller('${esc(p.id)}')">Contact Supplier</button></div></article>`;
-}
-function draw(id,list,empty="No approved products found yet."){
- $(id).innerHTML=list.length?list.map(card).join(""):`<div class="empty">${esc(empty)}</div>`;
-}
-function visibleProducts(){
- const term=$("searchInput").value.trim().toLowerCase();
- const cat=$("categoryFilter").value||"All";
- const country=$("countryFilter").value||"All";
- return products.filter(p=>p.status==="approved"&&
- (cat==="All"||p.category===cat)&&(country==="All"||p.country===country)&&
- (!term||[p.name,p.category,p.country,p.city,p.description,p.businessName].some(x=>String(x||"").toLowerCase().includes(term))));
-}
-function render(){
- const list=visibleProducts();
- draw("productsGrid",list);
- draw("featuredGrid",list.slice(0,8),"No approved products yet. Authorized sellers can submit products for review.");
- draw("countryGrid",list);
- $("productCount").textContent=`${list.length} product(s)`;
- $("totalProducts").textContent=products.filter(p=>p.status==="approved").length;
- $("countryHeading").textContent=$("countryFilter").value==="All"?"Products worldwide":`Products from ${$("countryFilter").value}`;
-}
-window.showPage=page=>{
- document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));
- $("page-"+page)?.classList.remove("hidden");
- document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
- if(page==="owner")loadOwner();
- if(page==="account"&&user)loadMine();
- window.scrollTo({top:0,behavior:"smooth"});
-};
-window.filterCategory=c=>{$("categoryFilter").value=c;showPage("products");render()};
-window.filterCountry=c=>{$("countryFilter").value=c;showPage("products");render()};
-window.contactSeller=id=>{
- const p=products.find(x=>x.id===id);
- if(!p)return say("Product not found.",true);
- const number=String(p.sellerWhatsApp||"").replace(/\D/g,"");
- const messageText=`Hello, I found "${p.name}" on AVENZO. Please share the price, availability and shipping details.`;
- if(number.length>=8)window.open("https://wa.me/"+number+"?text="+encodeURIComponent(messageText),"_blank","noopener");
- else window.open("https://wa.me/923474573824?text="+encodeURIComponent(messageText),"_blank","noopener");
-};
-$("searchForm").addEventListener("submit",e=>{e.preventDefault();showPage("products");render()});
-$("categoryFilter").addEventListener("change",render);
-$("countryFilter").addEventListener("change",render);
+const $ = id => document.getElementById(id);
 
-async function loadPublic(){
- try{
-  const s=await getDocs(query(collection(db,"products"),where("status","==","approved")));
-  const publicItems=s.docs.map(d=>({id:d.id,...d.data()}));
-  // Preserve the latest private listing data already loaded for this signed-in user.
-  const map=new Map(products.map(p=>[p.id,p]));
-  publicItems.forEach(p=>map.set(p.id,p));
-  products=Array.from(map.values());
-  render();
- }catch(e){console.error(e);say("Products could not load. Check Firestore Rules.",true)}
+function setMessage(id, message, type="") {
+  const el = $(id);
+  el.textContent = message;
+  el.className = "message" + (type ? " " + type : "");
 }
-async function loadMine(){
- if(!user)return;
- try{
-  const s=await getDocs(query(collection(db,"products"),where("sellerId","==",user.uid)));
-  const mine=s.docs.map(d=>({id:d.id,...d.data()}));
-  mine.forEach(p=>{const i=products.findIndex(x=>x.id===p.id);if(i>=0)products[i]=p;else products.push(p)});
-  $("myListings").innerHTML=mine.length?`<div class="tablewrap"><table><tr><th>Product</th><th>Price</th><th>Status</th></tr>${mine.map(p=>`<tr><td>${esc(p.name)}</td><td>${money(p)}</td><td><span class="status ${esc(p.status)}">${esc(p.status)}</span></td></tr>`).join("")}</table></div>`:"<p class='muted'>You have not submitted any products yet.</p>";
- }catch(e){console.error(e);$("myListings").textContent="Could not load your listings. Check database rules."}
+
+function safeText(value) {
+  return String(value ?? "");
 }
-async function canList(){
- if(!user)return false;
- if(owner())return true;
- const s=await getDoc(doc(db,"staff",user.uid));
- return s.exists()&&s.data().active===true;
+
+function escapeHTML(value) {
+  return safeText(value).replace(/[&<>"']/g, ch => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  }[ch]));
 }
-$("productForm").addEventListener("submit",async e=>{
- e.preventDefault();
- const button=$("submitProduct");button.disabled=true;button.textContent="Submitting…";
- try{
-  if(!await canList()){
-   message("productMessage","Your account is not authorized to list products. Ask the owner to add your UID as a team member.","notice error");
-   return;
+
+function safeImageURL(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" ? url.href : "";
+  } catch {
+    return "";
   }
-  const imageUrl=$("pImage").value.trim();
-  if(!/^https?:\/\//i.test(imageUrl))throw new Error("Enter a valid product image URL.");
-  const price=Number($("pPrice").value),quantity=Number($("pQuantity").value),moq=Number($("pMOQ").value||1);
-  if(price<=0||quantity<1||moq<1||moq>quantity)throw new Error("Check price, available quantity and minimum order quantity.");
-  const item={
-   name:$("pName").value.trim(),category:$("pCategory").value,
-   price,currency:$("pCurrency").value,quantity,moq,
-   country:$("pCountry").value,city:$("pCity").value.trim(),
-   imageUrl,description:$("pDescription").value.trim(),
-   businessName:$("pBusiness").value.trim(),
-   sellerWhatsApp:$("pWhatsApp").value.trim(),
-   sellerId:user.uid,sellerEmail:user.email||"",
-   status:"pending",createdAt:serverTimestamp()
-  };
-  const ref=await addDoc(collection(db,"products"),item);
-  products.push({id:ref.id,...item});
-  message("productMessage","Product submitted. It will become public after the owner approves it.","notice success");
-  $("productForm").reset();await loadMine();
-  if(owner())await loadOwner();
-  say("Product sent to owner approval queue.");
- }catch(e){console.error(e);message("productMessage",friendly(e),"notice error")}
- finally{button.disabled=false;button.textContent="Submit for owner approval"}
-});
-
-$("authForm").addEventListener("submit",async e=>{
- e.preventDefault();
- try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);say("Login successful")}
- catch(e){message("authMessage",friendly(e),"notice error")}
-});
-$("register").addEventListener("click",async()=>{
- const email=$("email").value.trim(),password=$("password").value;
- if(!email||password.length<6)return message("authMessage","Enter your email and a password of at least 6 characters.","notice error");
- try{
-  const r=await createUserWithEmailAndPassword(auth,email,password);
-  await setDoc(doc(db,"users",r.user.uid),{email:r.user.email||"",createdAt:serverTimestamp()});
-  say("Account created. Ask the owner for seller-team access.");
- }catch(e){message("authMessage",friendly(e),"notice error")}
-});
-$("googleLogin").addEventListener("click",async()=>{
- try{
-  const r=await signInWithPopup(auth,googleProvider);
-  await setDoc(doc(db,"users",r.user.uid),{email:r.user.email||"",lastLoginAt:serverTimestamp()},{merge:true});
-  say("Google login successful");
- }catch(e){message("authMessage",friendly(e),"notice error")}
-});
-$("logout").addEventListener("click",async()=>{try{await signOut(auth);showPage("home");say("Signed out")}catch(e){say(friendly(e),true)}});
-
-onAuthStateChanged(auth,async u=>{
- user=u;
- $("loggedOut").classList.toggle("hidden",!!u);
- $("loggedIn").classList.toggle("hidden",!u);
- $("accountButton").textContent=u?"My Account":"Login / Join";
- $("accountStatus").textContent=u?"Signed in":"Guest";
- if(u){
-  $("userEmail").textContent=u.email||"(No email)";
-  $("userUID").textContent=u.uid;
-  try{
-   await setDoc(doc(db,"users",u.uid),{email:u.email||"",lastLoginAt:serverTimestamp()},{merge:true});
-   const allowed=await canList();
-   $("sellerPermission").textContent=owner()?"Owner account: you can list products and manage the team.":allowed?"Team access active: you can submit products for owner approval.":"Your account is registered but is not yet authorized to list products.";
-   $("sellerPermission").className="notice "+(allowed?"success":"");
-  }catch(e){console.error(e)}
-  await loadMine();
- }
- await loadPublic();
- if(!$("page-owner").classList.contains("hidden"))await loadOwner();
-});
-
-async function loadOwner(){
- $("ownerLocked").classList.remove("hidden");
- $("ownerContent").classList.add("hidden");
- if(!owner())return;
- $("ownerLocked").classList.add("hidden");
- $("ownerContent").classList.remove("hidden");
- try{
-  const [ps,ts]=await Promise.all([getDocs(collection(db,"products")),getDocs(collection(db,"staff"))]);
-  const all=ps.docs.map(d=>({id:d.id,...d.data()}));
-  team=ts.docs.map(d=>({uid:d.id,...d.data()}));
-  all.forEach(p=>{const i=products.findIndex(x=>x.id===p.id);if(i>=0)products[i]=p;else products.push(p)});
-  const pending=all.filter(p=>p.status==="pending");
-  $("pendingTotal").textContent=pending.length;
-  $("approvedTotal").textContent=all.filter(p=>p.status==="approved").length;
-  $("rejectedTotal").textContent=all.filter(p=>p.status==="rejected").length;
-  $("teamTotal").textContent=team.length;
-  $("pendingTable").innerHTML=pending.length?`<div class="tablewrap"><table><tr><th>Product</th><th>Price</th><th>Seller / location</th><th>Review</th></tr>${pending.map(p=>`<tr><td><b>${esc(p.name)}</b><br><a target="_blank" rel="noopener" href="${esc(p.imageUrl||"#")}">View photo</a></td><td>${money(p)}<br><span class="meta">Qty: ${esc(p.quantity)}</span></td><td>${esc(p.sellerEmail||p.sellerId)}<br>${esc(p.city)}, ${esc(p.country)}</td><td><div class="actions"><button class="btn blue small" onclick="review('${esc(p.id)}','approved')">Approve</button><button class="btn red small" onclick="review('${esc(p.id)}','rejected')">Reject</button></div></td></tr>`).join("")}</table></div>`:"<div class='empty'>No pending submissions.</div>";
-  $("teamTable").innerHTML=team.length?`<h3>Authorized team</h3><div class="tablewrap"><table><tr><th>UID</th><th>Email label</th><th>Action</th></tr>${team.map(t=>`<tr><td>${esc(t.uid)}</td><td>${esc(t.email||"")}</td><td><button class="btn red small" onclick="removeTeam('${esc(t.uid)}')">Remove access</button></td></tr>`).join("")}</table></div>`:"<p class='muted'>No team members yet.</p>";
-  $("allListings").innerHTML=all.length?`<div class="tablewrap"><table><tr><th>Product</th><th>Price</th><th>Seller</th><th>Status</th></tr>${all.map(p=>`<tr><td>${esc(p.name)}</td><td>${money(p)}</td><td>${esc(p.sellerEmail||p.sellerId)}</td><td><span class="status ${esc(p.status)}">${esc(p.status)}</span></td></tr>`).join("")}</table></div>`:"<p class='muted'>No listings have been submitted.</p>";
-  render();
- }catch(e){console.error(e);say("Dashboard failed. Verify owner UID and Firestore Rules.",true)}
 }
-window.review=async(id,status)=>{
- if(!owner())return say("Only the owner can approve or reject products.",true);
- if(!["approved","rejected"].includes(status))return;
- try{
-  await updateDoc(doc(db,"products",id),{status,reviewedAt:serverTimestamp(),reviewedBy:user.uid});
-  say(status==="approved"?"Product approved and published.":"Product rejected.");
-  await loadOwner();await loadPublic();
- }catch(e){console.error(e);say(friendly(e),true)}
-};
-$("teamForm").addEventListener("submit",async e=>{
- e.preventDefault();
- if(!owner())return say("Only the owner can authorize team members.",true);
- const uid=$("teamUID").value.trim(),email=$("teamEmail").value.trim();
- if(!uid||uid===OWNER_UID)return say("Enter the correct team UID, not the owner UID.",true);
- try{
-  await setDoc(doc(db,"staff",uid),{email,active:true,createdAt:serverTimestamp(),createdBy:user.uid});
-  $("teamForm").reset();say("Team member authorized.");await loadOwner();
- }catch(e){console.error(e);say(friendly(e),true)}
-});
-window.removeTeam=async uid=>{
- if(!owner())return say("Only the owner can remove team members.",true);
- if(!confirm("Remove this team member's access?"))return;
- try{await deleteDoc(doc(db,"staff",uid));say("Team access removed.");await loadOwner()}
- catch(e){say(friendly(e),true)}
-};
 
-populate();
-draw("featuredGrid",[]);
-draw("productsGrid",[]);
-draw("countryGrid",[]);
-loadPublic();
+function safeWhatsApp(value) {
+  const digits = safeText(value).replace(/\D/g, "");
+  return digits.length >= 8 && digits.length <= 15 ? digits : "";
+}
+
+function formatPrice(price, currency) {
+  const amount = Number(price);
+  if (!Number.isFinite(amount)) return "Price on request";
+  return new Intl.NumberFormat("en", {
+    maximumFractionDigits: 2
+  }).format(amount) + " " + safeText(currency || "USD");
+}
+
+function makeProductCard(p, manage=false) {
+  const card = document.createElement("article");
+  card.className = "product";
+
+  const img = document.createElement("img");
+  img.src = safeImageURL(p.imageUrl) || "https://placehold.co/600x400/eaf0f6/30465c?text=Product";
+  img.alt = safeText(p.name);
+  img.loading = "lazy";
+  img.onerror = () => {
+    img.onerror = null;
+    img.src = "https://placehold.co/600x400/eaf0f6/30465c?text=Image+Unavailable";
+  };
+  card.appendChild(img);
+
+  const body = document.createElement("div");
+  body.className = "product-body";
+
+  const category = document.createElement("span");
+  category.className = "pill";
+  category.textContent = safeText(p.category || "Other");
+  body.appendChild(category);
+
+  const title = document.createElement("h3");
+  title.textContent = safeText(p.name);
+  body.appendChild(title);
+
+  const price = document.createElement("div");
+  price.className = "price";
+  price.textContent = formatPrice(p.price, p.currency);
+  body.appendChild(price);
+
+  const location = document.createElement("div");
+  location.className = "muted";
+  location.textContent = [p.city, p.country].filter(Boolean).join(", ") || "Location not specified";
+  body.appendChild(location);
+
+  if (p.moq) {
+    const moq = document.createElement("div");
+    moq.className = "muted";
+    moq.textContent = "Minimum order: " + safeText(p.moq);
+    body.appendChild(moq);
+  }
+
+  const description = document.createElement("p");
+  description.className = "product-desc";
+  description.textContent = safeText(p.description);
+  body.appendChild(description);
+
+  if (p.businessName) {
+    const supplier = document.createElement("div");
+    supplier.className = "muted";
+    supplier.textContent = "Supplier: " + safeText(p.businessName);
+    body.appendChild(supplier);
+  }
+
+  const actions = document.createElement("div");
+  actions.className = "product-footer";
+
+  if (manage && isOwner) {
+    const edit = document.createElement("button");
+    edit.className = "btn btn-small";
+    edit.textContent = "Edit";
+    edit.addEventListener("click", () => startEdit(p));
+    actions.appendChild(edit);
+
+    const remove = document.createElement("button");
+    remove.className = "btn btn-small btn-danger";
+    remove.textContent = "Delete";
+    remove.addEventListener("click", () => removeProduct(p));
+    actions.appendChild(remove);
+  } else {
+    const phone = safeWhatsApp(p.whatsapp);
+    const link = document.createElement("a");
+    link.className = "btn btn-small";
+    link.textContent = "Contact Supplier";
+    link.style.textAlign = "center";
+    link.style.textDecoration = "none";
+    link.style.flex = "1";
+
+    if (phone) {
+      link.href = "https://wa.me/" + phone + "?text=" +
+        encodeURIComponent("Hello, I found your product on AVENZO: " + safeText(p.name));
+      link.target = "_blank";
+      link.rel = "noopener";
+    } else {
+      link.href = "https://wa.me/923474573824?text=" +
+        encodeURIComponent("Hello AVENZO, I am enquiring about: " + safeText(p.name));
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = "Ask AVENZO";
+    }
+    actions.appendChild(link);
+  }
+
+  body.appendChild(actions);
+  card.appendChild(body);
+  return card;
+}
+
+function filteredProducts() {
+  const term = $("catalogueSearch").value.trim().toLowerCase();
+  const category = $("categoryFilter").value;
+  const country = $("countryFilter").value;
+
+  return products.filter(p => {
+    const searchable = [
+      p.name, p.category, p.country, p.city, p.businessName, p.description
+    ].join(" ").toLowerCase();
+
+    return (!term || searchable.includes(term)) &&
+      (!category || p.category === category) &&
+      (!country || p.country === country);
+  });
+}
+
+function renderCatalogue() {
+  const grid = $("productGrid");
+  grid.replaceChildren();
+
+  const list = filteredProducts();
+  $("productCount").textContent = String(products.length);
+  $("resultLabel").textContent = list.length + " product(s)";
+  $("emptyState").classList.toggle("hidden", list.length !== 0);
+
+  list.forEach(p => grid.appendChild(makeProductCard(p)));
+}
+
+function renderOwnerProducts() {
+  const grid = $("ownerProducts");
+  grid.replaceChildren();
+
+  if (!isOwner) {
+    $("ownerProductsSection").classList.add("hidden");
+    return;
+  }
+
+  $("ownerProductsSection").classList.remove("hidden");
+
+  products.forEach(p => grid.appendChild(makeProductCard(p, true)));
+
+  if (products.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "You have not published any products yet.";
+    grid.appendChild(empty);
+  }
+}
+
+async function loadProducts() {
+  setMessage("catalogueMessage", "Loading product listings...");
+  try {
+    let snapshot;
+
+    if (isOwner) {
+      snapshot = await getDocs(query(
+        collection(db, "products"),
+        orderBy("createdAt", "desc")
+      ));
+    } else {
+      snapshot = await getDocs(query(
+        collection(db, "products"),
+        where("status", "==", "approved"),
+        orderBy("createdAt", "desc")
+      ));
+    }
+
+    products = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderCatalogue();
+    renderOwnerProducts();
+    setMessage("catalogueMessage", "");
+  } catch (error) {
+    console.error(error);
+    setMessage(
+      "catalogueMessage",
+      "Products could not be loaded. Check your Firestore database and Rules. Details: " + error.message,
+      "error"
+    );
+    $("resultLabel").textContent = "Unable to load";
+  }
+}
+
+function updateAccountUI(user) {
+  currentUser = user;
+  isOwner = !!user && user.uid === OWNER_UID;
+
+  $("signedIn").classList.toggle("hidden", !user);
+  $("signedOut").classList.toggle("hidden", !!user);
+  $("listingSection").classList.toggle("hidden", !isOwner);
+  $("ownerProductsSection").classList.toggle("hidden", !isOwner);
+
+  $("loginTop").textContent = user ? "My Account" : "Sign in";
+  $("listTop").textContent = isOwner ? "Add Product" : "List a Product";
+
+  if (user) {
+    $("accountLine").textContent = "Signed in as: " + (user.email || "Google user");
+    if (isOwner) {
+      setMessage("ownerState", "Owner access active. You can publish and manage product listings.", "success");
+    } else {
+      setMessage("ownerState", "You are signed in, but this account is not authorised to list products. Only the owner UID configured in this website has access.", "error");
+    }
+    setMessage("authMessage", "");
+  } else {
+    $("accountLine").textContent = "";
+    setMessage("ownerState", "");
+  }
+}
+
+onAuthStateChanged(auth, async user => {
+  updateAccountUI(user);
+  await loadProducts();
+});
+
+$("loginBtn").addEventListener("click", async () => {
+  const email = $("authEmail").value.trim();
+  const password = $("authPassword").value;
+  if (!email || !password) {
+    setMessage("authMessage", "Enter your email and password.", "error");
+    return;
+  }
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    setMessage("authMessage", "Signed in successfully.", "success");
+  } catch (error) {
+    setMessage("authMessage", error.message, "error");
+  }
+});
+
+$("registerBtn").addEventListener("click", async () => {
+  const email = $("authEmail").value.trim();
+  const password = $("authPassword").value;
+  if (!email || password.length < 6) {
+    setMessage("authMessage", "Enter an email and a password with at least 6 characters.", "error");
+    return;
+  }
+  try {
+    await createUserWithEmailAndPassword(auth, email, password);
+    setMessage("authMessage", "Account created. Only the authorised owner can list products.", "success");
+  } catch (error) {
+    setMessage("authMessage", error.message, "error");
+  }
+});
+
+$("googleBtn").addEventListener("click", async () => {
+  try {
+    await signInWithPopup(auth, googleProvider);
+  } catch (error) {
+    setMessage("authMessage", error.message, "error");
+  }
+});
+
+$("signOutBtn").addEventListener("click", async () => {
+  try {
+    await signOut(auth);
+  } catch (error) {
+    setMessage("authMessage", error.message, "error");
+  }
+});
+
+$("loginTop").addEventListener("click", () => {
+  $("authSection").scrollIntoView({ behavior: "smooth" });
+});
+
+$("listTop").addEventListener("click", () => {
+  if (!currentUser) {
+    $("authSection").scrollIntoView({ behavior: "smooth" });
+    setMessage("authMessage", "Sign in with your owner account to list products.", "error");
+  } else if (!isOwner) {
+    $("authSection").scrollIntoView({ behavior: "smooth" });
+    setMessage("authMessage", "This account does not have owner permission.", "error");
+  } else {
+    $("listingSection").scrollIntoView({ behavior: "smooth" });
+  }
+});
+
+$("heroSearchBtn").addEventListener("click", () => {
+  $("catalogueSearch").value = $("heroSearch").value;
+  renderCatalogue();
+  $("catalogue").scrollIntoView({ behavior: "smooth" });
+});
+$("heroSearch").addEventListener("keydown", e => {
+  if (e.key === "Enter") $("heroSearchBtn").click();
+});
+
+["catalogueSearch", "categoryFilter", "countryFilter"].forEach(id => {
+  $(id).addEventListener("input", renderCatalogue);
+  $(id).addEventListener("change", renderCatalogue);
+});
+
+function resetProductForm() {
+  $("productForm").reset();
+  $("editId").value = "";
+  $("listingHeading").textContent = "List a Product";
+  $("saveProductBtn").textContent = "Publish Product";
+  $("cancelEditBtn").classList.add("hidden");
+  setMessage("listingMessage", "");
+}
+
+function startEdit(p) {
+  if (!isOwner) return;
+  $("editId").value = p.id;
+  $("pName").value = p.name || "";
+  $("pCategory").value = p.category || "";
+  $("pPrice").value = p.price ?? "";
+  $("pCurrency").value = p.currency || "USD";
+  $("pQuantity").value = p.quantity || "";
+  $("pMoq").value = p.moq || "";
+  $("pCountry").value = p.country || "";
+  $("pCity").value = p.city || "";
+  $("pImage").value = p.imageUrl || "";
+  $("pBusiness").value = p.businessName || "";
+  $("pWhatsApp").value = p.whatsapp || "";
+  $("pDescription").value = p.description || "";
+  $("listingHeading").textContent = "Edit Product";
+  $("saveProductBtn").textContent = "Save Changes";
+  $("cancelEditBtn").classList.remove("hidden");
+  $("listingSection").scrollIntoView({ behavior: "smooth" });
+}
+
+$("cancelEditBtn").addEventListener("click", resetProductForm);
+
+$("productForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  if (!currentUser || !isOwner || currentUser.uid !== OWNER_UID) {
+    setMessage("listingMessage", "Only the authorised owner can list products.", "error");
+    return;
+  }
+
+  const name = $("pName").value.trim();
+  const category = $("pCategory").value;
+  const price = Number($("pPrice").value);
+  const currency = $("pCurrency").value;
+  const country = $("pCountry").value;
+  const imageUrl = safeImageURL($("pImage").value.trim());
+  const description = $("pDescription").value.trim();
+  const rawWhatsApp = $("pWhatsApp").value.trim();
+  const whatsapp = rawWhatsApp ? safeWhatsApp(rawWhatsApp) : "";
+
+  if (!name || !category || !country || !description || !imageUrl ||
+      !Number.isFinite(price) || price < 0) {
+    setMessage("listingMessage", "Fill all required fields and use a valid HTTPS image URL.", "error");
+    return;
+  }
+
+  if (rawWhatsApp && !whatsapp) {
+    setMessage("listingMessage", "Enter a valid WhatsApp number with country code, using digits only.", "error");
+    return;
+  }
+
+  const payload = {
+    name,
+    category,
+    price,
+    currency,
+    quantity: $("pQuantity").value.trim(),
+    moq: $("pMoq").value.trim(),
+    country,
+    city: $("pCity").value.trim(),
+    imageUrl,
+    businessName: $("pBusiness").value.trim(),
+    whatsapp,
+    description,
+    status: "approved",
+    ownerUid: OWNER_UID,
+    updatedAt: serverTimestamp()
+  };
+
+  const editId = $("editId").value;
+  const saveButton = $("saveProductBtn");
+  saveButton.disabled = true;
+
+  try {
+    if (editId) {
+      const existing = products.find(p => p.id === editId);
+      if (!existing || existing.ownerUid !== OWNER_UID) {
+        throw new Error("You can only edit products belonging to the owner.");
+      }
+      await updateDoc(doc(db, "products", editId), payload);
+      setMessage("listingMessage", "Product updated successfully.", "success");
+    } else {
+      payload.createdAt = serverTimestamp();
+      await addDoc(collection(db, "products"), payload);
+      setMessage("listingMessage", "Product published successfully.", "success");
+    }
+
+    resetProductForm();
+    await loadProducts();
+  } catch (error) {
+    console.error(error);
+    setMessage("listingMessage", "Could not save product: " + error.message, "error");
+  } finally {
+    saveButton.disabled = false;
+  }
+});
+
+async function removeProduct(p) {
+  if (!isOwner || p.ownerUid !== OWNER_UID) {
+    setMessage("catalogueMessage", "You are not authorised to delete this product.", "error");
+    return;
+  }
+
+  if (!confirm('Delete "' + p.name + '" permanently?')) return;
+
+  try {
+    await deleteDoc(doc(db, "products", p.id));
+    setMessage("catalogueMessage", "Product deleted.", "success");
+    await loadProducts();
+  } catch (error) {
+    console.error(error);
+    setMessage("catalogueMessage", "Could not delete product: " + error.message, "error");
+  }
+}
 </script>
 </body>
 </html>
+
