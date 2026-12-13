@@ -1,0 +1,623 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AVENZO — Discover products from around the world.">
+<title>AVENZO | Global Marketplace</title>
+<style>
+:root{
+  --navy:#101a2c;
+  --navy2:#192943;
+  --gold:#d2b477;
+  --bg:#f5f6f8;
+  --text:#182230;
+  --muted:#667085;
+  --line:#e5e7eb;
+  --white:#fff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:Arial,Helvetica,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+header{background:var(--navy);color:white;padding:17px 5%}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.logo{font-size:29px;font-weight:900;letter-spacing:3px}
+.logo small{display:block;color:var(--gold);font-size:10px;letter-spacing:3px;margin-top:4px}
+nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--gold)}
+.hero{background:linear-gradient(125deg,#101a2c,#263b5c);
+color:white;padding:60px 6%;text-align:center}
+.hero .eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px;font-weight:bold}
+.hero h1{font-size:clamp(32px,5vw,56px);margin:18px 0}
+.hero p{max-width:650px;margin:0 auto 26px;line-height:1.8;color:#dce3ef}
+.search{display:flex;max-width:680px;margin:auto;gap:8px}
+.search input{flex:1;min-width:0;padding:15px;border:0;border-radius:8px}
+.btn{border:0;border-radius:8px;padding:12px 17px;font-weight:bold}
+.gold{background:var(--gold);color:#152137}
+.dark{background:var(--navy);color:white}
+.light{background:white;color:var(--navy);border:1px solid var(--line)}
+main{max-width:1200px;margin:auto;padding:30px 18px}
+h2{margin:0 0 15px;font-size:25px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.muted{color:var(--muted);font-size:13px;line-height:1.65}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.filters input,.filters select{flex:1;min-width:145px;padding:11px;border:1px solid var(--line);border-radius:8px;background:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:18px}
+.card{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.photo{height:215px;background:#e9edf2;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.no-photo{color:#8490a2}
+.content{padding:15px}
+.tag{display:inline-block;padding:5px 8px;background:#f6edda;color:#76551c;border-radius:5px;font-size:10px;font-weight:bold}
+.content h3{font-size:18px;margin:11px 0 5px;overflow-wrap:anywhere}
+.price{font-size:23px;font-weight:800;color:var(--navy);margin:12px 0}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.actions button{flex:1;padding:9px 7px;font-size:12px}
+.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:23px;margin:28px 0}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:20px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{font-weight:bold;font-size:13px;color:#344054}
+.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid #d0d5dd;border-radius:7px;background:white}
+.field textarea{min-height:100px;resize:vertical}
+.full{grid-column:1/-1}
+#preview{display:none;max-width:200px;max-height:200px;object-fit:contain;border:1px solid var(--line);border-radius:8px;margin-top:10px}
+.notice{padding:13px;background:#fff7e6;border:1px solid #ecd7a7;color:#76551c;border-radius:8px;font-size:13px;line-height:1.7}
+.empty{grid-column:1/-1;padding:40px;text-align:center;background:white;border:1px dashed #cbd5e1;border-radius:10px;color:var(--muted)}
+#message{margin-top:12px;font-size:14px}
+footer{background:var(--navy);color:#dce3ef;text-align:center;padding:30px 15px;line-height:1.9;font-size:13px}
+@media(max-width:600px){
+ header{padding:15px}
+ .logo{font-size:25px}
+ .hero{padding:40px 16px}
+ .search{flex-direction:column}
+ main{padding:22px 12px}
+ .form-grid{grid-template-columns:1fr}
+ .full{grid-column:auto}
+ .panel{padding:16px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">AVENZO<small>GLOBAL MARKETPLACE</small></div>
+    <nav>
+      <a href="#products">Products</a>
+      <a href="#add">Add Product</a>
+      <a href="#shopping-list">Shopping List (<span id="cart-count">0</span>)</a>
+      <a href="#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">DISCOVER • EXPLORE • CONNECT</div>
+  <h1>Shop the World. Discover More.</h1>
+  <p>Explore products from companies around the world.
+     Find brands, compare prices and discover new products in one place.</p>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search products, brands or companies...">
+    <button class="btn gold" id="search-btn">Search Products</button>
+  </div>
+</section>
+
+<main>
+  <section id="products">
+    <div class="section-head">
+      <h2>Explore Products</h2>
+      <span class="muted" id="product-count">0 products</span>
+    </div>
+    <div class="filters">
+      <select id="filter-category">
+        <option value="">All Categories</option>
+        <option>Fashion</option><option>Electronics</option>
+        <option>Home</option><option>Beauty</option>
+        <option>Health</option><option>Sports</option>
+        <option>Food</option><option>Other</option>
+      </select>
+      <select id="filter-type">
+        <option value="">All Selling Types</option>
+        <option value="affiliate">Affiliate</option>
+        <option value="direct">Direct Order</option>
+      </select>
+      <select id="filter-country">
+        <option value="">All Countries</option>
+        <option>Pakistan</option><option>United Kingdom</option>
+        <option>United States</option><option>Canada</option>
+        <option>Australia</option><option>China</option>
+        <option>United Arab Emirates</option><option>Other</option>
+      </select>
+    </div>
+    <div id="product-list" class="grid"></div>
+  </section>
+
+  <section id="add" class="panel">
+    <h2 id="form-heading">Add Your Product</h2>
+    <p class="muted">Enter the product's real information and upload its photo.</p>
+    <div class="notice">
+      Important: products are saved only in this browser. They are not automatically
+      published to other customers. This version has no secure admin login,
+      payment processing or confirmed order system.
+    </div>
+
+    <form id="product-form">
+      <div class="form-grid">
+        <div class="field">
+          <label for="name">Product Name *</label>
+          <input id="name" required maxlength="100" placeholder="Product name">
+        </div>
+        <div class="field">
+          <label for="company">Company / Brand *</label>
+          <input id="company" required maxlength="100" placeholder="Company name">
+        </div>
+        <div class="field">
+          <label for="price">Product Price *</label>
+          <input id="price" type="number" min="0.01" step="0.01" required placeholder="49.99">
+        </div>
+        <div class="field">
+          <label for="currency">Currency</label>
+          <select id="currency">
+            <option value="USD">USD — US Dollar</option>
+            <option value="GBP">GBP — British Pound</option>
+            <option value="EUR">EUR — Euro</option>
+            <option value="PKR">PKR — Pakistani Rupee</option>
+            <option value="CAD">CAD — Canadian Dollar</option>
+            <option value="AUD">AUD — Australian Dollar</option>
+            <option value="AED">AED — UAE Dirham</option>
+            <option value="CNY">CNY — Chinese Yuan</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="category">Category *</label>
+          <select id="category" required>
+            <option>Fashion</option><option>Electronics</option>
+            <option>Home</option><option>Beauty</option>
+            <option>Health</option><option>Sports</option>
+            <option>Food</option><option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="country">Country *</label>
+          <select id="country" required>
+            <option>Pakistan</option><option>United Kingdom</option>
+            <option>United States</option><option>Canada</option>
+            <option>Australia</option><option>China</option>
+            <option>United Arab Emirates</option><option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="stock">Stock Quantity</label>
+          <input id="stock" type="number" min="0" step="1" value="1">
+        </div>
+        <div class="field">
+          <label for="shipping">Shipping Information</label>
+          <input id="shipping" maxlength="150" placeholder="e.g. International shipping">
+        </div>
+        <div class="field">
+          <label for="type">Selling Method</label>
+          <select id="type">
+            <option value="affiliate">Affiliate — company checkout</option>
+            <option value="direct">Direct order — contact seller</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="commission">Commission (%)</label>
+          <input id="commission" type="number" min="0" max="100" step="0.1" value="0">
+        </div>
+        <div class="field">
+          <label for="website">Company Website</label>
+          <input id="website" type="url" placeholder="https://example.com">
+        </div>
+        <div class="field">
+          <label for="link">Product / Affiliate Link</label>
+          <input id="link" type="url" placeholder="https://example.com/product">
+        </div>
+        <div class="field full">
+          <label for="contact">Seller Contact / Order Instructions</label>
+          <input id="contact" maxlength="200" placeholder="Contact or ordering information">
+        </div>
+        <div class="field full">
+          <label for="description">Product Description *</label>
+          <textarea id="description" required maxlength="1200" placeholder="Describe the product accurately..."></textarea>
+        </div>
+        <div class="field full">
+          <label for="image">Upload Product Photo *</label>
+          <input id="image" type="file" accept="image/*">
+          <img id="preview" alt="Selected product photo preview">
+          <span class="muted">Select a photo from your computer. Images are resized before saving.</span>
+        </div>
+        <div class="full" style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn gold" id="save-btn" type="submit">Save Product</button>
+          <button class="btn light" id="cancel-btn" type="button" hidden>Cancel Edit</button>
+        </div>
+      </div>
+    </form>
+    <div id="message" role="status"></div>
+  </section>
+
+  <section id="shopping-list" class="panel">
+    <h2>Your Shopping List</h2>
+    <p class="muted">Save products you want to review. This is not a real checkout or order.</p>
+    <div id="cart-items"></div>
+    <button class="btn light" id="clear-cart">Clear List</button>
+  </section>
+
+  <section id="about" class="panel">
+    <h2>About AVENZO</h2>
+    <p>AVENZO is a global marketplace concept designed to help customers discover products and companies from around the world.</p>
+    <p class="muted">Founded by Mian Abdullah Gulzar.</p>
+    <div class="notice">
+      Verify product ownership, seller permission, prices, shipping and affiliate
+      agreements before publishing offers. A commission is payable only under
+      the applicable affiliate programme's terms.
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>AVENZO — SHOP THE WORLD</strong><br>
+  Discover products. Explore brands. Connect globally.<br>
+  © <span id="year"></span> AVENZO. All rights reserved.
+</footer>
+
+<script>
+"use strict";
+
+const PRODUCT_KEY = "avenzo_products_v1";
+const CART_KEY = "avenzo_cart_v1";
+
+const $ = id => document.getElementById(id);
+let products = readStorage(PRODUCT_KEY, []);
+let cart = readStorage(CART_KEY, []);
+let editingId = null;
+let chosenImage = "";
+
+function readStorage(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    const data = raw ? JSON.parse(raw) : fallback;
+    return Array.isArray(data) ? data : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;",
+    '"':"&quot;", "'":"&#39;"
+  })[c]);
+}
+
+function validURL(value) {
+  if (!value) return "";
+  try {
+    const url = new URL(value);
+    return ["https:", "http:"].includes(url.protocol) ? url.href : "";
+  } catch {
+    return "";
+  }
+}
+
+function message(text, error = false) {
+  $("message").textContent = text;
+  $("message").style.color = error ? "#b42318" : "#18794e";
+}
+
+function saveProducts() {
+  try {
+    localStorage.setItem(PRODUCT_KEY, JSON.stringify(products));
+    return true;
+  } catch (e) {
+    message("Browser storage is full. Export your products or use smaller photos.", true);
+    return false;
+  }
+}
+
+function priceText(p) {
+  try {
+    return new Intl.NumberFormat("en", {
+      style: "currency", currency: p.currency
+    }).format(Number(p.price));
+  } catch {
+    return p.currency + " " + Number(p.price).toFixed(2);
+  }
+}
+
+function renderProducts() {
+  const q = $("search").value.trim().toLowerCase();
+  const category = $("filter-category").value;
+  const type = $("filter-type").value;
+  const country = $("filter-country").value;
+
+  const results = products.filter(p =>
+    (!q || (p.name + " " + p.company + " " + p.description)
+      .toLowerCase().includes(q)) &&
+    (!category || p.category === category) &&
+    (!type || p.type === type) &&
+    (!country || p.country === country)
+  );
+
+  $("product-count").textContent = results.length + " product(s)";
+  if (!results.length) {
+    $("product-list").innerHTML =
+      '<div class="empty">No products found. Add your first product below.</div>';
+    return;
+  }
+
+  $("product-list").innerHTML = results.map(p => `
+    <article class="card">
+      <div class="photo">
+        ${p.image
+          ? `<img src="${p.image}" alt="${escapeHTML(p.name)}">`
+          : '<span class="no-photo">No photo available</span>'}
+      </div>
+      <div class="content">
+        <span class="tag">${p.type === "affiliate" ? "AFFILIATE" : "DIRECT ORDER"}</span>
+        <h3>${escapeHTML(p.name)}</h3>
+        <p class="muted">${escapeHTML(p.company)} · ${escapeHTML(p.country)}</p>
+        <div class="price">${priceText(p)}</div>
+        <p class="muted">Category: ${escapeHTML(p.category)}</p>
+        <p class="muted">Listed stock: ${Number(p.stock)}</p>
+        <p class="muted">Listed commission: ${Number(p.commission)}%</p>
+        <p class="muted">${escapeHTML(p.shipping || "Shipping information not supplied")}</p>
+        <p class="muted">${escapeHTML(p.description)}</p>
+        <div class="actions">
+          <button class="btn dark" data-action="visit" data-id="${p.id}">View / Add</button>
+          <button class="btn light" data-action="edit" data-id="${p.id}">Edit</button>
+          <button class="btn light" data-action="delete" data-id="${p.id}">Delete</button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+function renderCart() {
+  cart = cart.filter(id => products.some(p => p.id === id));
+  $("cart-count").textContent = cart.length;
+
+  $("cart-items").innerHTML = cart.length ? cart.map(id => {
+    const p = products.find(item => item.id === id);
+    return `<p>${escapeHTML(p.name)} — ${priceText(p)}
+      <button class="btn light" data-action="remove" data-id="${p.id}">Remove</button>
+    </p>`;
+  }).join("") : '<p class="muted">Your shopping list is empty.</p>';
+
+  try {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  } catch {}
+}
+
+function addToCart(id) {
+  if (!products.some(p => p.id === id)) return;
+  if (!cart.includes(id)) cart.push(id);
+  renderCart();
+  message("Added to your shopping list. No order has been placed.");
+}
+
+function editProduct(id) {
+  const p = products.find(item => item.id === id);
+  if (!p) return;
+
+  editingId = id;
+  chosenImage = p.image || "";
+
+  const fields = {
+    name:p.name, company:p.company, price:p.price, currency:p.currency,
+    category:p.category, country:p.country, stock:p.stock,
+    shipping:p.shipping, type:p.type, commission:p.commission,
+    website:p.website, link:p.link, contact:p.contact, description:p.description
+  };
+
+  Object.entries(fields).forEach(([key, value]) => {
+    $(key).value = value ?? "";
+  });
+
+  $("preview").src = chosenImage;
+  $("preview").style.display = chosenImage ? "block" : "none";
+  $("form-heading").textContent = "Edit Product";
+  $("save-btn").textContent = "Update Product";
+  $("cancel-btn").hidden = false;
+  $("add").scrollIntoView({behavior:"smooth"});
+}
+
+function resetForm() {
+  editingId = null;
+  chosenImage = "";
+  $("product-form").reset();
+  $("preview").src = "";
+  $("preview").style.display = "none";
+  $("form-heading").textContent = "Add Your Product";
+  $("save-btn").textContent = "Save Product";
+  $("cancel-btn").hidden = true;
+  $("stock").value = "1";
+  $("commission").value = "0";
+}
+
+function removeProduct(id) {
+  const p = products.find(item => item.id === id);
+  if (!p || !confirm('Delete "' + p.name + '"?')) return;
+
+  const previous = products;
+  products = products.filter(item => item.id !== id);
+  if (!saveProducts()) {
+    products = previous;
+    return;
+  }
+
+  cart = cart.filter(item => item !== id);
+  renderProducts();
+  renderCart();
+  if (editingId === id) resetForm();
+  message("Product deleted.");
+}
+
+function resizePhoto(file) {
+  return new Promise((resolve, reject) => {
+    if (!file || !file.type.startsWith("image/")) {
+      reject(new Error("Please select a valid image."));
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("Unable to read the photo."));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error("Unable to open this photo."));
+      img.onload = () => {
+        const max = 850;
+        const scale = Math.min(1, max / Math.max(img.width, img.height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          reject(new Error("Image processing is unavailable in this browser."));
+          return;
+        }
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL("image/jpeg", 0.72));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+$("image").addEventListener("change", async event => {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+
+  if (file.size > 10 * 1024 * 1024) {
+    message("Choose an image smaller than 10 MB.", true);
+    event.target.value = "";
+    return;
+  }
+
+  try {
+    chosenImage = await resizePhoto(file);
+    $("preview").src = chosenImage;
+    $("preview").style.display = "block";
+    message("Photo ready. Save the product to store it in this browser.");
+  } catch (error) {
+    message(error.message || "Unable to process photo.", true);
+  }
+});
+
+$("product-form").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const name = $("name").value.trim();
+  const company = $("company").value.trim();
+  const description = $("description").value.trim();
+  const price = Number($("price").value);
+  const stock = Number($("stock").value);
+  const commission = Number($("commission").value);
+  const websiteInput = $("website").value.trim();
+  const linkInput = $("link").value.trim();
+
+  if (!name || !company || !description || !Number.isFinite(price) || price <= 0) {
+    message("Please complete all required fields and enter a valid price.", true);
+    return;
+  }
+  if (!Number.isInteger(stock) || stock < 0 ||
+      !Number.isFinite(commission) || commission < 0 || commission > 100) {
+    message("Please check stock and commission values.", true);
+    return;
+  }
+  if (!chosenImage) {
+    message("Please upload a product photo.", true);
+    return;
+  }
+  if (websiteInput && !validURL(websiteInput)) {
+    message("Enter a valid company website URL starting with https://", true);
+    return;
+  }
+  if (linkInput && !validURL(linkInput)) {
+    message("Enter a valid product link starting with https://", true);
+    return;
+  }
+
+  const item = {
+    id: editingId || ("p" + Date.now().toString(36) + Math.random().toString(36).slice(2,8)),
+    name, company, description, price, stock, commission,
+    currency:$("currency").value,
+    category:$("category").value,
+    country:$("country").value,
+    shipping:$("shipping").value.trim(),
+    type:$("type").value,
+    website:websiteInput ? validURL(websiteInput) : "",
+    link:linkInput ? validURL(linkInput) : "",
+    contact:$("contact").value.trim(),
+    image:chosenImage
+  };
+
+  const previous = products.slice();
+  if (editingId) {
+    products = products.map(p => p.id === editingId ? item : p);
+  } else {
+    products.unshift(item);
+  }
+
+  if (!saveProducts()) {
+    products = previous;
+    return;
+  }
+
+  renderProducts();
+  renderCart();
+  resetForm();
+  message("Saved in this browser only. Other visitors cannot see it yet.");
+  $("products").scrollIntoView({behavior:"smooth"});
+});
+
+$("product-list").addEventListener("click", event => {
+  const button = event.target.closest("button[data-action]");
+  if (!button) return;
+  const id = button.dataset.id;
+  const action = button.dataset.action;
+
+  if (action === "edit") editProduct(id);
+  if (action === "delete") removeProduct(id);
+  if (action === "visit") {
+    const p = products.find(item => item.id === id);
+    if (!p) return;
+    const url = validURL(p.link);
+    if (url) {
+      window.open(url, "_blank", "noopener,noreferrer");
+    } else {
+      addToCart(id);
+    }
+  }
+});
+
+$("cart-items").addEventListener("click", event => {
+  const button = event.target.closest('button[data-action="remove"]');
+  if (!button) return;
+  cart = cart.filter(id => id !== button.dataset.id);
+  renderCart();
+});
+
+$("clear-cart").addEventListener("click", () => {
+  cart = [];
+  renderCart();
+});
+
+$("cancel-btn").addEventListener("click", resetForm);
+$("search").addEventListener("input", renderProducts);
+$("search-btn").addEventListener("click", renderProducts);
+["filter-category","filter-type","filter-country"].forEach(id => {
+  $(id).addEventListener("change", renderProducts);
+});
+
+$("year").textContent = new Date().getFullYear();
+renderProducts();
+renderCart();
+</script>
+</body>
+</html>
