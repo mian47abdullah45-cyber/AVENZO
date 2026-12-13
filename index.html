@@ -4,456 +4,376 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AVENZO | Global Marketplace</title>
-<meta name="description" content="AVENZO global product marketplace. Discover products and contact our team.">
+<title>AVENZO — Global Marketplace</title>
+<meta name="description" content="Discover products and connect with suppliers around the world on AVENZO.">
 <style>
-:root{--navy:#101a2d;--blue:#1c3151;--gold:#d8bb7b;--bg:#f5f6f8;--text:#182230;--muted:#667085;--line:#e4e7ec;--white:#fff;--wa:#16864b}
+:root{--orange:#ff6a00;--gold:#ffb12b;--ink:#20242b;--muted:#777;--bg:#f5f6f8;--white:#fff}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg)}
 button,input,select,textarea{font:inherit}
-button,a{cursor:pointer}
-a{text-decoration:none}
-header{background:var(--navy);color:white;padding:16px 5%;position:sticky;top:0;z-index:5}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:11px;color:white}
-.brand svg{width:47px;height:47px;flex-shrink:0}
-.brand-name{font-size:27px;font-weight:900;letter-spacing:3px}
-.brand-name small{display:block;font-size:9px;letter-spacing:3px;color:var(--gold);margin-top:4px}
-nav{display:flex;gap:17px;flex-wrap:wrap;align-items:center}
-nav a{font-size:13px;color:white}
-nav a:hover{color:var(--gold)}
-.hero{background:radial-gradient(ellipse at 85% 15%,#304a70 0,transparent 38%),linear-gradient(120deg,#101a2d,#1c3151);color:white;text-align:center;padding:65px 18px}
-.eyebrow{font-size:11px;letter-spacing:4px;color:var(--gold);font-weight:bold}
-.hero h1{font-size:clamp(32px,5vw,56px);margin:20px 0 14px}
-.hero p{max-width:650px;margin:0 auto 25px;color:#d9e0eb;line-height:1.8}
-.search{display:flex;gap:8px;max-width:660px;margin:auto}
-.search input{flex:1;min-width:0;padding:14px;border-radius:8px;border:0}
-.btn{border:0;border-radius:8px;padding:12px 16px;font-weight:bold;display:inline-flex;justify-content:center;align-items:center;gap:7px}
-.gold{background:var(--gold);color:var(--navy)}
-.dark{background:var(--navy);color:white}
-.light{background:white;color:var(--navy);border:1px solid var(--line)}
-.whatsapp{background:var(--wa);color:white}
-main{max-width:1200px;margin:auto;padding:28px 18px}
-.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-h2{font-size:25px;margin:0 0 13px}
-.muted{font-size:13px;color:var(--muted);line-height:1.7}
-.filters{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
-.filters input,.filters select{flex:1;min-width:145px;background:white;border:1px solid var(--line);border-radius:8px;padding:11px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
-.card{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden}
-.photo{height:210px;background:#e9edf3;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.photo img{width:100%;height:100%;object-fit:cover}
-.photo span{color:#7b8798}
-.content{padding:15px}
-.tag{font-size:10px;font-weight:bold;background:#f4ead4;color:#76551e;border-radius:5px;padding:5px 8px}
-.content h3{margin:11px 0 5px;font-size:18px;overflow-wrap:anywhere}
-.price{font-size:23px;font-weight:800;color:var(--navy);margin:12px 0}
-.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
-.actions .btn{flex:1;font-size:12px;padding:9px 7px}
-.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:22px;margin:26px 0}
-.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:18px}
-.field{display:flex;flex-direction:column;gap:7px;min-width:0}
-.field label{font-size:13px;font-weight:bold;color:#344054}
-.field input,.field select,.field textarea{width:100%;min-width:0;padding:11px;border:1px solid #d0d5dd;border-radius:7px;background:white}
-.field textarea{min-height:95px;resize:vertical}
-.full{grid-column:1/-1}
-#preview{display:none;max-width:200px;max-height:200px;object-fit:contain;border:1px solid var(--line);border-radius:8px;margin-top:8px}
-.notice{padding:13px;background:#fff7e6;color:#75551b;border:1px solid #ecd7a7;border-radius:8px;font-size:13px;line-height:1.7}
-.empty{grid-column:1/-1;background:white;padding:35px;text-align:center;border:1px dashed #cbd5e1;border-radius:10px;color:var(--muted)}
-#message{font-size:14px;margin-top:12px}
-.adminbar{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
-footer{background:var(--navy);color:#d9e0eb;text-align:center;padding:30px 16px;line-height:1.9;font-size:13px}
-.floatwa{position:fixed;right:18px;bottom:18px;z-index:8;box-shadow:0 4px 16px #0002;border-radius:30px}
+button{cursor:pointer}
+.top{background:#fff;padding:13px 4%;display:flex;align-items:center;gap:25px;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid #eee}
+.brand{display:flex;align-items:center;gap:10px;font-size:25px;font-weight:900;letter-spacing:1px;color:#17223b}
+.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,#ff6a00,#ffba35);display:grid;place-items:center;color:#fff;font-size:25px}
+.brand small{display:block;font-size:10px;letter-spacing:2px;color:#777;margin-top:2px}
+.toplinks{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.toplinks a{color:#333;text-decoration:none;font-weight:700;font-size:14px}
+.toplinks a:hover{color:var(--orange)}
+.searchwrap{padding:16px 4%;background:white;position:sticky;top:0;z-index:5;border-bottom:1px solid #eee}
+.search{display:flex;max-width:1050px;margin:auto;border:2px solid var(--orange);border-radius:15px;overflow:hidden;background:#fff;box-shadow:0 4px 14px #ff6a0010}
+.search input{flex:1;min-width:0;border:0;padding:16px;outline:none;font-size:16px}
+.search button{border:0;background:var(--orange);color:white;padding:0 25px;font-size:20px;font-weight:bold}
+.page{max-width:1400px;margin:auto;padding:18px 4% 100px}
+.countries{display:flex;gap:10px;overflow:auto;padding:7px 0 18px;scrollbar-width:thin}
+.country{white-space:nowrap;border:1px solid #eee;background:white;border-radius:30px;padding:11px 17px;color:#333}
+.country.active,.country:hover{border-color:#222;font-weight:bold}
+.hero{background:linear-gradient(115deg,#17243e,#263f62 60%,#99521d);border-radius:19px;color:white;padding:28px;display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:center;overflow:hidden}
+.hero h1{font-size:clamp(28px,4vw,48px);line-height:1.1;margin:0 0 14px}
+.hero p{line-height:1.7;color:#e5eaf1;max-width:600px}
+.hero .cta{display:inline-block;padding:13px 21px;background:var(--orange);color:#fff;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:8px}
+.heroart{display:grid;grid-template-columns:1fr 1fr;gap:9px;transform:rotate(-3deg)}
+.heroart div{min-height:105px;border-radius:14px;display:grid;place-items:center;font-size:45px;background:#ffffff19;border:1px solid #ffffff28}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:27px 0 14px}
+.sectionhead h2{font-size:23px;margin:0}
+.sectionhead span{font-size:13px;color:var(--muted)}
+.featured{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.feature{border-radius:14px;padding:17px;background:white;min-height:135px;border:1px solid #eee}
+.feature strong{display:block;margin:10px 0 5px}
+.feature .emoji{font-size:28px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0 18px}
+.filters select,.filters input{background:#fff;border:1px solid #ddd;border-radius:9px;padding:10px;max-width:100%}
+.productgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{background:#fff;border-radius:13px;overflow:hidden;border:1px solid #ececec;transition:.2s;min-width:0}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 25px #0000000d}
+.productphoto{height:205px;background:#f0f0f0;position:relative;display:grid;place-items:center;overflow:hidden}
+.productphoto img{width:100%;height:100%;object-fit:cover}
+.placeholder{font-size:55px}
+.tag{position:absolute;top:10px;left:10px;background:#fff;border-radius:7px;padding:6px 9px;font-size:11px;font-weight:bold}
+.cardbody{padding:13px}
+.productname{font-weight:700;line-height:1.4;min-height:40px}
+.price{font-size:22px;font-weight:900;margin:9px 0 4px;overflow-wrap:anywhere}
+.meta{font-size:12px;color:#777;line-height:1.8}
+.cardactions{display:flex;gap:7px;margin-top:12px}
+.cardactions button{flex:1;border-radius:8px;padding:10px 5px;font-size:12px;font-weight:bold}
+.details{background:#fff;border:1px solid #ddd}
+.inquiry{background:var(--orange);color:#fff;border:1px solid var(--orange)}
+.empty{padding:35px;background:#fff;border-radius:13px;text-align:center;color:#777;grid-column:1/-1}
+.footer{background:#17223b;color:#fff;padding:30px 4% 95px}
+.footerinner{max-width:1300px;margin:auto;display:flex;gap:25px;justify-content:space-between;flex-wrap:wrap}
+.footer p{color:#c4cad5;line-height:1.7}
+.founder{display:flex;gap:15px;align-items:center;margin-top:12px}
+.founder img{width:75px;height:90px;object-fit:cover;object-position:top;border-radius:12px;border:2px solid #ffffff55}
+.founder strong{font-size:17px}
+.bottomnav{position:fixed;z-index:10;bottom:10px;left:50%;transform:translateX(-50%);width:min(650px,94%);background:#fffffff2;backdrop-filter:blur(12px);border:1px solid #eee;border-radius:35px;box-shadow:0 5px 25px #0002;display:flex;justify-content:space-around;padding:9px 5px}
+.bottomnav button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:#333;min-width:55px}
+.bottomnav .navicon{font-size:23px}
+.bottomnav button:hover{color:var(--orange)}
+.modal{display:none;position:fixed;inset:0;background:#101827a8;z-index:30;overflow:auto;padding:20px}
+.modalbox{background:#fff;max-width:650px;margin:30px auto;border-radius:17px;padding:23px}
+.modalbox h2{margin-top:0}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:13px;font-weight:bold}
+.field input,.field select,.field textarea{padding:11px;border:1px solid #ddd;border-radius:8px;width:100%;min-width:0}
+.field textarea{min-height:90px;resize:vertical}
+.formbuttons{display:flex;gap:10px;margin-top:16px}
+.primary,.secondary{padding:12px 17px;border-radius:9px;border:0;font-weight:bold}
+.primary{background:var(--orange);color:white}
+.secondary{background:#eee;color:#222}
+.notice{font-size:12px;line-height:1.6;color:#666;background:#fff6e9;border-radius:9px;padding:12px;margin-top:12px}
+@media(max-width:900px){.productgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.featured{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr .6fr}.productphoto{height:180px}}
 @media(max-width:600px){
- header{padding:13px}
- .brand-name{font-size:23px}
- nav{gap:12px}
- .hero{padding:42px 15px}
- .search{flex-direction:column}
- main{padding:20px 12px}
- .formgrid{grid-template-columns:1fr}
- .full{grid-column:auto}
- .panel{padding:15px}
+ .top{padding:12px 4%;gap:12px}.brand{font-size:21px}.toplinks{width:100%;justify-content:space-between;gap:10px}.toplinks a{font-size:12px}
+ .searchwrap{padding:10px 3%}.search input{padding:13px 10px;font-size:14px}.search button{padding:0 15px}
+ .page{padding:12px 3% 100px}.hero{padding:22px 17px;grid-template-columns:1fr}.heroart{grid-template-columns:repeat(4,1fr);transform:none}.heroart div{min-height:55px;font-size:26px}
+ .sectionhead h2{font-size:20px}.productgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.productphoto{height:155px}.cardbody{padding:10px}.productname{font-size:13px;min-height:36px}.price{font-size:18px}.cardactions button{font-size:11px}.filters select{flex:1;width:45%}.featured{gap:8px}.feature{padding:12px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.modal{padding:8px}.modalbox{padding:17px;margin:12px auto}
 }
 </style>
 </head>
 <body>
-
-<header>
- <div class="nav">
-  <a class="brand" href="#home" aria-label="AVENZO home">
-   <svg viewBox="0 0 100 100" role="img" aria-label="AVENZO globe logo">
-    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#f3d99d"/><stop offset="1" stop-color="#b28b47"/>
-    </linearGradient></defs>
-    <circle cx="50" cy="50" r="44" fill="none" stroke="url(#g)" stroke-width="3"/>
-    <ellipse cx="50" cy="50" rx="20" ry="44" fill="none" stroke="url(#g)" stroke-width="2"/>
-    <ellipse cx="50" cy="50" rx="43" ry="17" fill="none" stroke="url(#g)" stroke-width="2"/>
-    <path d="M10 39 Q50 53 90 39 M10 61 Q50 47 90 61" fill="none" stroke="url(#g)" stroke-width="2"/>
-    <path d="M37 66 L50 29 L63 66 M43 52 H57" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
-   </svg>
-   <span class="brand-name">AVENZO<small>GLOBAL MARKETPLACE</small></span>
-  </a>
-  <nav>
-   <a href="#products">Products</a>
-   <a href="#owner">Owner Area</a>
-   <a href="#shopping">Shopping List</a>
-   <a href="#contact">Contact</a>
-  </nav>
- </div>
+<header class="top">
+ <div class="brand"><div class="logo">A</div><div>AVENZO<small>THE GLOBAL MARKETPLACE</small></div></div>
+ <nav class="toplinks">
+  <a href="#home">Home</a><a href="#products">Products</a><a href="#categories">Categories</a><a href="#about">About us</a>
+ </nav>
 </header>
 
-<section class="hero" id="home">
- <div class="eyebrow">DISCOVER · EXPLORE · CONNECT</div>
- <h1>Shop the World.</h1>
- <p>Discover products from different countries, explore companies and contact our team for product enquiries.</p>
- <div class="search">
-  <input id="search" type="search" placeholder="Search products, companies or locations...">
-  <button class="btn gold" id="search-btn">Search Products</button>
+<div class="searchwrap">
+ <form class="search" id="searchForm">
+  <input id="searchInput" placeholder="Search products, suppliers, companies..." aria-label="Search products">
+  <button aria-label="Search">⌕ Search</button>
+ </form>
+</div>
+
+<main class="page" id="home">
+ <div class="countries" id="countries">
+  <button class="country active" data-country="">🌐 Global</button>
+  <button class="country" data-country="Türkiye">🇹🇷 Türkiye</button>
+  <button class="country" data-country="Japan">🇯🇵 Japan</button>
+  <button class="country" data-country="India">🇮🇳 India</button>
+  <button class="country" data-country="China">🇨🇳 China</button>
+  <button class="country" data-country="Pakistan">🇵🇰 Pakistan</button>
+  <button class="country" data-country="United States">🇺🇸 USA</button>
+  <button class="country" data-country="United Kingdom">🇬🇧 UK</button>
+  <button class="country" data-country="United Arab Emirates">🇦🇪 UAE</button>
  </div>
-</section>
 
-<main>
+ <section class="hero">
+  <div>
+   <div style="color:#ffc078;font-weight:bold;letter-spacing:2px;font-size:12px">DISCOVER. CONNECT. TRADE.</div>
+   <h1>One world.<br>Millions of possibilities.</h1>
+   <p>Explore products from international suppliers. Find what your business needs and contact suppliers directly.</p>
+   <a class="cta" href="#products">Explore products&nbsp; →</a>
+  </div>
+  <div class="heroart" aria-hidden="true">
+   <div>📦</div><div>👕</div><div>💡</div><div>🌍</div>
+  </div>
+ </section>
+
+ <section id="categories">
+  <div class="sectionhead"><h2>Explore categories</h2><span>Discover something new</span></div>
+  <div class="featured">
+   <div class="feature"><div class="emoji">👕</div><strong>Clothing & Textiles</strong><span class="meta">Fashion, fabric, garments</span></div>
+   <div class="feature"><div class="emoji">⚙️</div><strong>Machinery & Tools</strong><span class="meta">Equipment and industrial goods</span></div>
+   <div class="feature"><div class="emoji">🏠</div><strong>Home & Living</strong><span class="meta">Furniture and home products</span></div>
+   <div class="feature"><div class="emoji">📱</div><strong>Electronics</strong><span class="meta">Devices and accessories</span></div>
+   <div class="feature"><div class="emoji">🧸</div><strong>Baby & Kids</strong><span class="meta">Everyday essentials</span></div>
+   <div class="feature"><div class="emoji">🥜</div><strong>Food & Agriculture</strong><span class="meta">Food and farm products</span></div>
+   <div class="feature"><div class="emoji">💄</div><strong>Beauty & Personal Care</strong><span class="meta">Beauty and care products</span></div>
+   <div class="feature"><div class="emoji">📦</div><strong>Packaging</strong><span class="meta">Boxes and packaging supplies</span></div>
+  </div>
+ </section>
+
  <section id="products">
-  <div class="sectionhead">
-   <h2>Product Collection</h2>
-   <span class="muted" id="count">0 products</span>
-  </div>
+  <div class="sectionhead"><h2>Worldwide picks for you</h2><span id="resultCount">Products</span></div>
   <div class="filters">
-   <select id="fcountry"><option value="">All Countries</option></select>
-   <select id="fcategory">
-    <option value="">All Categories</option><option>Fashion</option>
-    <option>Electronics</option><option>Home</option><option>Beauty</option>
-    <option>Health</option><option>Sports</option><option>Food</option><option>Other</option>
+   <select id="categoryFilter" aria-label="Filter category">
+    <option value="">All categories</option><option>Clothing & Textiles</option><option>Machinery & Tools</option><option>Home & Living</option><option>Electronics</option><option>Baby & Kids</option><option>Food & Agriculture</option><option>Beauty & Personal Care</option><option>Packaging</option><option>Other</option>
    </select>
-   <select id="fcurrency">
-    <option value="">All Currencies</option><option>USD</option><option>GBP</option>
-    <option>EUR</option><option>PKR</option><option>CAD</option><option>AUD</option>
-    <option>AED</option><option>CNY</option>
-   </select>
+   <select id="sortFilter" aria-label="Sort products"><option value="new">Recently added</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
   </div>
-  <div id="product-list" class="grid"></div>
- </section>
-
- <section id="owner" class="panel">
-  <h2>Owner Product Management</h2>
-  <p class="muted">Product upload, editing and deletion are intended for the owner and authorised team only.</p>
-  <div class="notice">
-   Security note: this GitHub Pages demo does not have secure owner accounts.
-   A PIN in a front-end file cannot prevent someone from inspecting or changing
-   the website code. Products saved here are local to this browser. Before public
-   launch, connect secure sign-in and a shared database so only authorised accounts
-   can add or approve listings.
-  </div>
-
-  <div class="adminbar">
-   <button class="btn dark" id="show-form">Open Product Listing Form</button>
-   <button class="btn light" id="export">Export My Products</button>
-   <label class="btn light" for="import-file">Import Backup</label>
-   <input id="import-file" type="file" accept=".json,application/json" hidden>
-  </div>
-
-  <div id="form-area" hidden>
-   <h3 id="form-title">List a New Product</h3>
-   <form id="product-form">
-    <div class="formgrid">
-     <div class="field"><label for="pname">Product Name *</label><input id="pname" maxlength="100" required></div>
-     <div class="field"><label for="pcompany">Company / Brand *</label><input id="pcompany" maxlength="100" required></div>
-     <div class="field"><label for="pprice">Price *</label><input id="pprice" type="number" min="0.01" step="0.01" required></div>
-     <div class="field"><label for="pcurrency">Currency *</label>
-      <select id="pcurrency"><option>USD</option><option>GBP</option><option>EUR</option><option>PKR</option><option>CAD</option><option>AUD</option><option>AED</option><option>CNY</option></select>
-     </div>
-     <div class="field"><label for="pcountry">Country *</label><select id="pcountry" required></select></div>
-     <div class="field"><label for="plocation">City / Product Location *</label><input id="plocation" maxlength="120" required placeholder="e.g. London, United Kingdom"></div>
-     <div class="field"><label for="pcategory">Category *</label>
-      <select id="pcategory"><option>Fashion</option><option>Electronics</option><option>Home</option><option>Beauty</option><option>Health</option><option>Sports</option><option>Food</option><option>Other</option></select>
-     </div>
-     <div class="field"><label for="pstock">Stock Quantity</label><input id="pstock" type="number" min="0" step="1" value="1"></div>
-     <div class="field"><label for="pshipping">Shipping Details</label><input id="pshipping" maxlength="200" placeholder="Delivery areas and estimated terms"></div>
-     <div class="field"><label for="pwebsite">Company Website</label><input id="pwebsite" type="url" placeholder="https://example.com"></div>
-     <div class="field full"><label for="plink">Product Page / Order URL</label><input id="plink" type="url" placeholder="https://example.com/product"></div>
-     <div class="field full"><label for="pdescription">Product Description *</label><textarea id="pdescription" maxlength="1500" required></textarea></div>
-     <div class="field full"><label for="pimage">Upload Product Photo *</label>
-      <input id="pimage" type="file" accept="image/*">
-      <img id="preview" alt="Product photo preview">
-      <span class="muted">Choose an image from your computer. Images are resized before saving.</span>
-     </div>
-     <div class="full" style="display:flex;gap:9px;flex-wrap:wrap">
-      <button class="btn gold" id="save-btn" type="submit">List Product</button>
-      <button class="btn light" id="cancel-btn" type="button">Cancel</button>
-     </div>
-    </div>
-   </form>
-   <p id="message" role="status"></p>
-  </div>
- </section>
-
- <section id="shopping" class="panel">
-  <h2>Shopping List</h2>
-  <p class="muted">Save products you want to enquire about. This is not a confirmed order or payment.</p>
-  <div id="cart-items"></div>
-  <button class="btn light" id="clear-cart">Clear List</button>
- </section>
-
- <section id="contact" class="panel">
-  <h2>Contact AVENZO</h2>
-  <p class="muted">For product information, availability, delivery or business enquiries, contact us directly.</p>
-  <a class="btn whatsapp" href="https://wa.me/923474573824?text=Hello%20AVENZO%2C%20I%20would%20like%20to%20enquire%20about%20a%20product." target="_blank" rel="noopener noreferrer">
-   <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.5 4.1 1.6 5.9L.2 24l6.5-1.7a12 12 0 0 0 5.4 1.3h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.3-6.1-3.5-8.3ZM12.1 21.6c-1.7 0-3.4-.5-4.8-1.3l-.4-.2-3.9 1 1-3.8-.3-.4a9.7 9.7 0 1 1 8.4 4.7Zm5.3-7.3c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5s-.7-1.6-1-2.2c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.3-.6-.4Z"/></svg>
-   Chat with us on WhatsApp
-  </a>
-  <p class="muted">WhatsApp: 03474573824</p>
- </section>
-
- <section class="panel">
-  <h2>About AVENZO</h2>
-  <p>AVENZO is a global marketplace concept created to help customers discover products and companies across countries.</p>
-  <p class="muted">Founded by Mian Abdullah Gulzar.</p>
+  <div class="productgrid" id="productGrid"></div>
  </section>
 </main>
 
-<a class="btn whatsapp floatwa" href="https://wa.me/923474573824" target="_blank" rel="noopener noreferrer" aria-label="Contact AVENZO on WhatsApp">WhatsApp Us</a>
-
-<footer>
- <strong>AVENZO — SHOP THE WORLD</strong><br>
- Global product discovery · Worldwide locations · Direct enquiries<br>
- © <span id="year"></span> AVENZO
+<footer class="footer" id="about">
+ <div class="footerinner">
+  <div>
+   <div class="brand" style="color:white"><div class="logo">A</div><div>AVENZO<small style="color:#c4cad5">THE GLOBAL MARKETPLACE</small></div></div>
+   <p>Connecting buyers with product information<br>from around the world.</p>
+  </div>
+  <div>
+   <strong>Founder</strong>
+   <div class="founder">
+    <img src="founder.jpg" alt="AVENZO founder photo" onerror="this.style.display='none'">
+    <div><strong>AVENZO Founder</strong><p style="margin:5px 0">Building global opportunities.</p></div>
+   </div>
+  </div>
+  <div><strong>Contact</strong><p>Product inquiries and business questions</p><a style="color:#ffc078" href="https://wa.me/923474573824" target="_blank" rel="noopener">Contact AVENZO on WhatsApp</a></div>
+ </div>
+ <p style="text-align:center;margin:28px 0 0">© <span id="year"></span> AVENZO. All rights reserved.</p>
 </footer>
 
-<script>
-"use strict";
-const KEY="avenzo_products_v2";
-const CARTKEY="avenzo_cart_v2";
-const $=id=>document.getElementById(id);
-let products=read(KEY,[]);
-let cart=read(CARTKEY,[]);
-let editing=null;
-let imageData="";
+<nav class="bottomnav" aria-label="Mobile navigation">
+ <button onclick="window.scrollTo({top:0,behavior:'smooth'})"><span class="navicon">⌂</span>Home</button>
+ <button onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})"><span class="navicon">▦</span>Categories</button>
+ <button onclick="window.open('https://wa.me/923474573824','_blank')"><span class="navicon">▤</span>Message</button>
+ <button onclick="showSaved()"><span class="navicon">♡</span>Saved</button>
+ <button onclick="openAdmin()"><span class="navicon">♙</span>Team</button>
+</nav>
 
-function read(key,fallback){
- try{const v=localStorage.getItem(key);const d=v?JSON.parse(v):fallback;return Array.isArray(d)?d:fallback}
- catch{return fallback}
+<div class="modal" id="adminModal">
+ <div class="modalbox">
+  <div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><h2>Team product manager</h2><button class="secondary" onclick="closeAdmin()">✕ Close</button></div>
+  <p class="meta">Add product details and a photo from your computer.</p>
+  <form id="productForm">
+   <input type="hidden" id="editId">
+   <div class="formgrid">
+    <div class="field"><label for="pName">Product name *</label><input id="pName" required maxlength="120"></div>
+    <div class="field"><label for="pCompany">Company / supplier</label><input id="pCompany" maxlength="120"></div>
+    <div class="field"><label for="pPrice">Price *</label><input id="pPrice" type="number" min="0" step="0.01" required></div>
+    <div class="field"><label for="pCurrency">Currency</label><select id="pCurrency"><option>USD</option><option>GBP</option><option>EUR</option><option>PKR</option><option>AED</option><option>CNY</option><option>CAD</option><option>AUD</option><option>TRY</option><option>JPY</option><option>INR</option></select></div>
+    <div class="field"><label for="pCountry">Country</label><input id="pCountry" list="countryList" placeholder="e.g. China"><datalist id="countryList"></datalist></div>
+    <div class="field"><label for="pCity">City / location</label><input id="pCity" placeholder="City, region"></div>
+    <div class="field"><label for="pCategory">Category</label><select id="pCategory"><option>Clothing & Textiles</option><option>Machinery & Tools</option><option>Home & Living</option><option>Electronics</option><option>Baby & Kids</option><option>Food & Agriculture</option><option>Beauty & Personal Care</option><option>Packaging</option><option>Other</option></select></div>
+    <div class="field"><label for="pMOQ">Minimum order quantity</label><input id="pMOQ" placeholder="e.g. 100 pieces"></div>
+    <div class="field"><label for="pPhoto">Product photo</label><input id="pPhoto" type="file" accept="image/*"></div>
+    <div class="field"><label for="pStock">Stock / availability</label><input id="pStock" placeholder="e.g. In stock"></div>
+    <div class="field full"><label for="pDescription">Product description</label><textarea id="pDescription" maxlength="1200"></textarea></div>
+    <div class="field"><label for="pWebsite">Company website</label><input id="pWebsite" type="url" placeholder="https://..."></div>
+    <div class="field"><label for="pLink">Product / order link</label><input id="pLink" type="url" placeholder="https://..."></div>
+   </div>
+   <div class="formbuttons"><button class="primary" type="submit">Save product</button><button class="secondary" type="button" onclick="resetForm()">Clear form</button></div>
+   <div class="notice"><strong>Important:</strong> This single-file version saves listings in this browser only. It does not provide secure team authentication or share products with other visitors. Connect Firebase Authentication, Firestore and Storage security rules before using this publicly. Do not put a password or secret key in this HTML file.</div>
+   <div id="adminList" style="margin-top:18px"></div>
+  </form>
+ </div>
+</div>
+
+<script>
+const WA_NUMBER = "923474573824";
+const STORAGE_KEY = "avenzo_products_v1";
+let products = [];
+let currentCountry = "";
+let savedIds = JSON.parse(localStorage.getItem("avenzo_saved_v1") || "[]");
+
+const starterProducts = [
+ {id:"sample1",name:"Premium Cotton T-Shirts",company:"Example supplier",price:4.5,currency:"USD",country:"Pakistan",city:"Faisalabad",category:"Clothing & Textiles",moq:"100 pieces",stock:"Ask supplier",description:"Example listing. Replace with verified supplier and product information.",photo:"",website:"",link:""},
+ {id:"sample2",name:"Industrial Water Pump",company:"Example supplier",price:85,currency:"USD",country:"China",city:"Zhejiang",category:"Machinery & Tools",moq:"10 units",stock:"Ask supplier",description:"Example listing. Confirm specifications and shipping with the supplier.",photo:"",website:"",link:""},
+ {id:"sample3",name:"Home Storage Organizer",company:"Example supplier",price:12,currency:"USD",country:"Türkiye",city:"Istanbul",category:"Home & Living",moq:"50 pieces",stock:"Ask supplier",description:"Example listing. Confirm material, size and order terms before purchase.",photo:"",website:"",link:""},
+ {id:"sample4",name:"LED Desk Lamp",company:"Example supplier",price:9,currency:"USD",country:"China",city:"Shenzhen",category:"Electronics",moq:"20 units",stock:"Ask supplier",description:"Example listing. Confirm voltage, certifications and shipping with supplier.",photo:"",website:"",link:""}
+];
+
+function loadProducts(){
+ try{const stored=localStorage.getItem(STORAGE_KEY);products=stored?JSON.parse(stored):starterProducts; if(!Array.isArray(products))products=starterProducts;}
+ catch(e){products=starterProducts;}
 }
-function escapeHTML(v){
- return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function safeURL(v){
- if(!v)return "";
- try{const u=new URL(v);return ["http:","https:"].includes(u.protocol)?u.href:""}
- catch{return ""}
-}
-function say(t,error=false){
- $("message").textContent=t;
- $("message").style.color=error?"#b42318":"#18794e";
-}
-function save(){
- try{localStorage.setItem(KEY,JSON.stringify(products));return true}
- catch{say("Browser storage is full. Export your products and use smaller photos.",true);return false}
-}
-function getCountries(){
- const display=new Intl.DisplayNames(["en"],{type:"region"});
- const out=[];
- for(let a=65;a<=90;a++)for(let b=65;b<=90;b++){
-  const code=String.fromCharCode(a,b);
-  const name=display.of(code);
-  if(name&&name!==code&&!name.includes("Unknown"))out.push({code,name});
- }
- return out.filter((v,i,a)=>a.findIndex(x=>x.name===v.name)===i).sort((a,b)=>a.name.localeCompare(b.name));
-}
-function populateCountries(){
- const countries=getCountries();
- ["fcountry","pcountry"].forEach(id=>{
-  const s=$(id);
-  const first=id==="fcountry"?'<option value="">All Countries</option>':'';
-  s.innerHTML=first+countries.map(c=>`<option value="${escapeHTML(c.name)}">${escapeHTML(c.name)}</option>`).join("");
-  if(id==="pcountry")s.value="Pakistan";
- });
-}
-function price(p){
- try{return new Intl.NumberFormat("en",{style:"currency",currency:p.currency}).format(Number(p.price))}
- catch{return escapeHTML(p.currency)+" "+Number(p.price).toFixed(2)}
+function saveProducts(){localStorage.setItem(STORAGE_KEY,JSON.stringify(products));}
+function esc(v=""){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function money(p){try{return new Intl.NumberFormat("en-US",{style:"currency",currency:p.currency||"USD",maximumFractionDigits:2}).format(Number(p.price)||0)}catch(e){return (p.currency||"USD")+" "+p.price}}
+function waLink(p){
+ const msg=`Hello AVENZO, I am interested in this product:\nProduct: ${p.name}\nPrice: ${money(p)}\nCompany: ${p.company||"Not specified"}\nCountry: ${p.country||"Not specified"}\nLocation: ${p.city||"Not specified"}\nPlease share more details.`;
+ return "https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(msg);
 }
 function render(){
- const q=$("search").value.trim().toLowerCase();
- const country=$("fcountry").value;
- const cat=$("fcategory").value;
- const currency=$("fcurrency").value;
- const list=products.filter(p=>
-  (!q||[p.name,p.company,p.location,p.country,p.description].join(" ").toLowerCase().includes(q))&&
-  (!country||p.country===country)&&(!cat||p.category===cat)&&(!currency||p.currency===currency)
- );
- $("count").textContent=list.length+" products";
- $("product-list").innerHTML=list.length?list.map(p=>`
+ const query=document.getElementById("searchInput").value.trim().toLowerCase();
+ const category=document.getElementById("categoryFilter").value;
+ const sort=document.getElementById("sortFilter").value;
+ let list=products.filter(p=>{
+  const hay=[p.name,p.company,p.country,p.city,p.category,p.description].join(" ").toLowerCase();
+  return (!query||hay.includes(query))&&(!category||p.category===category)&&(!currentCountry||p.country===currentCountry);
+ });
+ if(sort==="low")list.sort((a,b)=>Number(a.price)-Number(b.price));
+ if(sort==="high")list.sort((a,b)=>Number(b.price)-Number(a.price));
+ document.getElementById("resultCount").textContent=list.length+" products";
+ const grid=document.getElementById("productGrid");
+ if(!list.length){grid.innerHTML='<div class="empty">No matching products yet. Try another search or country.</div>';return;}
+ grid.innerHTML=list.map(p=>`
   <article class="card">
-   <div class="photo">${p.image?`<img src="${p.image}" alt="${escapeHTML(p.name)}">`:'<span>No photo</span>'}</div>
-   <div class="content">
-    <span class="tag">${escapeHTML(p.category)}</span>
-    <h3>${escapeHTML(p.name)}</h3>
-    <p class="muted">${escapeHTML(p.company)}</p>
-    <div class="price">${price(p)}</div>
-    <p class="muted">📍 ${escapeHTML(p.location)}, ${escapeHTML(p.country)}</p>
-    <p class="muted">Stock listed: ${Number(p.stock)}</p>
-    <p class="muted">${escapeHTML(p.shipping||"Shipping details not supplied")}</p>
-    <p class="muted">${escapeHTML(p.description)}</p>
-    <div class="actions">
-     <button class="btn dark" data-action="view" data-id="${p.id}">Product Enquiry</button>
-     <button class="btn light" data-action="edit" data-id="${p.id}">Edit</button>
-     <button class="btn light" data-action="delete" data-id="${p.id}">Delete</button>
-    </div>
+   <div class="productphoto">${p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy">`:'<div class="placeholder">📦</div>'}
+    <span class="tag">${esc(p.country||"Worldwide")}</span>
    </div>
-  </article>`).join(""):'<div class="empty">No products have been listed yet.</div>';
- renderCart();
+   <div class="cardbody">
+    <div class="productname">${esc(p.name)}</div>
+    <div class="price">${esc(money(p))}</div>
+    <div class="meta">${esc(p.company||"Supplier details available on request")}<br>📍 ${esc([p.city,p.country].filter(Boolean).join(", ")||"Location not provided")}<br>📦 MOQ: ${esc(p.moq||"Ask supplier")}<br>${esc(p.stock||"Availability to be confirmed")}</div>
+    <div class="cardactions">
+     <button class="details" onclick="productDetails('${esc(p.id)}')">Details</button>
+     <button class="inquiry" onclick="contactProduct('${esc(p.id)}')">Contact</button>
+    </div>
+    <button class="secondary" style="width:100%;margin-top:7px" onclick="toggleSaved('${esc(p.id)}')">${savedIds.includes(p.id)?"♥ Saved":"♡ Save product"}</button>
+   </div>
+  </article>`).join("");
 }
-function renderCart(){
- cart=cart.filter(id=>products.some(p=>p.id===id));
- $("cart-items").innerHTML=cart.length?cart.map(id=>{
-  const p=products.find(x=>x.id===id);
-  return `<p>${escapeHTML(p.name)} — ${price(p)}
-  <button class="btn light" data-remove="${id}">Remove</button></p>`;
- }).join(""):'<p class="muted">Your shopping list is empty.</p>';
- try{localStorage.setItem(CARTKEY,JSON.stringify(cart))}catch{}
-}
-function openForm(){
- $("form-area").hidden=false;
- $("form-area").scrollIntoView({behavior:"smooth"});
-}
-function resetForm(){
- editing=null;imageData="";
- $("product-form").reset();
- $("preview").src="";$("preview").style.display="none";
- $("form-title").textContent="List a New Product";
- $("save-btn").textContent="List Product";
- $("pstock").value=1;$("pcountry").value="Pakistan";
-}
-function edit(id){
+function productDetails(id){
  const p=products.find(x=>x.id===id);if(!p)return;
- editing=id;imageData=p.image||"";
- const fields={pname:p.name,pcompany:p.company,pprice:p.price,pcurrency:p.currency,
- pcountry:p.country,plocation:p.location,pcategory:p.category,pstock:p.stock,
- pshipping:p.shipping,pwebsite:p.website,plink:p.link,pdescription:p.description};
- Object.entries(fields).forEach(([k,v])=>$(k).value=v??"");
- $("preview").src=imageData;$("preview").style.display=imageData?"block":"none";
- $("form-title").textContent="Edit Product";
- $("save-btn").textContent="Update Product";
- openForm();
+ alert(`${p.name}\n\nPrice: ${money(p)}\nCompany: ${p.company||"Not specified"}\nCountry: ${p.country||"Not specified"}\nLocation: ${p.city||"Not specified"}\nCategory: ${p.category||"Other"}\nMOQ: ${p.moq||"Ask supplier"}\nStock: ${p.stock||"Ask supplier"}\n\n${p.description||"Contact supplier for details."}`);
 }
-function removeProduct(id){
- const p=products.find(x=>x.id===id);
- if(!p||!confirm("Delete "+p.name+"?"))return;
- const old=products;products=products.filter(x=>x.id!==id);
- if(!save()){products=old;return}
- cart=cart.filter(x=>x!==id);
- if(editing===id)resetForm();
- render();say("Product deleted.");
+function contactProduct(id){
+ const p=products.find(x=>x.id===id);if(!p)return;
+ if(p.link&&confirm("Open the product/order link? Choose Cancel to contact AVENZO on WhatsApp.")){window.open(p.link,"_blank","noopener");return;}
+ window.open(waLink(p),"_blank","noopener");
 }
-function photo(file){
+function toggleSaved(id){
+ savedIds=savedIds.includes(id)?savedIds.filter(x=>x!==id):[...savedIds,id];
+ localStorage.setItem("avenzo_saved_v1",JSON.stringify(savedIds));render();
+}
+function showSaved(){
+ const list=products.filter(p=>savedIds.includes(p.id));
+ if(!list.length){alert("You have not saved any products yet.");return;}
+ alert("Saved products:\n\n"+list.map(p=>p.name+" — "+money(p)).join("\n"));
+}
+function openAdmin(){
+ document.getElementById("adminModal").style.display="block";
+ document.body.style.overflow="hidden";
+ renderAdminList();
+}
+function closeAdmin(){document.getElementById("adminModal").style.display="none";document.body.style.overflow="";}
+function resetForm(){document.getElementById("productForm").reset();document.getElementById("editId").value="";}
+function renderAdminList(){
+ document.getElementById("adminList").innerHTML="<h3>Products in this browser</h3>"+products.map(p=>`<div style="padding:10px 0;border-bottom:1px solid #eee;display:flex;gap:8px;justify-content:space-between;align-items:center"><span>${esc(p.name)}<br><small>${esc(money(p))}</small></span><span><button type="button" class="secondary" onclick="editProduct('${esc(p.id)}')">Edit</button> <button type="button" class="secondary" onclick="deleteProduct('${esc(p.id)}')">Delete</button></span></div>`).join("");
+}
+function editProduct(id){
+ const p=products.find(x=>x.id===id);if(!p)return;
+ document.getElementById("editId").value=p.id;
+ const fields={pName:"name",pCompany:"company",pPrice:"price",pCurrency:"currency",pCountry:"country",pCity:"city",pCategory:"category",pMOQ:"moq",pStock:"stock",pDescription:"description",pWebsite:"website",pLink:"link"};
+ Object.entries(fields).forEach(([el,key])=>document.getElementById(el).value=p[key]??"");
+ document.getElementById("pPhoto").value="";
+ document.querySelector(".modalbox").scrollIntoView({behavior:"smooth"});
+}
+function deleteProduct(id){
+ if(!confirm("Delete this product from this browser?"))return;
+ products=products.filter(p=>p.id!==id);saveProducts();render();renderAdminList();
+}
+function readPhoto(file){
  return new Promise((resolve,reject)=>{
-  if(!file||!file.type.startsWith("image/"))return reject(Error("Please choose an image."));
+  if(!file){resolve("");return;}
+  if(!file.type.startsWith("image/")){reject(new Error("Please choose an image file."));return;}
   const reader=new FileReader();
-  reader.onerror=()=>reject(Error("Could not read this image."));
   reader.onload=()=>{
    const img=new Image();
-   img.onerror=()=>reject(Error("Could not open this image."));
    img.onload=()=>{
-    const scale=Math.min(1,850/Math.max(img.width,img.height));
-    const c=document.createElement("canvas");
-    c.width=Math.max(1,Math.round(img.width*scale));
-    c.height=Math.max(1,Math.round(img.height*scale));
-    const ctx=c.getContext("2d");
-    if(!ctx)return reject(Error("Image processing is unavailable."));
-    ctx.drawImage(img,0,0,c.width,c.height);
-    resolve(c.toDataURL("image/jpeg",.72));
+    const max=850,scale=Math.min(1,max/Math.max(img.width,img.height));
+    const canvas=document.createElement("canvas");canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
+    canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+    resolve(canvas.toDataURL("image/jpeg",.78));
    };
+   img.onerror=()=>reject(new Error("Could not read this image."));
    img.src=reader.result;
   };
+  reader.onerror=()=>reject(new Error("Could not read this file."));
   reader.readAsDataURL(file);
  });
 }
-$("show-form").addEventListener("click",openForm);
-$("cancel-btn").addEventListener("click",()=>{resetForm();$("form-area").hidden=true});
-$("pimage").addEventListener("change",async e=>{
- const f=e.target.files[0];if(!f)return;
- if(f.size>10*1024*1024){say("Choose an image under 10 MB.",true);e.target.value="";return}
- try{
-  imageData=await photo(f);
-  $("preview").src=imageData;$("preview").style.display="block";
-  say("Photo selected. Save the product to keep it in this browser.");
- }catch(err){say(err.message,true)}
-});
-$("product-form").addEventListener("submit",e=>{
+document.getElementById("productForm").addEventListener("submit",async e=>{
  e.preventDefault();
- const name=$("pname").value.trim(),company=$("pcompany").value.trim();
- const description=$("pdescription").value.trim(),priceValue=Number($("pprice").value);
- const stock=Number($("pstock").value);
- const websiteRaw=$("pwebsite").value.trim(),linkRaw=$("plink").value.trim();
- if(!name||!company||!description||!Number.isFinite(priceValue)||priceValue<=0){
-  say("Please complete the required fields and enter a valid price.",true);return;
- }
- if(!Number.isInteger(stock)||stock<0){say("Stock must be zero or a positive whole number.",true);return}
- if(!imageData){say("Please upload a product photo.",true);return}
- if(websiteRaw&&!safeURL(websiteRaw)){say("Enter a valid company website URL.",true);return}
- if(linkRaw&&!safeURL(linkRaw)){say("Enter a valid product URL.",true);return}
- const item={
-  id:editing||("p"+Date.now().toString(36)+Math.random().toString(36).slice(2,8)),
-  name,company,description,price:priceValue,stock,
-  currency:$("pcurrency").value,country:$("pcountry").value,
-  location:$("plocation").value.trim(),category:$("pcategory").value,
-  shipping:$("pshipping").value.trim(),
-  website:websiteRaw?safeURL(websiteRaw):"",link:linkRaw?safeURL(linkRaw):"",
-  image:imageData
- };
- if(!item.location){say("Enter the city or product location.",true);return}
- const old=products.slice();
- products=editing?products.map(p=>p.id===editing?item:p):[item,...products];
- if(!save()){products=old;return}
- resetForm();render();
- say("Product saved in this browser only. It is not published to other visitors.");
-});
-$("product-list").addEventListener("click",e=>{
- const b=e.target.closest("button[data-action]");if(!b)return;
- const id=b.dataset.id,p=products.find(x=>x.id===id);if(!p)return;
- if(b.dataset.action==="edit")edit(id);
- if(b.dataset.action==="delete")removeProduct(id);
- if(b.dataset.action==="view"){
-  if(p.link&&safeURL(p.link))window.open(safeURL(p.link),"_blank","noopener,noreferrer");
-  else{
-   const msg="Hello AVENZO, I would like to enquire about "+p.name+
-    ". Price: "+p.currency+" "+p.price+". Location: "+p.location+", "+p.country+".";
-   window.open("https://wa.me/923474573824?text="+encodeURIComponent(msg),"_blank","noopener,noreferrer");
-  }
- }
-});
-$("cart-items").addEventListener("click",e=>{
- const b=e.target.closest("button[data-remove]");if(!b)return;
- cart=cart.filter(id=>id!==b.dataset.remove);renderCart();
-});
-$("clear-cart").addEventListener("click",()=>{cart=[];renderCart()});
-$("search").addEventListener("input",render);
-$("search-btn").addEventListener("click",render);
-["fcountry","fcategory","fcurrency"].forEach(id=>$(id).addEventListener("change",render));
-
-$("export").addEventListener("click",()=>{
- const blob=new Blob([JSON.stringify(products,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob),a=document.createElement("a");
- a.href=url;a.download="avenzo-products-backup.json";a.click();
- URL.revokeObjectURL(url);
-});
-$("import-file").addEventListener("change",async e=>{
- const f=e.target.files[0];if(!f)return;
  try{
-  const data=JSON.parse(await f.text());
-  if(!Array.isArray(data)||!data.every(p=>p&&typeof p.name==="string"&&typeof p.id==="string")){
-   throw Error("This file does not look like an AVENZO product backup.");
-  }
-  const old=products;products=data;
-  if(!save()){products=old;return}
-  render();say("Backup imported into this browser.");
- }catch(err){say(err.message||"Could not import backup.",true)}
- e.target.value="";
+  const id=document.getElementById("editId").value||("p"+Date.now());
+  const old=products.find(p=>p.id===id);
+  const file=document.getElementById("pPhoto").files[0];
+  const photo=file?await readPhoto(file):(old?.photo||"");
+  const p={
+   id,name:document.getElementById("pName").value.trim(),
+   company:document.getElementById("pCompany").value.trim(),
+   price:Number(document.getElementById("pPrice").value),
+   currency:document.getElementById("pCurrency").value,
+   country:document.getElementById("pCountry").value.trim(),
+   city:document.getElementById("pCity").value.trim(),
+   category:document.getElementById("pCategory").value,
+   moq:document.getElementById("pMOQ").value.trim(),
+   stock:document.getElementById("pStock").value.trim(),
+   description:document.getElementById("pDescription").value.trim(),
+   website:document.getElementById("pWebsite").value.trim(),
+   link:document.getElementById("pLink").value.trim(),photo
+  };
+  products=old?products.map(x=>x.id===id?p:x):[p,...products];
+  saveProducts();render();renderAdminList();resetForm();
+  alert("Saved in this browser. It is not yet published to other visitors.");
+ }catch(err){alert(err.message||"Could not save the product.");}
 });
-populateCountries();
-$("year").textContent=new Date().getFullYear();
-render();
+document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();render();document.getElementById("products").scrollIntoView({behavior:"smooth"});});
+document.getElementById("searchInput").addEventListener("input",render);
+document.getElementById("categoryFilter").addEventListener("change",render);
+document.getElementById("sortFilter").addEventListener("change",render);
+document.getElementById("countries").addEventListener("click",e=>{
+ const btn=e.target.closest("[data-country]");if(!btn)return;
+ currentCountry=btn.dataset.country;
+ document.querySelectorAll(".country").forEach(b=>b.classList.toggle("active",b===btn));
+ render();
+});
+document.getElementById("adminModal").addEventListener("click",e=>{if(e.target.id==="adminModal")closeAdmin();});
+const countryNames=new Intl.DisplayNames(["en"],{type:"region"});
+const dl=document.getElementById("countryList");
+for(let i=1;i<=999;i++){
+ const code=i.toString().padStart(3,"0");
+ const name=countryNames.of(code);
+ if(name&&name!==code&&!/^\d+$/.test(name)){
+  const opt=document.createElement("option");opt.value=name;dl.appendChild(opt);
+ }
+}
+document.getElementById("year").textContent=new Date().getFullYear();
+loadProducts();render();
 </script>
 </body>
 </html>
