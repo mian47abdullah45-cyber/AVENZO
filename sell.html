@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sell Products | AVENZO</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topline"><div class="wrap topline-inner"><span>📦 Seller listing workspace</span><span>AVENZO Marketplace</span></div></div>
+<header class="site-header">
+<div class="wrap headrow">
+<a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 100 100"><path d="M50 5 91 28v44L50 95 9 72V28Z" fill="none" stroke="#f0c45a" stroke-width="4"/><path d="M20 68 43 26h14l23 42H65L50 40 35 68Z" fill="#f0c45a"/></svg></span><span><b>AVENZO</b><small>WORLDWIDE MARKETPLACE</small></span></a>
+<a class="head-sell" href="products.html">Browse products →</a>
+</div>
+<nav class="main-nav"><div class="wrap nav-inner"><a href="index.html">Home</a><a href="products.html">Products</a><a class="active" href="sell.html">Sell Products</a><a href="countries.html">Countries</a><a href="about.html">About AVENZO</a><a href="contact.html">Contact</a></div></nav>
+</header>
+<main class="wrap page-main">
+<div class="page-title"><span class="eyebrow dark">SELLER WORKSPACE</span><h1>Create a product listing</h1><p>Enter accurate product details to prepare a listing preview.</p></div>
+<div class="security-warning"><b>Important:</b> this form is not protected by owner/team login. Anyone who can open this page can use it. It saves a preview in the current browser only; it does not upload products to a public marketplace. Add Firebase Authentication, Firestore and Storage security rules before using it for real seller accounts.</div>
+<form id="sell-form" class="form-card">
+<div class="form-section-title">01 · Product information</div>
+<div class="form-grid">
+<label>Product name *<input id="s-name" required maxlength="120" placeholder="Product name"></label>
+<label>Company / seller name *<input id="s-company" required maxlength="120" placeholder="Business or seller name"></label>
+<label>Category *<select id="s-category" required><option value="">Choose category</option><option>Electronics</option><option>Fashion</option><option>Home & Living</option><option>Food & Agriculture</option><option>Machinery</option><option>Beauty</option><option>Sports</option><option>Automotive</option><option>Other</option></select></label>
+<label>Product condition<select id="s-condition"><option>New</option><option>Used</option><option>Handmade</option></select></label>
+<label>Price *<input id="s-price" required type="number" min="0" step=".01" placeholder="0.00"></label>
+<label>Currency *<select id="s-currency"><option>USD</option><option>PKR</option><option>GBP</option><option>EUR</option><option>AED</option><option>SAR</option><option>CNY</option><option>CAD</option><option>AUD</option><option>JPY</option><option>INR</option><option>Other</option></select></label>
+<label>Stock quantity<input id="s-stock" type="number" min="0" step="1" placeholder="Quantity available"></label>
+<label>Minimum order quantity<input id="s-moq" type="number" min="1" step="1" placeholder="e.g. 1"></label>
+</div>
+<div class="form-section-title">02 · Origin and delivery</div>
+<div class="form-grid">
+<label>Country of origin *<select id="s-country" required><option value="">Choose country</option></select></label>
+<label>City / region *<input id="s-city" required maxlength="100" placeholder="City or region"></label>
+<label>Shipping details<input id="s-shipping" maxlength="200" placeholder="Courier, delivery time, export options"></label>
+<label>Company / product website<input id="s-url" type="url" placeholder="https://example.com"></label>
+</div>
+<div class="form-section-title">03 · Description and media</div>
+<div class="form-grid">
+<label class="wide">Product description *<textarea id="s-description" required maxlength="2000" rows="5" placeholder="Specifications, materials, size, packaging, certifications and other details"></textarea></label>
+<label class="wide">Product photos (maximum 4)<input id="s-photos" type="file" accept="image/*" multiple><small>Choose up to four clear product images. These are previewed locally only.</small><div id="s-photo-preview" class="media-preview"></div></label>
+<label class="wide">Product video (optional)<input id="s-video" type="file" accept="video/*"><small id="s-video-info">Select one video. This demo does not upload video to a server.</small></label>
+</div>
+<div class="form-actions"><button class="btn btn-gold" type="submit">Create listing preview</button><button class="btn btn-light-border" type="reset">Clear form</button></div>
+<p id="sell-status" class="status-text" role="status"></p>
+</form>
+<section class="preview-section"><h2>Listing preview</h2><p class="muted">After you submit, your listing preview appears here in this browser.</p><div id="sell-preview"></div></section>
+</main>
+<footer class="footer"><div class="wrap footer-bottom"><span>© <span class="year"></span> AVENZO</span><span>MADE IN MIAN ABDULLAH GULZAR</span></div></footer>
+<script src="app.js"></script>
+</body></html>
