@@ -1,0 +1,140 @@
+
+:root {
+  --navy: #10243e;
+  --blue: #1769e0;
+  --cyan: #20c6d7;
+  --ink: #18283b;
+  --muted: #6b7b8f;
+  --bg: #f4f7fb;
+  --line: #e1e8f0;
+  --white: #fff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, Arial, sans-serif;
+}
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; }
+button, .btn {
+  border: 0; border-radius: 9px; cursor: pointer;
+  background: var(--blue); color: white; padding: 12px 17px;
+  font-weight: 700; display: inline-block;
+}
+button:hover, .btn:hover { filter: brightness(.94); }
+.btn.secondary { background: #e8f1ff; color: var(--blue); }
+.btn.dark { background: var(--navy); }
+.site-header {
+  background: #fff; border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; z-index: 20;
+}
+.topline {
+  background: var(--navy); color: #dce9ff; text-align: center;
+  padding: 7px 12px; font-size: 12px;
+}
+.nav {
+  max-width: 1200px; margin: auto; padding: 14px 20px;
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 9px; min-width: 175px; }
+.brand svg { width: 43px; height: 43px; }
+.brand-name { font-size: 22px; font-weight: 900; letter-spacing: 1px; color: var(--navy); }
+.brand-tag { font-size: 10px; color: var(--muted); letter-spacing: 1.1px; }
+.navlinks { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+.navlinks a { font-size: 13px; font-weight: 700; }
+.navlinks a:hover { color: var(--blue); }
+.nav-spacer { flex: 1; }
+.container { max-width: 1200px; margin: auto; padding: 25px 20px 55px; }
+.hero {
+  background: linear-gradient(120deg,#10243e,#1555a8 68%,#16a5bc);
+  color: white; padding: 54px 38px; border-radius: 20px;
+  display: grid; grid-template-columns: 1.5fr 1fr; gap: 25px;
+  align-items: center; overflow: hidden;
+}
+.hero h1 { font-size: clamp(32px,5vw,52px); line-height: 1.08; margin: 12px 0; }
+.hero p { color: #e1efff; line-height: 1.7; max-width: 650px; }
+.hero-art { text-align: center; font-size: 100px; }
+.eyebrow { color: var(--cyan); font-size: 12px; font-weight: 900; letter-spacing: 2px; }
+.searchbar { display: flex; gap: 8px; margin-top: 23px; }
+.searchbar input { flex: 1; min-width: 0; }
+input, select, textarea {
+  width: 100%; padding: 12px; border: 1px solid #d6e0ec;
+  border-radius: 9px; background: white; color: var(--ink);
+}
+textarea { min-height: 100px; resize: vertical; }
+.section-head {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; margin: 30px 0 15px; flex-wrap: wrap;
+}
+.section-head h2 { margin: 0; font-size: 23px; }
+.muted { color: var(--muted); font-size: 13px; }
+.grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
+.card {
+  background: white; border: 1px solid var(--line); border-radius: 14px;
+  overflow: hidden; transition: transform .15s, box-shadow .15s;
+}
+.card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px #10243e12; }
+.product-image { width: 100%; height: 180px; object-fit: cover; background: #eaf0f8; display: block; }
+.card-body { padding: 14px; }
+.card h3 { margin: 0 0 9px; font-size: 16px; }
+.price { color: var(--blue); font-size: 20px; font-weight: 900; margin: 10px 0; }
+.pill {
+  display: inline-block; padding: 5px 8px; border-radius: 30px;
+  background: #eaf3ff; color: #1959a8; font-size: 11px; font-weight: 700;
+}
+.card-actions { display: flex; gap: 7px; margin-top: 12px; }
+.card-actions .btn, .card-actions button { flex: 1; text-align: center; padding: 10px 8px; font-size: 12px; }
+.panel {
+  background: white; border: 1px solid var(--line); border-radius: 16px;
+  padding: 23px; margin-bottom: 18px;
+}
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.field { display: flex; flex-direction: column; gap: 7px; }
+.field.full { grid-column: 1 / -1; }
+label { font-size: 13px; font-weight: 800; }
+.page-title { margin: 0 0 8px; font-size: 30px; }
+.category-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 13px; }
+.category {
+  display: block; background: white; padding: 20px; border-radius: 13px;
+  border: 1px solid var(--line); text-align: center; font-weight: 800;
+}
+.category span { display: block; font-size: 32px; margin-bottom: 10px; }
+.category:hover { border-color: var(--blue); color: var(--blue); }
+.filters { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; margin: 18px 0; }
+.status { margin: 12px 0; font-size: 14px; color: #1d6a44; }
+.status.error { color: #b42318; }
+.chat-layout { display: grid; grid-template-columns: 280px 1fr; gap: 16px; }
+.chat-list { max-height: 520px; overflow: auto; }
+.chat-person { padding: 12px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.chat-person:hover { background: #eef5ff; }
+.chat-window { min-height: 350px; display: flex; flex-direction: column; }
+.chat-messages { flex: 1; min-height: 260px; max-height: 420px; overflow: auto; padding: 10px; }
+.bubble { background: #edf3fb; border-radius: 13px; padding: 10px 13px; margin: 8px 0; max-width: 80%; overflow-wrap: anywhere; }
+.bubble.mine { background: #dceaff; margin-left: auto; }
+.chat-compose { display: flex; gap: 8px; padding-top: 10px; }
+.chat-compose input { flex: 1; }
+.footer { background: var(--navy); color: white; padding: 28px 20px; text-align: center; }
+.footer small { color: #c3d5ed; line-height: 2; }
+.empty { padding: 30px; text-align: center; color: var(--muted); background: white; border-radius: 12px; }
+@media(max-width:900px) {
+  .grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .category-grid { grid-template-columns: repeat(2,1fr); }
+  .hero { grid-template-columns: 1fr; padding: 34px 22px; }
+  .hero-art { display: none; }
+}
+@media(max-width:600px) {
+  .nav { gap: 12px; padding: 12px; }
+  .navlinks { gap: 11px; }
+  .navlinks a { font-size: 12px; }
+  .nav-spacer { display: none; }
+  .grid { grid-template-columns: 1fr 1fr; gap: 9px; }
+  .product-image { height: 135px; }
+  .card-body { padding: 10px; }
+  .card h3 { font-size: 14px; }
+  .price { font-size: 17px; }
+  .form-grid, .filters, .chat-layout { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 34px; }
+  .container { padding: 18px 12px 35px; }
+}
