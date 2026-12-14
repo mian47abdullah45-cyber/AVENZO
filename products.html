@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All Products | AVENZO</title>
+  <link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script>
+</head>
+<body data-page="products">
+  <div id="site-header"></div>
+  <main class="container">
+    <h1 class="page-title">Explore Products</h1>
+    <p class="muted">Discover products listed by AVENZO sellers.</p>
+    <form id="filters" class="filters">
+      <input id="search-q" placeholder="Search products…">
+      <select id="category-filter"><option value="">All categories</option></select>
+      <input id="country-filter" placeholder="Country e.g. Pakistan">
+      <select id="sort-filter">
+        <option value="new">Newest first</option>
+        <option value="low">Price: low to high</option>
+        <option value="high">Price: high to low</option>
+      </select>
+      <button>Apply Filters</button>
+    </form>
+    <div id="mini-categories" class="category-grid"></div>
+    <div class="section-head"><h2>Marketplace Products</h2></div>
+    <div id="product-grid" class="grid"></div>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>
