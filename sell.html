@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sell Products | AVENZO</title>
+  <link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script>
+</head>
+<body data-page="sell">
+  <div id="site-header"></div>
+  <main class="container">
+    <h1 class="page-title">List Your Product</h1>
+    <p class="muted">Add accurate product details to help international buyers find you.</p>
+    <div class="panel">
+      <form id="product-form" class="form-grid">
+        <div class="field full"><label>Product name *</label><input name="name" required maxlength="120" placeholder="e.g. Handmade leather bags"></div>
+        <div class="field"><label>Price *</label><input name="price" type="number" min="0" step="0.01" required placeholder="e.g. 25"></div>
+        <div class="field"><label>Currency</label><select name="currency"><option>USD</option><option>PKR</option><option>GBP</option><option>EUR</option><option>CNY</option><option>AED</option></select></div>
+        <div class="field"><label>Category *</label><select name="category" required>
+          <option value="">Choose category</option>
+          <option>Electronics</option><option>Machinery</option><option>Clothing & Apparel</option>
+          <option>Home & Garden</option><option>Agriculture</option><option>Beauty & Personal Care</option>
+          <option>Automotive</option><option>Packaging</option><option>Construction</option>
+          <option>Sports & Outdoors</option><option>Food & Beverages</option><option>Other</option>
+        </select></div>
+        <div class="field"><label>Country *</label><input name="country" required placeholder="e.g. Pakistan"></div>
+        <div class="field"><label>Minimum order quantity (MOQ)</label><input name="moq" placeholder="e.g. 50 pieces"></div>
+        <div class="field full"><label>Product photo URL (HTTPS) *</label><input name="imageUrl" type="url" required placeholder="https://example.com/product-photo.jpg"><small class="muted">Use a direct HTTPS image link. Uploading a photo from your computer is not enabled in this version.</small></div>
+        <div class="field full"><label>Description *</label><textarea name="description" required maxlength="4000" placeholder="Describe quality, specifications, packaging and delivery details…"></textarea></div>
+        <div class="field full"><button type="submit">Publish Product</button><div id="status" class="status"></div></div>
+      </form>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>
