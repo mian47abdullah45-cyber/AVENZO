@@ -1,386 +1,364 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102c4b">
-<meta name="description" content="AVENZO — International product discovery and B2B marketplace.">
-<title>AVENZO | Global Marketplace</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ff6a00">
+<meta name="description" content="AVENZO Global B2B Marketplace — discover products and connect with suppliers worldwide.">
+<title>AVENZO — Global B2B Marketplace</title>
 <style>
 :root{
-  --navy:#102c4b;
-  --blue:#1769aa;
-  --gold:#f5b942;
-  --bg:#f3f6fa;
-  --white:#fff;
-  --text:#1c2c3e;
-  --muted:#69788a;
-  --border:#e1e8f0;
-  --green:#13845b;
-  --red:#c0392b;
+  --orange:#ff6a00;--orange-dark:#e75b00;--navy:#172b4d;
+  --ink:#222f3e;--muted:#718096;--bg:#f5f7fa;--line:#e4e8ee;
+  --white:#fff;--green:#12805c;--red:#c0392b;
 }
 *{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,Helvetica,sans-serif;
-  color:var(--text);
-  background:var(--bg);
-}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
 button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-button:disabled{opacity:.55;cursor:not-allowed}
-a{color:inherit}
-.topbar{
-  background:#0b2038;color:#fff;text-align:center;
-  padding:9px 14px;font-size:12px;letter-spacing:.5px
+button,a{cursor:pointer}
+a{color:inherit;text-decoration:none}
+button:disabled{opacity:.6;cursor:wait}
+.container{width:min(1240px,94%);margin:auto}
+.top-strip{background:#263747;color:#fff;padding:9px 0;font-size:12px}
+.top-strip .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.header-inner{min-height:82px;display:flex;align-items:center;gap:24px;justify-content:space-between}
+.brand{font-weight:900;font-size:30px;letter-spacing:-1px;color:var(--navy);white-space:nowrap}
+.brand span{color:var(--orange)}
+.brand small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted);margin-top:4px}
+.header-search{display:flex;flex:1;max-width:580px;border:2px solid var(--orange);border-radius:5px;overflow:hidden}
+.header-search input{border:0;outline:0;min-width:0;flex:1;padding:13px}
+.header-search button{background:var(--orange);color:#fff;border:0;padding:0 22px;font-weight:bold}
+.header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{border:1px solid transparent;background:var(--orange);color:#fff;border-radius:4px;padding:11px 16px;font-weight:bold;display:inline-flex;justify-content:center;align-items:center;gap:6px}
+.btn:hover{background:var(--orange-dark)}
+.btn-white{background:#fff;color:var(--ink);border-color:#ccd4de}
+.btn-white:hover{background:#f3f5f8}
+.btn-dark{background:var(--navy)}
+.btn-danger{background:var(--red)}
+.btn-sm{font-size:12px;padding:8px 10px}
+.nav{background:#fff;border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;gap:25px;overflow:auto;padding:13px 0;white-space:nowrap;font-size:13px;font-weight:bold}
+.nav a:hover{color:var(--orange)}
+.hero{padding:26px 0}
+.hero-panel{
+  border-radius:7px;overflow:hidden;min-height:300px;color:white;
+  background:linear-gradient(100deg,rgba(14,35,62,.96),rgba(19,55,86,.78)),
+  url("https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1800&q=85") center/cover;
+  display:flex;align-items:center
 }
-header{
-  background:var(--navy);color:white;padding:17px 5%;
-  display:flex;align-items:center;justify-content:space-between;
-  gap:18px;flex-wrap:wrap
-}
-.logo{font-size:29px;font-weight:900;letter-spacing:2px}
-.logo span{color:var(--gold)}
-.tagline{font-size:11px;color:#d1deeb;margin-top:5px;letter-spacing:1px}
-.header-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
-.btn{
-  border:0;border-radius:8px;padding:11px 15px;font-weight:700;
-  background:var(--blue);color:white
-}
-.btn:hover{filter:brightness(1.08)}
-.btn-gold{background:var(--gold);color:#172a3b}
-.btn-outline{background:transparent;border:1px solid #b9c9d9;color:inherit}
-.btn-danger{background:#b93832;color:white}
-.btn-small{padding:7px 10px;font-size:12px}
-.hero{
-  color:white;padding:55px 6%;
-  background:linear-gradient(115deg,rgba(8,29,52,.98),rgba(18,83,131,.91)),
-  url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=85") center/cover;
-}
-.hero-inner{max-width:1150px;margin:auto}
-.hero h1{font-size:clamp(32px,5vw,53px);line-height:1.12;max-width:720px;margin:0 0 18px}
-.hero h1 span{color:var(--gold)}
-.hero p{line-height:1.7;color:#e0e9f2;max-width:680px}
-.searchbar{
-  display:flex;gap:8px;background:white;border-radius:11px;
-  padding:7px;max-width:780px;margin-top:25px
-}
-.searchbar input{flex:1;min-width:0;border:0;padding:12px;outline:none;color:#172a3b}
-main{max-width:1250px;margin:auto;padding:25px 18px 50px}
-.stats{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:13px;
-  margin-bottom:25px
-}
-.stat{
-  background:white;border:1px solid var(--border);border-radius:12px;
-  padding:18px;text-align:center
-}
-.stat strong{display:block;font-size:23px;color:var(--blue);margin-bottom:5px}
-.stat span{font-size:12px;color:var(--muted)}
-.section{
-  background:white;border:1px solid var(--border);border-radius:13px;
-  padding:22px;margin-bottom:23px
-}
-.section-head{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:12px;flex-wrap:wrap;margin-bottom:18px
-}
-h2{font-size:22px;margin:0}
-h3{margin:0 0 13px}
-.muted{color:var(--muted);font-size:13px;line-height:1.6}
+.hero-content{padding:40px 6%;max-width:760px}
+.eyebrow{font-size:12px;letter-spacing:2px;color:#ffd2b3;font-weight:bold}
+.hero h1{font-size:clamp(32px,5vw,53px);line-height:1.1;margin:15px 0}
+.hero h1 span{color:#ff9b55}
+.hero p{color:#e4eaf0;line-height:1.8;max-width:600px}
+.hero-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}
+.hero .btn-white{color:var(--navy)}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 27px}
+.benefit{background:#fff;border:1px solid var(--line);border-radius:5px;padding:17px;display:flex;gap:12px;align-items:center}
+.benefit-icon{font-size:24px}
+.benefit strong{display:block;font-size:14px;margin-bottom:4px}
+.benefit span{font-size:12px;color:var(--muted);line-height:1.5}
+.section{background:#fff;border:1px solid var(--line);border-radius:5px;margin-bottom:22px;padding:23px}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.section-heading h2{font-size:23px;margin:0;color:var(--navy)}
+.subtext{color:var(--muted);font-size:13px;line-height:1.6;margin:7px 0 0}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.category{border:1px solid var(--line);background:#fff;border-radius:5px;padding:17px 9px;text-align:center;color:var(--ink);font-size:12px;font-weight:bold;min-height:95px}
+.category:hover,.category.active{border-color:var(--orange);color:var(--orange);background:#fff8f3}
+.category .emoji{display:block;font-size:26px;margin-bottom:9px}
 .filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}
-.filters input,.filters select{
-  border:1px solid var(--border);border-radius:8px;padding:11px;
-  background:white;min-width:150px;flex:1
-}
-.grid{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px
-}
-.product{
-  border:1px solid var(--border);border-radius:11px;overflow:hidden;
-  background:white;display:flex;flex-direction:column;min-width:0
-}
-.product img{width:100%;height:180px;object-fit:cover;background:#edf2f7}
-.product-body{padding:13px;display:flex;flex-direction:column;gap:9px;flex:1}
-.product h3{font-size:16px;line-height:1.4;margin:0}
-.price{font-size:19px;font-weight:800;color:var(--blue)}
-.pill{
-  display:inline-block;padding:5px 8px;border-radius:20px;
-  background:#eaf3fc;color:#1a5e94;font-size:11px;font-weight:700
-}
-.product-desc{font-size:13px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
-.product-footer{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}
-.product-footer .btn{flex:1}
-.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.filters input,.filters select{border:1px solid #d5dce5;border-radius:4px;padding:11px;min-width:145px;flex:1;background:#fff;color:var(--ink)}
+.filters .search-field{flex:2}
+.results-line{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:15px;color:var(--muted);font-size:13px}
+.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.product-card{border:1px solid var(--line);border-radius:5px;background:#fff;overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:box-shadow .2s,border-color .2s}
+.product-card:hover{border-color:#ffc49e;box-shadow:0 4px 18px #1c35500e}
+.product-image{width:100%;height:195px;object-fit:contain;background:#fff;padding:8px}
+.product-info{padding:13px;display:flex;flex-direction:column;gap:9px;flex:1}
+.product-name{font-size:14px;line-height:1.5;font-weight:normal;margin:0;overflow-wrap:anywhere}
+.product-price{font-size:20px;font-weight:800;color:var(--navy)}
+.product-meta{font-size:12px;color:var(--muted);line-height:1.6}
+.tag{display:inline-block;background:#fff2e8;color:#ad4b0b;font-size:10px;font-weight:bold;padding:5px 7px;border-radius:3px}
+.product-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto;padding-top:5px}
+.product-actions>*{flex:1}
+.empty{border:1px dashed #cfd7e1;padding:35px;text-align:center;color:var(--muted);border-radius:5px;line-height:1.7}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
 .field{display:flex;flex-direction:column;gap:7px}
-.field label{font-size:13px;font-weight:700}
-.field input,.field select,.field textarea{
-  width:100%;border:1px solid #d7e0ea;border-radius:8px;
-  padding:12px;background:white;color:var(--text)
-}
-.field textarea{min-height:100px;resize:vertical}
+.field label{font-size:13px;font-weight:bold}
+.field input,.field select,.field textarea{width:100%;border:1px solid #d5dce5;border-radius:4px;padding:12px;background:white;color:var(--ink)}
+.field textarea{min-height:110px;resize:vertical}
 .full{grid-column:1/-1}
-.notice{
-  padding:12px;border-radius:8px;background:#edf5ff;color:#244d76;
-  font-size:13px;line-height:1.6;margin-bottom:14px
-}
-.message{font-size:13px;line-height:1.6;margin:10px 0;overflow-wrap:anywhere}
-.message.error{color:var(--red)}
-.message.success{color:var(--green)}
+.note{background:#f1f6fc;border:1px solid #dce8f5;padding:13px;font-size:13px;line-height:1.7;margin-bottom:17px;border-radius:4px}
+.status{font-size:13px;line-height:1.7;margin:10px 0;overflow-wrap:anywhere}
+.status.error{color:var(--red)}
+.status.success{color:var(--green)}
+.muted{color:var(--muted);font-size:12px;line-height:1.6}
 .hidden{display:none!important}
-.empty{
-  text-align:center;padding:32px 10px;color:var(--muted);
-  border:1px dashed var(--border);border-radius:10px
+.account-box{background:#f8fafc;border:1px solid var(--line);padding:16px;border-radius:5px}
+.account-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer{margin-top:35px;background:#192b3e;color:white;padding:36px 0}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr;gap:24px}
+footer p{color:#cbd5e1;font-size:13px;line-height:1.8}
+footer a{color:#ffae7c}
+.modal-backdrop{position:fixed;inset:0;background:#071526b8;z-index:20;display:flex;align-items:center;justify-content:center;padding:15px}
+.modal{background:#fff;border-radius:7px;width:min(760px,100%);max-height:90vh;overflow:auto;padding:22px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
+.modal-head h2{margin:0;font-size:21px}
+.icon-button{border:1px solid var(--line);background:white;border-radius:4px;padding:8px 12px}
+.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.detail-image{width:100%;max-height:360px;object-fit:contain;background:#f8fafc}
+@media(max-width:900px){
+ .header-inner{flex-wrap:wrap;padding:15px 0}
+ .header-search{order:3;flex-basis:100%;max-width:none}
+ .categories{grid-template-columns:repeat(3,1fr)}
+ .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-.owner-badge{font-size:11px;background:#e5f7ed;color:#176a45;border-radius:20px;padding:6px 9px}
-footer{background:#0b2038;color:white;padding:30px 6%;text-align:center}
-footer p{font-size:12px;color:#cfdae6;line-height:1.8}
-footer a{color:var(--gold)}
-hr{border:0;border-top:1px solid var(--border);margin:18px 0}
-@media(max-width:950px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:680px){
-  header{padding:15px 4%}.logo{font-size:25px}
-  .hero{padding:40px 5%}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .product img{height:145px}
-  .section{padding:15px}
-  .form-grid{grid-template-columns:1fr}
-  .full{grid-column:auto}
-  .stats{gap:7px}
-  .stat{padding:13px 5px}
-  .stat strong{font-size:19px}
-  .stat span{font-size:10px}
-}
-@media(max-width:390px){
-  .grid{grid-template-columns:1fr}
-  .product img{height:200px}
-  .searchbar{flex-wrap:wrap}
-  .searchbar input{flex-basis:100%}
+@media(max-width:600px){
+ .top-strip .container{justify-content:center;text-align:center}
+ .header-inner{gap:13px}
+ .brand{font-size:26px}
+ .header-actions{width:100%}
+ .header-actions .btn{flex:1}
+ .hero-panel{min-height:300px}
+ .hero-content{padding:30px 22px}
+ .benefits{grid-template-columns:1fr}
+ .section{padding:15px}
+ .categories{grid-template-columns:repeat(2,1fr)}
+ .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .product-image{height:145px}
+ .product-info{padding:10px}
+ .product-price{font-size:17px}
+ .form-grid,.detail-layout,.footer-grid{grid-template-columns:1fr}
+ .full{grid-column:auto}
+ .header-search button{padding:0 12px}
 }
 </style>
 </head>
-
 <body>
-<div class="topbar">
-  AVENZO GLOBAL MARKETPLACE · DISCOVER PRODUCTS · CONNECT WITH SUPPLIERS
+
+<div class="top-strip">
+  <div class="container">
+    <span>🌐 AVENZO — GLOBAL BUSINESS MARKETPLACE</span>
+    <span>Discover suppliers · List products · Connect directly</span>
+  </div>
 </div>
 
 <header>
-  <div>
-    <div class="logo">AVEN<span>ZO</span></div>
-    <div class="tagline">YOUR GATEWAY TO GLOBAL TRADE</div>
-  </div>
-  <div class="header-actions">
-    <button class="btn btn-outline" id="loginTop">Sign in</button>
-    <button class="btn btn-gold" id="listTop">List a Product</button>
+  <div class="container header-inner">
+    <a class="brand" href="#">AVEN<span>ZO</span><small>GLOBAL TRADE NETWORK</small></a>
+    <form class="header-search" id="topSearchForm">
+      <input id="topSearch" placeholder="What products are you looking for?" aria-label="Search products">
+      <button type="submit">Search</button>
+    </form>
+    <div class="header-actions">
+      <button class="btn btn-white" id="accountButton">Sign in</button>
+      <button class="btn" id="sellButton">＋ Sell on AVENZO</button>
+    </div>
   </div>
 </header>
 
+<div class="nav">
+  <nav class="container nav-inner">
+    <a href="#categories">☰ Categories</a>
+    <a href="#products">All Products</a>
+    <a href="#sellerArea">Sell Your Products</a>
+    <a href="#myListings" id="myListingsNav" class="hidden">My Listings</a>
+    <a href="#about">About AVENZO</a>
+  </nav>
+</div>
+
 <section class="hero">
-  <div class="hero-inner">
-    <h1>Discover Products.<br><span>Connect Globally.</span></h1>
-    <p>
-      Explore products from different categories and countries.
-      Find suppliers, compare prices and contact businesses directly.
-    </p>
-    <div class="searchbar">
-      <input id="heroSearch" placeholder="Search products, categories or suppliers...">
-      <button class="btn btn-gold" id="heroSearchBtn">Search Products</button>
+  <div class="container">
+    <div class="hero-panel">
+      <div class="hero-content">
+        <div class="eyebrow">YOUR WORLDWIDE SOURCING DESTINATION</div>
+        <h1>Source Globally.<br><span>Grow Your Business.</span></h1>
+        <p>Discover products, explore international suppliers and showcase your business to customers around the world.</p>
+        <div class="hero-buttons">
+          <button class="btn" id="heroSell">Start Selling</button>
+          <a class="btn btn-white" href="#products">Explore Products</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="benefits">
+      <div class="benefit"><div class="benefit-icon">🌍</div><div><strong>Worldwide Discovery</strong><span>Browse products by country and category.</span></div></div>
+      <div class="benefit"><div class="benefit-icon">🏭</div><div><strong>Direct Suppliers</strong><span>Contact sellers using their business details.</span></div></div>
+      <div class="benefit"><div class="benefit-icon">🛍️</div><div><strong>Open Product Listings</strong><span>Every registered account can publish products.</span></div></div>
     </div>
   </div>
 </section>
 
-<main>
-  <div class="stats">
-    <div class="stat"><strong id="productCount">0</strong><span>Published Products</span></div>
-    <div class="stat"><strong>Global</strong><span>Product Discovery</span></div>
-    <div class="stat"><strong>Direct</strong><span>Supplier Contact</span></div>
-  </div>
-
-  <section class="section" id="authSection">
-    <div class="section-head">
-      <h2>Account Access</h2>
-      <span class="muted">Owner-only product management</span>
+<main class="container">
+  <section class="section" id="categories">
+    <div class="section-heading">
+      <div><h2>Browse by Category</h2><p class="subtext">Find products for your business.</p></div>
     </div>
-    <div class="notice">
-      Public visitors can browse published products. Only the authorised
-      AVENZO owner account can add, edit or delete listings.
+    <div class="categories" id="categoryButtons">
+      <button class="category" data-category="Electronics"><span class="emoji">📱</span>Electronics</button>
+      <button class="category" data-category="Clothing & Fashion"><span class="emoji">👕</span>Clothing & Fashion</button>
+      <button class="category" data-category="Food & Agriculture"><span class="emoji">🌾</span>Food & Agriculture</button>
+      <button class="category" data-category="Home & Kitchen"><span class="emoji">🏠</span>Home & Kitchen</button>
+      <button class="category" data-category="Machinery & Tools"><span class="emoji">⚙️</span>Machinery & Tools</button>
+      <button class="category" data-category="Beauty & Personal Care"><span class="emoji">🧴</span>Beauty & Personal Care</button>
+      <button class="category" data-category="Packaging"><span class="emoji">📦</span>Packaging</button>
+      <button class="category" data-category="Sports & Outdoors"><span class="emoji">⚽</span>Sports & Outdoors</button>
+      <button class="category" data-category="Automotive"><span class="emoji">🚗</span>Automotive</button>
+      <button class="category" data-category="Furniture"><span class="emoji">🪑</span>Furniture</button>
+      <button class="category" data-category="Industrial Supplies"><span class="emoji">🏗️</span>Industrial Supplies</button>
+      <button class="category" data-category="Other"><span class="emoji">🛒</span>Other Products</button>
     </div>
-    <div id="signedIn" class="hidden">
-      <p id="accountLine"></p>
-      <div id="ownerState" class="message"></div>
-      <button class="btn btn-outline" id="signOutBtn">Sign out</button>
-    </div>
-    <div id="signedOut">
-      <div class="form-grid">
-        <div class="field">
-          <label for="authEmail">Email address</label>
-          <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com">
-        </div>
-        <div class="field">
-          <label for="authPassword">Password</label>
-          <input id="authPassword" type="password" autocomplete="current-password" placeholder="Your password">
-        </div>
-      </div>
-      <div class="header-actions" style="margin-top:13px">
-        <button class="btn" id="loginBtn">Sign in</button>
-        <button class="btn btn-outline" id="registerBtn">Create account</button>
-        <button class="btn btn-gold" id="googleBtn">Continue with Google</button>
-      </div>
-    </div>
-    <div id="authMessage" class="message" aria-live="polite"></div>
   </section>
 
-  <section class="section hidden" id="listingSection">
-    <div class="section-head">
-      <h2 id="listingHeading">List a Product</h2>
-      <span class="owner-badge">OWNER ACCESS</span>
+  <section class="section" id="products">
+    <div class="section-heading">
+      <div><h2>Products from Around the World</h2><p class="subtext">Explore listings published by AVENZO sellers.</p></div>
+      <button class="btn" id="catalogueSell">＋ List Product</button>
     </div>
-    <p class="muted">Enter accurate product information. Use a publicly accessible image URL.</p>
-    <div id="listingMessage" class="message" aria-live="polite"></div>
-    <form id="productForm">
-      <input type="hidden" id="editId">
-      <div class="form-grid">
-        <div class="field">
-          <label for="pName">Product name *</label>
-          <input id="pName" required maxlength="120" placeholder="e.g. Natural Honey">
-        </div>
-        <div class="field">
-          <label for="pCategory">Category *</label>
-          <select id="pCategory" required>
-            <option value="">Choose category</option>
-            <option>Food & Agriculture</option>
-            <option>Clothing & Fashion</option>
-            <option>Electronics</option>
-            <option>Home & Kitchen</option>
-            <option>Beauty & Personal Care</option>
-            <option>Machinery & Tools</option>
-            <option>Industrial Supplies</option>
-            <option>Packaging</option>
-            <option>Sports & Outdoors</option>
-            <option>Other</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="pPrice">Price *</label>
-          <input id="pPrice" type="number" required min="0" step="0.01" placeholder="e.g. 25">
-        </div>
-        <div class="field">
-          <label for="pCurrency">Currency *</label>
-          <select id="pCurrency" required>
-            <option value="USD">USD — US Dollar</option>
-            <option value="PKR">PKR — Pakistani Rupee</option>
-            <option value="GBP">GBP — British Pound</option>
-            <option value="EUR">EUR — Euro</option>
-            <option value="AED">AED — UAE Dirham</option>
-            <option value="SAR">SAR — Saudi Riyal</option>
-            <option value="CNY">CNY — Chinese Yuan</option>
-            <option value="CAD">CAD — Canadian Dollar</option>
-            <option value="AUD">AUD — Australian Dollar</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="pQuantity">Available quantity</label>
-          <input id="pQuantity" maxlength="60" placeholder="e.g. 500 pieces">
-        </div>
-        <div class="field">
-          <label for="pMoq">Minimum order quantity</label>
-          <input id="pMoq" maxlength="60" placeholder="e.g. 10 pieces">
-        </div>
-        <div class="field">
-          <label for="pCountry">Country *</label>
-          <select id="pCountry" required>
-            <option value="">Choose country</option>
-            <option>Pakistan</option><option>China</option><option>United Kingdom</option>
-            <option>United States</option><option>Canada</option><option>Australia</option>
-            <option>United Arab Emirates</option><option>Saudi Arabia</option>
-            <option>India</option><option>Turkey</option><option>Germany</option>
-            <option>France</option><option>Italy</option><option>Japan</option>
-            <option>South Korea</option><option>Malaysia</option><option>Indonesia</option>
-            <option>Bangladesh</option><option>Other</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="pCity">City</label>
-          <input id="pCity" maxlength="80" placeholder="e.g. Swat">
-        </div>
-        <div class="field full">
-          <label for="pImage">Product image URL *</label>
-          <input id="pImage" type="url" required placeholder="https://example.com/product.jpg">
-          <span class="muted">Use a direct HTTPS image link that you own or have permission to use.</span>
-        </div>
-        <div class="field">
-          <label for="pBusiness">Business / supplier name</label>
-          <input id="pBusiness" maxlength="120" placeholder="Your business name">
-        </div>
-        <div class="field">
-          <label for="pWhatsApp">Supplier WhatsApp (international format)</label>
-          <input id="pWhatsApp" type="tel" maxlength="20" placeholder="923001234567">
-        </div>
-        <div class="field full">
-          <label for="pDescription">Product description *</label>
-          <textarea id="pDescription" required maxlength="3000" placeholder="Describe quality, specifications, packaging and other product details..."></textarea>
-        </div>
-      </div>
-      <div class="header-actions" style="margin-top:17px">
-        <button class="btn btn-gold" id="saveProductBtn" type="submit">Publish Product</button>
-        <button class="btn btn-outline hidden" id="cancelEditBtn" type="button">Cancel Edit</button>
-      </div>
-    </form>
-  </section>
 
-  <section class="section" id="catalogue">
-    <div class="section-head">
-      <div>
-        <h2>Explore Products</h2>
-        <p class="muted">Browse available listings and contact suppliers directly.</p>
-      </div>
-      <span class="pill" id="resultLabel">Loading products...</span>
-    </div>
     <div class="filters">
-      <input id="catalogueSearch" placeholder="Search products or suppliers...">
+      <input class="search-field" id="searchInput" placeholder="Search product, supplier or keyword">
       <select id="categoryFilter">
-        <option value="">All categories</option>
-        <option>Food & Agriculture</option><option>Clothing & Fashion</option>
-        <option>Electronics</option><option>Home & Kitchen</option>
-        <option>Beauty & Personal Care</option><option>Machinery & Tools</option>
-        <option>Industrial Supplies</option><option>Packaging</option>
-        <option>Sports & Outdoors</option><option>Other</option>
+        <option value="">All Categories</option>
+        <option>Electronics</option><option>Clothing & Fashion</option>
+        <option>Food & Agriculture</option><option>Home & Kitchen</option>
+        <option>Machinery & Tools</option><option>Beauty & Personal Care</option>
+        <option>Packaging</option><option>Sports & Outdoors</option>
+        <option>Automotive</option><option>Furniture</option>
+        <option>Industrial Supplies</option><option>Other</option>
       </select>
       <select id="countryFilter">
-        <option value="">All countries</option>
+        <option value="">All Countries</option>
         <option>Pakistan</option><option>China</option><option>United Kingdom</option>
         <option>United States</option><option>Canada</option><option>Australia</option>
         <option>United Arab Emirates</option><option>Saudi Arabia</option>
         <option>India</option><option>Turkey</option><option>Germany</option>
         <option>France</option><option>Italy</option><option>Japan</option>
-        <option>South Korea</option><option>Malaysia</option><option>Indonesia</option>
-        <option>Bangladesh</option><option>Other</option>
+        <option>Malaysia</option><option>Indonesia</option><option>Other</option>
+      </select>
+      <select id="sortFilter">
+        <option value="newest">Newest First</option>
+        <option value="priceLow">Price: Low to High</option>
+        <option value="priceHigh">Price: High to Low</option>
+        <option value="name">Product Name</option>
       </select>
     </div>
-    <div id="catalogueMessage" class="message" aria-live="polite"></div>
-    <div id="productGrid" class="grid"></div>
-    <div id="emptyState" class="empty hidden">No products match your search yet.</div>
+    <div class="results-line"><span id="resultsCount">Loading products…</span><span id="dataStatus"></span></div>
+    <div id="productGrid" class="product-grid"></div>
+    <div id="emptyState" class="empty hidden">No products found.<br>Try another search or be the first seller to publish a product.</div>
+    <div id="catalogueMessage" class="status" aria-live="polite"></div>
   </section>
 
-  <section class="section hidden" id="ownerProductsSection">
-    <div class="section-head">
-      <h2>Manage My Products</h2>
-      <span class="owner-badge">OWNER ONLY</span>
+  <section class="section" id="sellerArea">
+    <div class="section-heading">
+      <div><h2 id="sellerHeading">Sell on AVENZO</h2><p class="subtext">Register or sign in to publish your own product listings.</p></div>
     </div>
-    <p class="muted">Edit or delete your published product listings here.</p>
-    <div id="ownerProducts" class="grid"></div>
+
+    <div id="authPanel">
+      <div class="note">Any registered user can list products. Use your own account, accurate product details and a valid product image URL. Never share your password with buyers.</div>
+      <div class="form-grid">
+        <div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+        <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters"></div>
+      </div>
+      <div class="header-actions" style="margin-top:14px">
+        <button class="btn" id="signInBtn">Sign In</button>
+        <button class="btn btn-white" id="createAccountBtn">Create Account</button>
+        <button class="btn btn-dark" id="googleBtn">Continue with Google</button>
+      </div>
+    </div>
+
+    <div id="userPanel" class="account-box hidden">
+      <div class="account-row">
+        <div><strong id="userEmail"></strong><p class="subtext" id="userStatus">Signed in</p></div>
+        <button class="btn btn-white" id="signOutBtn">Sign Out</button>
+      </div>
+    </div>
+    <div id="authMessage" class="status" aria-live="polite"></div>
+
+    <div id="listingFormWrap" class="hidden" style="margin-top:22px">
+      <hr>
+      <div class="section-heading"><div><h2 id="formHeading">Publish a Product</h2><p class="subtext">Fields marked * are required.</p></div></div>
+      <form id="listingForm">
+        <input type="hidden" id="editProductId">
+        <div class="form-grid">
+          <div class="field"><label for="productName">Product name *</label><input id="productName" required maxlength="120" placeholder="Product name"></div>
+          <div class="field"><label for="productCategory">Category *</label>
+            <select id="productCategory" required>
+              <option value="">Choose category</option>
+              <option>Electronics</option><option>Clothing & Fashion</option>
+              <option>Food & Agriculture</option><option>Home & Kitchen</option>
+              <option>Machinery & Tools</option><option>Beauty & Personal Care</option>
+              <option>Packaging</option><option>Sports & Outdoors</option>
+              <option>Automotive</option><option>Furniture</option>
+              <option>Industrial Supplies</option><option>Other</option>
+            </select>
+          </div>
+          <div class="field"><label for="productPrice">Unit price *</label><input id="productPrice" type="number" min="0" step="0.01" required placeholder="e.g. 12.50"></div>
+          <div class="field"><label for="productCurrency">Currency *</label>
+            <select id="productCurrency" required>
+              <option value="USD">USD — US Dollar</option><option value="PKR">PKR — Pakistani Rupee</option>
+              <option value="GBP">GBP — British Pound</option><option value="EUR">EUR — Euro</option>
+              <option value="CNY">CNY — Chinese Yuan</option><option value="AED">AED — UAE Dirham</option>
+              <option value="SAR">SAR — Saudi Riyal</option><option value="CAD">CAD — Canadian Dollar</option>
+              <option value="AUD">AUD — Australian Dollar</option>
+            </select>
+          </div>
+          <div class="field"><label for="productMoq">Minimum order quantity</label><input id="productMoq" maxlength="80" placeholder="e.g. 50 pieces"></div>
+          <div class="field"><label for="productQuantity">Available quantity</label><input id="productQuantity" maxlength="80" placeholder="e.g. 1,000 pieces"></div>
+          <div class="field"><label for="productCountry">Supplier country *</label>
+            <select id="productCountry" required>
+              <option value="">Choose country</option>
+              <option>Pakistan</option><option>China</option><option>United Kingdom</option>
+              <option>United States</option><option>Canada</option><option>Australia</option>
+              <option>United Arab Emirates</option><option>Saudi Arabia</option><option>India</option>
+              <option>Turkey</option><option>Germany</option><option>France</option>
+              <option>Italy</option><option>Japan</option><option>Malaysia</option>
+              <option>Indonesia</option><option>Other</option>
+            </select>
+          </div>
+          <div class="field"><label for="productCity">City</label><input id="productCity" maxlength="80" placeholder="City"></div>
+          <div class="field"><label for="supplierName">Business / supplier name *</label><input id="supplierName" required maxlength="120" placeholder="Your business name"></div>
+          <div class="field"><label for="supplierWhatsApp">WhatsApp number</label><input id="supplierWhatsApp" maxlength="20" placeholder="923001234567"></div>
+          <div class="field full"><label for="productImage">Product image URL (HTTPS) *</label><input id="productImage" type="url" required placeholder="https://your-image-host.com/product.jpg"><span class="muted">Use a direct HTTPS image URL. This version does not upload images to Firebase Storage.</span></div>
+          <div class="field full"><label for="productDescription">Description and specifications *</label><textarea id="productDescription" required maxlength="3000" placeholder="Product details, material, quality, packaging, specifications and shipping information…"></textarea></div>
+        </div>
+        <div class="header-actions" style="margin-top:16px">
+          <button class="btn" id="publishBtn" type="submit">Publish Product</button>
+          <button class="btn btn-white hidden" id="cancelEditBtn" type="button">Cancel Edit</button>
+        </div>
+        <div id="listingMessage" class="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="section hidden" id="myListings">
+    <div class="section-heading"><div><h2>My Product Listings</h2><p class="subtext">Manage only the products published from your account.</p></div></div>
+    <div id="myProductsGrid" class="product-grid"></div>
+    <div id="myProductsEmpty" class="empty hidden">You have not listed any products yet.</div>
+    <div id="myProductsMessage" class="status"></div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="section-heading"><h2>About AVENZO</h2></div>
+    <p class="subtext">AVENZO is an international product discovery marketplace concept where registered sellers can showcase products and interested buyers can contact suppliers directly. Check supplier identity, product quality, shipping arrangements and payment terms before placing an order.</p>
   </section>
 </main>
 
 <footer>
-  <div class="logo">AVEN<span>ZO</span></div>
-  <p>International Product Discovery & Supplier Connections</p>
-  <p>Founder: Mian Abdullah Gulzar</p>
-  <p>For general enquiries: <a href="https://wa.me/923474573824" target="_blank" rel="noopener">Contact AVENZO on WhatsApp</a></p>
-  <p>AVENZO is a product discovery platform. Verify suppliers, product quality, shipping and payment terms before making a purchase.</p>
+  <div class="container footer-grid">
+    <div><div class="brand" style="color:white">AVEN<span>ZO</span></div><p>Global product discovery and supplier connections.</p><p>Founder: Mian Abdullah Gulzar</p></div>
+    <div><strong>Contact</strong><p>General enquiries:<br><a href="https://wa.me/923474573824" target="_blank" rel="noopener">WhatsApp AVENZO</a></p></div>
+  </div>
 </footer>
+
+<div id="detailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Product details">
+  <div class="modal">
+    <div class="modal-head"><h2>Product Details</h2><button class="icon-button" id="closeDetail">Close ✕</button></div>
+    <div id="detailContent"></div>
+  </div>
+</div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
@@ -391,21 +369,22 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 import {
   getFirestore, collection, addDoc, getDocs, doc, updateDoc,
-  deleteDoc, query, where, orderBy, serverTimestamp
+  deleteDoc, query, where, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
-/* AVENZO Firebase project */
+/* AVENZO Firebase configuration */
 const firebaseConfig = {
   apiKey: "AIzaSyDq0puWl2VBWe3JsfruT4WB4vhSs7xPmEA",
   authDomain: "avenzo-daf59.firebaseapp.com",
   projectId: "avenzo-daf59",
   storageBucket: "avenzo-daf59.firebasestorage.app",
   messagingSenderId: "181832116983",
-  appId: "1:181832116983:web:e66851f5ebd7fb95ba41f2",
+  appId: "1:832116983:web:e66851f5ebd7fb95ba41f2",
   measurementId: "G-06R0Z63N5X"
 };
 
-/* Your supplied Owner UID */
+/* Owner UID retained for project identification.
+   Product listing is available to every authenticated seller. */
 const OWNER_UID = "M1ImAeuKFZbGQqJYhjuuFUP46";
 
 const app = initializeApp(firebaseConfig);
@@ -414,463 +393,349 @@ const db = getFirestore(app);
 const googleProvider = new GoogleAuthProvider();
 
 let currentUser = null;
-let products = [];
-let isOwner = false;
-
+let allProducts = [];
+let myProducts = [];
 const $ = id => document.getElementById(id);
 
-function setMessage(id, message, type="") {
+function message(id, text, type="") {
   const el = $(id);
-  el.textContent = message;
-  el.className = "message" + (type ? " " + type : "");
+  el.textContent = text;
+  el.className = "status" + (type ? " " + type : "");
 }
-
-function safeText(value) {
-  return String(value ?? "");
+function text(v){ return String(v ?? ""); }
+function imageURL(v){
+  try { const u = new URL(v); return u.protocol === "https:" ? u.href : ""; }
+  catch { return ""; }
 }
-
-function escapeHTML(value) {
-  return safeText(value).replace(/[&<>"']/g, ch => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
-  }[ch]));
+function phoneNumber(v){
+  const d = text(v).replace(/\D/g,"");
+  return d.length >= 8 && d.length <= 15 ? d : "";
 }
-
-function safeImageURL(value) {
-  try {
-    const url = new URL(value);
-    return url.protocol === "https:" ? url.href : "";
-  } catch {
-    return "";
-  }
+function price(v,c){
+  const n = Number(v);
+  return Number.isFinite(n) ? new Intl.NumberFormat("en",{maximumFractionDigits:2}).format(n)+" "+text(c||"USD") : "Contact supplier";
 }
-
-function safeWhatsApp(value) {
-  const digits = safeText(value).replace(/\D/g, "");
-  return digits.length >= 8 && digits.length <= 15 ? digits : "";
+function safeLink(v){
+  return imageURL(v) ? imageURL(v) : "";
 }
-
-function formatPrice(price, currency) {
-  const amount = Number(price);
-  if (!Number.isFinite(amount)) return "Price on request";
-  return new Intl.NumberFormat("en", {
-    maximumFractionDigits: 2
-  }).format(amount) + " " + safeText(currency || "USD");
+function makeButton(label, className, callback){
+  const b = document.createElement("button");
+  b.type = "button"; b.className = className; b.textContent = label;
+  b.addEventListener("click", callback);
+  return b;
 }
-
-function makeProductCard(p, manage=false) {
+function createProductCard(p, management=false){
   const card = document.createElement("article");
-  card.className = "product";
-
+  card.className = "product-card";
   const img = document.createElement("img");
-  img.src = safeImageURL(p.imageUrl) || "https://placehold.co/600x400/eaf0f6/30465c?text=Product";
-  img.alt = safeText(p.name);
+  img.className = "product-image";
   img.loading = "lazy";
-  img.onerror = () => {
-    img.onerror = null;
-    img.src = "https://placehold.co/600x400/eaf0f6/30465c?text=Image+Unavailable";
-  };
+  img.alt = text(p.name);
+  img.src = safeLink(p.imageUrl) || "https://placehold.co/600x400/f4f6f8/35465c?text=Product";
+  img.onerror = () => { img.onerror = null; img.src = "https://placehold.co/600x400/f4f6f8/35465c?text=Image+Unavailable"; };
   card.appendChild(img);
 
-  const body = document.createElement("div");
-  body.className = "product-body";
-
-  const category = document.createElement("span");
-  category.className = "pill";
-  category.textContent = safeText(p.category || "Other");
-  body.appendChild(category);
-
+  const info = document.createElement("div");
+  info.className = "product-info";
+  const tag = document.createElement("span");
+  tag.className = "tag"; tag.textContent = text(p.category || "Other");
+  info.appendChild(tag);
   const title = document.createElement("h3");
-  title.textContent = safeText(p.name);
-  body.appendChild(title);
+  title.className = "product-name"; title.textContent = text(p.name);
+  info.appendChild(title);
+  const amount = document.createElement("div");
+  amount.className = "product-price"; amount.textContent = price(p.price,p.currency);
+  info.appendChild(amount);
 
-  const price = document.createElement("div");
-  price.className = "price";
-  price.textContent = formatPrice(p.price, p.currency);
-  body.appendChild(price);
-
-  const location = document.createElement("div");
-  location.className = "muted";
-  location.textContent = [p.city, p.country].filter(Boolean).join(", ") || "Location not specified";
-  body.appendChild(location);
+  const meta = document.createElement("div");
+  meta.className = "product-meta";
+  meta.textContent = [p.city,p.country].filter(Boolean).join(", ") || "Location not specified";
+  info.appendChild(meta);
 
   if (p.moq) {
     const moq = document.createElement("div");
-    moq.className = "muted";
-    moq.textContent = "Minimum order: " + safeText(p.moq);
-    body.appendChild(moq);
+    moq.className = "product-meta"; moq.textContent = "Min. order: " + text(p.moq);
+    info.appendChild(moq);
   }
-
-  const description = document.createElement("p");
-  description.className = "product-desc";
-  description.textContent = safeText(p.description);
-  body.appendChild(description);
-
-  if (p.businessName) {
-    const supplier = document.createElement("div");
-    supplier.className = "muted";
-    supplier.textContent = "Supplier: " + safeText(p.businessName);
-    body.appendChild(supplier);
-  }
-
   const actions = document.createElement("div");
-  actions.className = "product-footer";
+  actions.className = "product-actions";
+  actions.appendChild(makeButton("View Details","btn btn-white btn-sm",()=>showDetails(p)));
 
-  if (manage && isOwner) {
-    const edit = document.createElement("button");
-    edit.className = "btn btn-small";
-    edit.textContent = "Edit";
-    edit.addEventListener("click", () => startEdit(p));
-    actions.appendChild(edit);
-
-    const remove = document.createElement("button");
-    remove.className = "btn btn-small btn-danger";
-    remove.textContent = "Delete";
-    remove.addEventListener("click", () => removeProduct(p));
-    actions.appendChild(remove);
+  if (management && currentUser && p.ownerUid === currentUser.uid) {
+    actions.appendChild(makeButton("Edit","btn btn-sm",()=>startEdit(p)));
+    actions.appendChild(makeButton("Delete","btn btn-danger btn-sm",()=>removeProduct(p)));
   } else {
-    const phone = safeWhatsApp(p.whatsapp);
-    const link = document.createElement("a");
-    link.className = "btn btn-small";
-    link.textContent = "Contact Supplier";
-    link.style.textAlign = "center";
-    link.style.textDecoration = "none";
-    link.style.flex = "1";
-
-    if (phone) {
-      link.href = "https://wa.me/" + phone + "?text=" +
-        encodeURIComponent("Hello, I found your product on AVENZO: " + safeText(p.name));
-      link.target = "_blank";
-      link.rel = "noopener";
-    } else {
-      link.href = "https://wa.me/923474573824?text=" +
-        encodeURIComponent("Hello AVENZO, I am enquiring about: " + safeText(p.name));
-      link.target = "_blank";
-      link.rel = "noopener";
-      link.textContent = "Ask AVENZO";
-    }
-    actions.appendChild(link);
+    const contact = document.createElement("a");
+    contact.className = "btn btn-sm";
+    contact.textContent = "Contact Supplier";
+    const phone = phoneNumber(p.whatsapp);
+    contact.href = phone
+      ? "https://wa.me/"+phone+"?text="+encodeURIComponent("Hello, I found your product on AVENZO: "+text(p.name))
+      : "https://wa.me/923474573824?text="+encodeURIComponent("Hello AVENZO, I am enquiring about: "+text(p.name));
+    contact.target = "_blank"; contact.rel = "noopener";
+    actions.appendChild(contact);
   }
-
-  body.appendChild(actions);
-  card.appendChild(body);
+  info.appendChild(actions);
+  card.appendChild(info);
   return card;
 }
 
-function filteredProducts() {
-  const term = $("catalogueSearch").value.trim().toLowerCase();
-  const category = $("categoryFilter").value;
+function showDetails(p){
+  const root = $("detailContent");
+  root.replaceChildren();
+  const layout = document.createElement("div");
+  layout.className = "detail-layout";
+  const img = document.createElement("img");
+  img.className = "detail-image"; img.alt = text(p.name);
+  img.src = safeLink(p.imageUrl) || "https://placehold.co/600x400?text=Product";
+  const info = document.createElement("div");
+  const h = document.createElement("h2"); h.textContent = text(p.name); info.appendChild(h);
+  const priceEl = document.createElement("p"); priceEl.className = "product-price"; priceEl.textContent = price(p.price,p.currency); info.appendChild(priceEl);
+  const cat = document.createElement("p"); cat.className = "product-meta"; cat.textContent = "Category: "+text(p.category); info.appendChild(cat);
+  const loc = document.createElement("p"); loc.className = "product-meta"; loc.textContent = "Location: "+[p.city,p.country].filter(Boolean).join(", "); info.appendChild(loc);
+  const supplier = document.createElement("p"); supplier.className = "product-meta"; supplier.textContent = "Supplier: "+text(p.businessName); info.appendChild(supplier);
+  if(p.quantity){const q=document.createElement("p");q.className="product-meta";q.textContent="Available quantity: "+text(p.quantity);info.appendChild(q);}
+  if(p.moq){const q=document.createElement("p");q.className="product-meta";q.textContent="Minimum order: "+text(p.moq);info.appendChild(q);}
+  const desc = document.createElement("p"); desc.style.lineHeight="1.8"; desc.textContent = text(p.description); info.appendChild(desc);
+  const phone = phoneNumber(p.whatsapp);
+  const contact = document.createElement("a"); contact.className="btn";
+  contact.textContent = phone ? "Contact Supplier on WhatsApp" : "Ask AVENZO about this product";
+  contact.href = phone ? "https://wa.me/"+phone+"?text="+encodeURIComponent("Hello, I am interested in "+text(p.name)+" listed on AVENZO.") : "https://wa.me/923474573824?text="+encodeURIComponent("Hello AVENZO, I am interested in "+text(p.name)+".");
+  contact.target="_blank";contact.rel="noopener";info.appendChild(contact);
+  layout.append(img,info);root.appendChild(layout);
+  $("detailModal").classList.remove("hidden");
+}
+$("closeDetail").addEventListener("click",()=>$("detailModal").classList.add("hidden"));
+$("detailModal").addEventListener("click",e=>{if(e.target===$("detailModal"))$("detailModal").classList.add("hidden");});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("detailModal").classList.add("hidden");});
+
+function getFilteredProducts(){
+  const term = $("searchInput").value.trim().toLowerCase();
+  const cat = $("categoryFilter").value;
   const country = $("countryFilter").value;
-
-  return products.filter(p => {
-    const searchable = [
-      p.name, p.category, p.country, p.city, p.businessName, p.description
-    ].join(" ").toLowerCase();
-
-    return (!term || searchable.includes(term)) &&
-      (!category || p.category === category) &&
-      (!country || p.country === country);
+  const sort = $("sortFilter").value;
+  const list = allProducts.filter(p=>{
+    const searchable = [p.name,p.category,p.country,p.city,p.businessName,p.description].join(" ").toLowerCase();
+    return (!term || searchable.includes(term)) && (!cat || p.category===cat) && (!country || p.country===country);
   });
+  list.sort((a,b)=>{
+    if(sort==="priceLow")return Number(a.price)-Number(b.price);
+    if(sort==="priceHigh")return Number(b.price)-Number(a.price);
+    if(sort==="name")return text(a.name).localeCompare(text(b.name));
+    return (b.createdAt?.seconds||0)-(a.createdAt?.seconds||0);
+  });
+  return list;
 }
-
-function renderCatalogue() {
-  const grid = $("productGrid");
-  grid.replaceChildren();
-
-  const list = filteredProducts();
-  $("productCount").textContent = String(products.length);
-  $("resultLabel").textContent = list.length + " product(s)";
-  $("emptyState").classList.toggle("hidden", list.length !== 0);
-
-  list.forEach(p => grid.appendChild(makeProductCard(p)));
+function renderCatalogue(){
+  const grid=$("productGrid");grid.replaceChildren();
+  const list=getFilteredProducts();
+  list.forEach(p=>grid.appendChild(createProductCard(p)));
+  $("resultsCount").textContent=list.length+" product(s) found";
+  $("emptyState").classList.toggle("hidden",list.length!==0);
 }
-
-function renderOwnerProducts() {
-  const grid = $("ownerProducts");
-  grid.replaceChildren();
-
-  if (!isOwner) {
-    $("ownerProductsSection").classList.add("hidden");
-    return;
-  }
-
-  $("ownerProductsSection").classList.remove("hidden");
-
-  products.forEach(p => grid.appendChild(makeProductCard(p, true)));
-
-  if (products.length === 0) {
-    const empty = document.createElement("div");
-    empty.className = "empty";
-    empty.textContent = "You have not published any products yet.";
-    grid.appendChild(empty);
-  }
+function renderMyProducts(){
+  const grid=$("myProductsGrid");grid.replaceChildren();
+  myProducts.forEach(p=>grid.appendChild(createProductCard(p,true)));
+  $("myProductsEmpty").classList.toggle("hidden",myProducts.length!==0);
 }
-
-async function loadProducts() {
-  setMessage("catalogueMessage", "Loading product listings...");
-  try {
-    let snapshot;
-
-    if (isOwner) {
-      snapshot = await getDocs(query(
-        collection(db, "products"),
-        orderBy("createdAt", "desc")
-      ));
-    } else {
-      snapshot = await getDocs(query(
-        collection(db, "products"),
-        where("status", "==", "approved"),
-        orderBy("createdAt", "desc")
-      ));
-    }
-
-    products = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+async function loadCatalogue(){
+  message("catalogueMessage","Loading products…");
+  try{
+    const snap=await getDocs(query(collection(db,"products"),where("status","==","approved")));
+    allProducts=snap.docs.map(d=>({id:d.id,...d.data()}));
     renderCatalogue();
-    renderOwnerProducts();
-    setMessage("catalogueMessage", "");
-  } catch (error) {
-    console.error(error);
-    setMessage(
-      "catalogueMessage",
-      "Products could not be loaded. Check your Firestore database and Rules. Details: " + error.message,
-      "error"
-    );
-    $("resultLabel").textContent = "Unable to load";
+    message("catalogueMessage","");
+    $("dataStatus").textContent="Live product listings";
+  }catch(e){
+    console.error(e);
+    message("catalogueMessage","Could not load products. Check Firestore Rules and database setup. "+e.message,"error");
+    $("dataStatus").textContent="Connection issue";
   }
 }
-
-function updateAccountUI(user) {
-  currentUser = user;
-  isOwner = !!user && user.uid === OWNER_UID;
-
-  $("signedIn").classList.toggle("hidden", !user);
-  $("signedOut").classList.toggle("hidden", !!user);
-  $("listingSection").classList.toggle("hidden", !isOwner);
-  $("ownerProductsSection").classList.toggle("hidden", !isOwner);
-
-  $("loginTop").textContent = user ? "My Account" : "Sign in";
-  $("listTop").textContent = isOwner ? "Add Product" : "List a Product";
-
-  if (user) {
-    $("accountLine").textContent = "Signed in as: " + (user.email || "Google user");
-    if (isOwner) {
-      setMessage("ownerState", "Owner access active. You can publish and manage product listings.", "success");
-    } else {
-      setMessage("ownerState", "You are signed in, but this account is not authorised to list products. Only the owner UID configured in this website has access.", "error");
-    }
-    setMessage("authMessage", "");
-  } else {
-    $("accountLine").textContent = "";
-    setMessage("ownerState", "");
+async function loadMyProducts(){
+  if(!currentUser){myProducts=[];renderMyProducts();return;}
+  try{
+    const snap=await getDocs(query(collection(db,"products"),where("ownerUid","==",currentUser.uid)));
+    myProducts=snap.docs.map(d=>({id:d.id,...d.data()}));
+    myProducts.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+    renderMyProducts();
+    message("myProductsMessage","");
+  }catch(e){
+    console.error(e);
+    message("myProductsMessage","Could not load your listings: "+e.message,"error");
   }
 }
-
-onAuthStateChanged(auth, async user => {
-  updateAccountUI(user);
-  await loadProducts();
+function updateAccount(user){
+  currentUser=user;
+  $("authPanel").classList.toggle("hidden",!!user);
+  $("userPanel").classList.toggle("hidden",!user);
+  $("listingFormWrap").classList.toggle("hidden",!user);
+  $("myListings").classList.toggle("hidden",!user);
+  $("myListingsNav").classList.toggle("hidden",!user);
+  $("accountButton").textContent=user?"My Account":"Sign in";
+  if(user){
+    $("userEmail").textContent=user.email||"Signed-in account";
+    $("userStatus").textContent="Signed in — you can publish products and manage your own listings.";
+  }else{
+    $("userEmail").textContent="";
+    $("userStatus").textContent="";
+    myProducts=[];
+    renderMyProducts();
+  }
+}
+onAuthStateChanged(auth,async user=>{
+  updateAccount(user);
+  await loadCatalogue();
+  await loadMyProducts();
 });
 
-$("loginBtn").addEventListener("click", async () => {
-  const email = $("authEmail").value.trim();
-  const password = $("authPassword").value;
-  if (!email || !password) {
-    setMessage("authMessage", "Enter your email and password.", "error");
-    return;
-  }
-  try {
-    await signInWithEmailAndPassword(auth, email, password);
-    setMessage("authMessage", "Signed in successfully.", "success");
-  } catch (error) {
-    setMessage("authMessage", error.message, "error");
-  }
+$("signInBtn").addEventListener("click",async()=>{
+  const email=$("email").value.trim(),password=$("password").value;
+  if(!email||!password){message("authMessage","Enter your email and password.","error");return;}
+  try{await signInWithEmailAndPassword(auth,email,password);message("authMessage","Signed in successfully.","success");}
+  catch(e){message("authMessage",e.message,"error");}
+});
+$("createAccountBtn").addEventListener("click",async()=>{
+  const email=$("email").value.trim(),password=$("password").value;
+  if(!email||password.length<6){message("authMessage","Enter a valid email and a password of at least 6 characters.","error");return;}
+  try{await createUserWithEmailAndPassword(auth,email,password);message("authMessage","Account created. You can now publish products.","success");}
+  catch(e){message("authMessage",e.message,"error");}
+});
+$("googleBtn").addEventListener("click",async()=>{
+  try{await signInWithPopup(auth,googleProvider);}
+  catch(e){message("authMessage",e.message,"error");}
+});
+$("signOutBtn").addEventListener("click",async()=>{
+  try{await signOut(auth);message("authMessage","Signed out.","success");}
+  catch(e){message("authMessage",e.message,"error");}
 });
 
-$("registerBtn").addEventListener("click", async () => {
-  const email = $("authEmail").value.trim();
-  const password = $("authPassword").value;
-  if (!email || password.length < 6) {
-    setMessage("authMessage", "Enter an email and a password with at least 6 characters.", "error");
-    return;
-  }
-  try {
-    await createUserWithEmailAndPassword(auth, email, password);
-    setMessage("authMessage", "Account created. Only the authorised owner can list products.", "success");
-  } catch (error) {
-    setMessage("authMessage", error.message, "error");
-  }
-});
+function goSell(){
+  $("sellerArea").scrollIntoView({behavior:"smooth"});
+  if(!currentUser)message("authMessage","Sign in or create an account to list your products.","error");
+  else $("listingFormWrap").classList.remove("hidden");
+}
+["sellButton","heroSell","catalogueSell"].forEach(id=>$(id).addEventListener("click",goSell));
+$("accountButton").addEventListener("click",()=>$("sellerArea").scrollIntoView({behavior:"smooth"}));
 
-$("googleBtn").addEventListener("click", async () => {
-  try {
-    await signInWithPopup(auth, googleProvider);
-  } catch (error) {
-    setMessage("authMessage", error.message, "error");
-  }
-});
-
-$("signOutBtn").addEventListener("click", async () => {
-  try {
-    await signOut(auth);
-  } catch (error) {
-    setMessage("authMessage", error.message, "error");
-  }
-});
-
-$("loginTop").addEventListener("click", () => {
-  $("authSection").scrollIntoView({ behavior: "smooth" });
-});
-
-$("listTop").addEventListener("click", () => {
-  if (!currentUser) {
-    $("authSection").scrollIntoView({ behavior: "smooth" });
-    setMessage("authMessage", "Sign in with your owner account to list products.", "error");
-  } else if (!isOwner) {
-    $("authSection").scrollIntoView({ behavior: "smooth" });
-    setMessage("authMessage", "This account does not have owner permission.", "error");
-  } else {
-    $("listingSection").scrollIntoView({ behavior: "smooth" });
-  }
-});
-
-$("heroSearchBtn").addEventListener("click", () => {
-  $("catalogueSearch").value = $("heroSearch").value;
+function searchProducts(term){
+  $("searchInput").value=term;
   renderCatalogue();
-  $("catalogue").scrollIntoView({ behavior: "smooth" });
-});
-$("heroSearch").addEventListener("keydown", e => {
-  if (e.key === "Enter") $("heroSearchBtn").click();
+  $("products").scrollIntoView({behavior:"smooth"});
+}
+$("topSearchForm").addEventListener("submit",e=>{e.preventDefault();searchProducts($("topSearch").value);});
+$("searchInput").addEventListener("input",renderCatalogue);
+["categoryFilter","countryFilter","sortFilter"].forEach(id=>$(id).addEventListener("change",renderCatalogue));
+document.querySelectorAll(".category").forEach(button=>{
+  button.addEventListener("click",()=>{
+    $("categoryFilter").value=button.dataset.category;
+    renderCatalogue();
+    $("products").scrollIntoView({behavior:"smooth"});
+  });
 });
 
-["catalogueSearch", "categoryFilter", "countryFilter"].forEach(id => {
-  $(id).addEventListener("input", renderCatalogue);
-  $(id).addEventListener("change", renderCatalogue);
-});
-
-function resetProductForm() {
-  $("productForm").reset();
-  $("editId").value = "";
-  $("listingHeading").textContent = "List a Product";
-  $("saveProductBtn").textContent = "Publish Product";
+function resetForm(){
+  $("listingForm").reset();
+  $("editProductId").value="";
+  $("formHeading").textContent="Publish a Product";
+  $("publishBtn").textContent="Publish Product";
   $("cancelEditBtn").classList.add("hidden");
-  setMessage("listingMessage", "");
+  message("listingMessage","");
 }
-
-function startEdit(p) {
-  if (!isOwner) return;
-  $("editId").value = p.id;
-  $("pName").value = p.name || "";
-  $("pCategory").value = p.category || "";
-  $("pPrice").value = p.price ?? "";
-  $("pCurrency").value = p.currency || "USD";
-  $("pQuantity").value = p.quantity || "";
-  $("pMoq").value = p.moq || "";
-  $("pCountry").value = p.country || "";
-  $("pCity").value = p.city || "";
-  $("pImage").value = p.imageUrl || "";
-  $("pBusiness").value = p.businessName || "";
-  $("pWhatsApp").value = p.whatsapp || "";
-  $("pDescription").value = p.description || "";
-  $("listingHeading").textContent = "Edit Product";
-  $("saveProductBtn").textContent = "Save Changes";
+function startEdit(p){
+  if(!currentUser||p.ownerUid!==currentUser.uid)return;
+  $("editProductId").value=p.id;
+  $("productName").value=p.name||"";
+  $("productCategory").value=p.category||"";
+  $("productPrice").value=p.price??"";
+  $("productCurrency").value=p.currency||"USD";
+  $("productMoq").value=p.moq||"";
+  $("productQuantity").value=p.quantity||"";
+  $("productCountry").value=p.country||"";
+  $("productCity").value=p.city||"";
+  $("supplierName").value=p.businessName||"";
+  $("supplierWhatsApp").value=p.whatsapp||"";
+  $("productImage").value=p.imageUrl||"";
+  $("productDescription").value=p.description||"";
+  $("formHeading").textContent="Edit Your Product";
+  $("publishBtn").textContent="Save Changes";
   $("cancelEditBtn").classList.remove("hidden");
-  $("listingSection").scrollIntoView({ behavior: "smooth" });
+  $("listingFormWrap").scrollIntoView({behavior:"smooth"});
 }
+$("cancelEditBtn").addEventListener("click",resetForm);
 
-$("cancelEditBtn").addEventListener("click", resetProductForm);
-
-$("productForm").addEventListener("submit", async e => {
+$("listingForm").addEventListener("submit",async e=>{
   e.preventDefault();
+  if(!currentUser){message("listingMessage","Please sign in first.","error");return;}
 
-  if (!currentUser || !isOwner || currentUser.uid !== OWNER_UID) {
-    setMessage("listingMessage", "Only the authorised owner can list products.", "error");
-    return;
+  const name=$("productName").value.trim();
+  const category=$("productCategory").value;
+  const priceValue=Number($("productPrice").value);
+  const currency=$("productCurrency").value;
+  const country=$("productCountry").value;
+  const imageUrl=imageURL($("productImage").value.trim());
+  const description=$("productDescription").value.trim();
+  const rawPhone=$("supplierWhatsApp").value.trim();
+  const whatsapp=rawPhone?phoneNumber(rawPhone):"";
+
+  if(!name||!category||!country||!description||!imageUrl||!Number.isFinite(priceValue)||priceValue<0){
+    message("listingMessage","Please complete required fields and provide a valid HTTPS image URL.","error");return;
+  }
+  if(!text($("supplierName").value).trim()){
+    message("listingMessage","Enter your business or supplier name.","error");return;
+  }
+  if(rawPhone&&!whatsapp){
+    message("listingMessage","Enter a valid WhatsApp number with country code, using digits only.","error");return;
   }
 
-  const name = $("pName").value.trim();
-  const category = $("pCategory").value;
-  const price = Number($("pPrice").value);
-  const currency = $("pCurrency").value;
-  const country = $("pCountry").value;
-  const imageUrl = safeImageURL($("pImage").value.trim());
-  const description = $("pDescription").value.trim();
-  const rawWhatsApp = $("pWhatsApp").value.trim();
-  const whatsapp = rawWhatsApp ? safeWhatsApp(rawWhatsApp) : "";
-
-  if (!name || !category || !country || !description || !imageUrl ||
-      !Number.isFinite(price) || price < 0) {
-    setMessage("listingMessage", "Fill all required fields and use a valid HTTPS image URL.", "error");
-    return;
-  }
-
-  if (rawWhatsApp && !whatsapp) {
-    setMessage("listingMessage", "Enter a valid WhatsApp number with country code, using digits only.", "error");
-    return;
-  }
-
-  const payload = {
-    name,
-    category,
-    price,
-    currency,
-    quantity: $("pQuantity").value.trim(),
-    moq: $("pMoq").value.trim(),
-    country,
-    city: $("pCity").value.trim(),
-    imageUrl,
-    businessName: $("pBusiness").value.trim(),
+  const data={
+    name,category,price:priceValue,currency,country,imageUrl,description,
+    city:$("productCity").value.trim(),
+    moq:$("productMoq").value.trim(),
+    quantity:$("productQuantity").value.trim(),
+    businessName:$("supplierName").value.trim(),
     whatsapp,
-    description,
-    status: "approved",
-    ownerUid: OWNER_UID,
-    updatedAt: serverTimestamp()
+    ownerUid:currentUser.uid,
+    sellerEmail:currentUser.email||"",
+    status:"approved",
+    updatedAt:serverTimestamp()
   };
-
-  const editId = $("editId").value;
-  const saveButton = $("saveProductBtn");
-  saveButton.disabled = true;
-
-  try {
-    if (editId) {
-      const existing = products.find(p => p.id === editId);
-      if (!existing || existing.ownerUid !== OWNER_UID) {
-        throw new Error("You can only edit products belonging to the owner.");
-      }
-      await updateDoc(doc(db, "products", editId), payload);
-      setMessage("listingMessage", "Product updated successfully.", "success");
-    } else {
-      payload.createdAt = serverTimestamp();
-      await addDoc(collection(db, "products"), payload);
-      setMessage("listingMessage", "Product published successfully.", "success");
+  const id=$("editProductId").value;
+  $("publishBtn").disabled=true;
+  try{
+    if(id){
+      const old=myProducts.find(p=>p.id===id);
+      if(!old||old.ownerUid!==currentUser.uid)throw new Error("You can only edit your own products.");
+      await updateDoc(doc(db,"products",id),data);
+      message("listingMessage","Your product has been updated.","success");
+    }else{
+      data.createdAt=serverTimestamp();
+      await addDoc(collection(db,"products"),data);
+      message("listingMessage","Your product has been published successfully.","success");
     }
-
-    resetProductForm();
-    await loadProducts();
-  } catch (error) {
-    console.error(error);
-    setMessage("listingMessage", "Could not save product: " + error.message, "error");
-  } finally {
-    saveButton.disabled = false;
-  }
+    resetForm();
+    await loadCatalogue();
+    await loadMyProducts();
+  }catch(e){
+    console.error(e);
+    message("listingMessage","Product could not be saved: "+e.message,"error");
+  }finally{$("publishBtn").disabled=false;}
 });
-
-async function removeProduct(p) {
-  if (!isOwner || p.ownerUid !== OWNER_UID) {
-    setMessage("catalogueMessage", "You are not authorised to delete this product.", "error");
-    return;
+async function removeProduct(p){
+  if(!currentUser||p.ownerUid!==currentUser.uid){
+    message("myProductsMessage","You can only delete products published by your own account.","error");return;
   }
-
-  if (!confirm('Delete "' + p.name + '" permanently?')) return;
-
-  try {
-    await deleteDoc(doc(db, "products", p.id));
-    setMessage("catalogueMessage", "Product deleted.", "success");
-    await loadProducts();
-  } catch (error) {
-    console.error(error);
-    setMessage("catalogueMessage", "Could not delete product: " + error.message, "error");
+  if(!confirm('Delete "'+p.name+'" permanently?'))return;
+  try{
+    await deleteDoc(doc(db,"products",p.id));
+    message("myProductsMessage","Product deleted.","success");
+    await loadCatalogue();
+    await loadMyProducts();
+  }catch(e){
+    console.error(e);
+    message("myProductsMessage","Delete failed: "+e.message,"error");
   }
 }
 </script>
 </body>
 </html>
-
-
