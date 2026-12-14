@@ -1,140 +1,539 @@
 
+/* AVENZO GLOBAL MARKETPLACE - HOMEPAGE DESIGN */
 :root {
-  --navy: #10243e;
-  --blue: #1769e0;
-  --cyan: #20c6d7;
-  --ink: #18283b;
-  --muted: #6b7b8f;
-  --bg: #f4f7fb;
-  --line: #e1e8f0;
-  --white: #fff;
+  --av-navy: #102b46;
+  --av-blue: #1769aa;
+  --av-orange: #ff8b35;
+  --av-light: #f3f7fb;
+  --av-text: #192d40;
 }
-* { box-sizing: border-box; }
-body {
+
+body[data-page="home"] {
   margin: 0;
-  background: var(--bg);
-  color: var(--ink);
+  background: #f5f8fc;
+  color: var(--av-text);
   font-family: Inter, Arial, sans-serif;
 }
-a { color: inherit; text-decoration: none; }
-button, input, select, textarea { font: inherit; }
-button, .btn {
-  border: 0; border-radius: 9px; cursor: pointer;
-  background: var(--blue); color: white; padding: 12px 17px;
-  font-weight: 700; display: inline-block;
+
+body[data-page="home"] a {
+  text-decoration: none;
 }
-button:hover, .btn:hover { filter: brightness(.94); }
-.btn.secondary { background: #e8f1ff; color: var(--blue); }
-.btn.dark { background: var(--navy); }
-.site-header {
-  background: #fff; border-bottom: 1px solid var(--line);
-  position: sticky; top: 0; z-index: 20;
+
+.avenzo-news {
+  min-height: 37px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #0c2035;
+  color: white;
+  font-size: 12px;
 }
-.topline {
-  background: var(--navy); color: #dce9ff; text-align: center;
-  padding: 7px 12px; font-size: 12px;
+
+.news-label {
+  flex-shrink: 0;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  padding: 0 17px;
+  background: #ff8b35;
+  color: #17283a;
+  font-weight: 900;
+  letter-spacing: 1px;
+  z-index: 1;
 }
-.nav {
-  max-width: 1200px; margin: auto; padding: 14px 20px;
-  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+
+.news-window {
+  overflow: hidden;
+  flex: 1;
+  white-space: nowrap;
 }
-.brand { display: flex; align-items: center; gap: 9px; min-width: 175px; }
-.brand svg { width: 43px; height: 43px; }
-.brand-name { font-size: 22px; font-weight: 900; letter-spacing: 1px; color: var(--navy); }
-.brand-tag { font-size: 10px; color: var(--muted); letter-spacing: 1.1px; }
-.navlinks { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
-.navlinks a { font-size: 13px; font-weight: 700; }
-.navlinks a:hover { color: var(--blue); }
-.nav-spacer { flex: 1; }
-.container { max-width: 1200px; margin: auto; padding: 25px 20px 55px; }
-.hero {
-  background: linear-gradient(120deg,#10243e,#1555a8 68%,#16a5bc);
-  color: white; padding: 54px 38px; border-radius: 20px;
-  display: grid; grid-template-columns: 1.5fr 1fr; gap: 25px;
-  align-items: center; overflow: hidden;
+
+.news-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 65px;
+  padding-left: 30px;
+  animation: avenzoTicker 32s linear infinite;
 }
-.hero h1 { font-size: clamp(32px,5vw,52px); line-height: 1.08; margin: 12px 0; }
-.hero p { color: #e1efff; line-height: 1.7; max-width: 650px; }
-.hero-art { text-align: center; font-size: 100px; }
-.eyebrow { color: var(--cyan); font-size: 12px; font-weight: 900; letter-spacing: 2px; }
-.searchbar { display: flex; gap: 8px; margin-top: 23px; }
-.searchbar input { flex: 1; min-width: 0; }
-input, select, textarea {
-  width: 100%; padding: 12px; border: 1px solid #d6e0ec;
-  border-radius: 9px; background: white; color: var(--ink);
+
+.news-track span::before {
+  content: "◆";
+  color: #ffad65;
+  margin-right: 12px;
 }
-textarea { min-height: 100px; resize: vertical; }
-.section-head {
-  display: flex; justify-content: space-between; align-items: center;
-  gap: 12px; margin: 30px 0 15px; flex-wrap: wrap;
+
+.news-window:hover .news-track {
+  animation-play-state: paused;
 }
-.section-head h2 { margin: 0; font-size: 23px; }
-.muted { color: var(--muted); font-size: 13px; }
-.grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
-.card {
-  background: white; border: 1px solid var(--line); border-radius: 14px;
-  overflow: hidden; transition: transform .15s, box-shadow .15s;
+
+@keyframes avenzoTicker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
-.card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px #10243e12; }
-.product-image { width: 100%; height: 180px; object-fit: cover; background: #eaf0f8; display: block; }
-.card-body { padding: 14px; }
-.card h3 { margin: 0 0 9px; font-size: 16px; }
-.price { color: var(--blue); font-size: 20px; font-weight: 900; margin: 10px 0; }
-.pill {
-  display: inline-block; padding: 5px 8px; border-radius: 30px;
-  background: #eaf3ff; color: #1959a8; font-size: 11px; font-weight: 700;
+
+.avenzo-header {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 17px 25px;
+  padding: 18px clamp(16px, 4vw, 65px);
+  background: white;
+  border-bottom: 1px solid #e2eaf2;
+  box-shadow: 0 5px 22px #102b4609;
 }
-.card-actions { display: flex; gap: 7px; margin-top: 12px; }
-.card-actions .btn, .card-actions button { flex: 1; text-align: center; padding: 10px 8px; font-size: 12px; }
-.panel {
-  background: white; border: 1px solid var(--line); border-radius: 16px;
-  padding: 23px; margin-bottom: 18px;
+
+.avenzo-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--av-navy);
 }
-.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-.field { display: flex; flex-direction: column; gap: 7px; }
-.field.full { grid-column: 1 / -1; }
-label { font-size: 13px; font-weight: 800; }
-.page-title { margin: 0 0 8px; font-size: 30px; }
-.category-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 13px; }
-.category {
-  display: block; background: white; padding: 20px; border-radius: 13px;
-  border: 1px solid var(--line); text-align: center; font-weight: 800;
+
+.brand-symbol {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px 13px 13px 4px;
+  background: linear-gradient(135deg, #1769aa, #102b46);
+  color: white;
+  font-size: 26px;
+  font-weight: 900;
+  box-shadow: 0 5px 13px #1769aa38;
 }
-.category span { display: block; font-size: 32px; margin-bottom: 10px; }
-.category:hover { border-color: var(--blue); color: var(--blue); }
-.filters { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; margin: 18px 0; }
-.status { margin: 12px 0; font-size: 14px; color: #1d6a44; }
-.status.error { color: #b42318; }
-.chat-layout { display: grid; grid-template-columns: 280px 1fr; gap: 16px; }
-.chat-list { max-height: 520px; overflow: auto; }
-.chat-person { padding: 12px; border-bottom: 1px solid var(--line); cursor: pointer; }
-.chat-person:hover { background: #eef5ff; }
-.chat-window { min-height: 350px; display: flex; flex-direction: column; }
-.chat-messages { flex: 1; min-height: 260px; max-height: 420px; overflow: auto; padding: 10px; }
-.bubble { background: #edf3fb; border-radius: 13px; padding: 10px 13px; margin: 8px 0; max-width: 80%; overflow-wrap: anywhere; }
-.bubble.mine { background: #dceaff; margin-left: auto; }
-.chat-compose { display: flex; gap: 8px; padding-top: 10px; }
-.chat-compose input { flex: 1; }
-.footer { background: var(--navy); color: white; padding: 28px 20px; text-align: center; }
-.footer small { color: #c3d5ed; line-height: 2; }
-.empty { padding: 30px; text-align: center; color: var(--muted); background: white; border-radius: 12px; }
-@media(max-width:900px) {
-  .grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .category-grid { grid-template-columns: repeat(2,1fr); }
-  .hero { grid-template-columns: 1fr; padding: 34px 22px; }
-  .hero-art { display: none; }
+
+.avenzo-brand strong {
+  display: block;
+  font-size: 25px;
+  letter-spacing: 2px;
 }
-@media(max-width:600px) {
-  .nav { gap: 12px; padding: 12px; }
-  .navlinks { gap: 11px; }
-  .navlinks a { font-size: 12px; }
-  .nav-spacer { display: none; }
-  .grid { grid-template-columns: 1fr 1fr; gap: 9px; }
-  .product-image { height: 135px; }
-  .card-body { padding: 10px; }
-  .card h3 { font-size: 14px; }
-  .price { font-size: 17px; }
-  .form-grid, .filters, .chat-layout { grid-template-columns: 1fr; }
-  .hero h1 { font-size: 34px; }
-  .container { padding: 18px 12px 35px; }
+
+.avenzo-brand small {
+  display: block;
+  margin-top: 3px;
+  color: #718197;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.header-search {
+  display: flex;
+  flex: 1 1 280px;
+  max-width: 540px;
+  border: 2px solid var(--av-blue);
+  border-radius: 8px;
+  overflow: hidden;
+  background: white;
+}
+
+.header-search input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  padding: 13px 15px;
+  font-size: 14px;
+}
+
+.header-search button {
+  border: 0;
+  padding: 0 22px;
+  background: var(--av-blue);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.avenzo-nav {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.avenzo-nav a {
+  padding: 10px 13px;
+  color: #34475b;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 6px;
+  transition: background .2s, color .2s;
+}
+
+.avenzo-nav a:hover {
+  background: #edf5fc;
+  color: var(--av-blue);
+}
+
+.avenzo-nav .nav-signup {
+  margin-left: auto;
+  padding: 11px 20px;
+  background: var(--av-orange);
+  color: #17283a;
+}
+
+.avenzo-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 25px;
+  min-height: 405px;
+  margin: 25px clamp(12px, 3vw, 42px);
+  padding: clamp(28px, 5vw, 65px);
+  overflow: hidden;
+  border-radius: 20px;
+  color: white;
+  background:
+    radial-gradient(ellipse at 85% 15%, #2786c7 0, transparent 38%),
+    radial-gradient(ellipse at 10% 100%, #164c75 0, transparent 45%),
+    linear-gradient(120deg, #0c2035, #103b60 70%, #1769aa);
+  box-shadow: 0 20px 45px #102b4625;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 620px;
+}
+
+.hero-tag,
+.section-kicker {
+  color: #ffb276;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.hero-content h1 {
+  margin: 19px 0;
+  font-size: clamp(34px, 4.5vw, 57px);
+  line-height: 1.08;
+  letter-spacing: -1.7px;
+}
+
+.hero-content > p {
+  max-width: 520px;
+  color: #d4e3f1;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.hero-button {
+  display: inline-block;
+  padding: 14px 20px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.hero-button.primary {
+  background: var(--av-orange);
+  color: #17283a;
+}
+
+.hero-button.secondary {
+  border: 1px solid #ffffff80;
+  color: white;
+}
+
+.hero-owner {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 30px;
+}
+
+.owner-avatar {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff65;
+  border-radius: 50%;
+  background: #ffffff16;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.hero-owner small,
+.hero-owner strong {
+  display: block;
+}
+
+.hero-owner small {
+  margin-bottom: 4px;
+  color: #bcd2e4;
+  font-size: 9px;
+  letter-spacing: 1.6px;
+}
+
+.hero-owner strong {
+  font-size: 13px;
+}
+
+.hero-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 300px;
+}
+
+.visual-globe {
+  display: grid;
+  place-items: center;
+  width: clamp(130px, 17vw, 210px);
+  height: clamp(130px, 17vw, 210px);
+  border: 1px solid #ffffff4a;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #ffffff35, #ffffff08 65%);
+  box-shadow: 0 0 80px #50b5ff32, inset 0 0 35px #ffffff15;
+  font-size: clamp(70px, 9vw, 115px);
+}
+
+.visual-orbit {
+  position: absolute;
+  width: 270px;
+  height: 270px;
+  border: 1px solid #ffffff26;
+  border-radius: 50%;
+}
+
+.orbit-two {
+  width: 340px;
+  height: 220px;
+  transform: rotate(-32deg);
+}
+
+.floating-card {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid #ffffff38;
+  border-radius: 10px;
+  background: #ffffffed;
+  color: #17334d;
+  box-shadow: 0 12px 25px #06182a3d;
+}
+
+.floating-card > span {
+  font-size: 25px;
+}
+
+.floating-card strong,
+.floating-card small {
+  display: block;
+}
+
+.floating-card strong {
+  font-size: 11px;
+}
+
+.floating-card small {
+  margin-top: 4px;
+  color: #718197;
+  font-size: 9px;
+}
+
+.card-products { top: 5%; left: 0; }
+.card-suppliers { right: -3%; top: 42%; }
+.card-world { bottom: 2%; left: 5%; }
+
+.avenzo-quick-links {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin: 0 clamp(12px, 3vw, 42px);
+}
+
+.avenzo-quick-links a {
+  display: grid;
+  gap: 7px;
+  padding: 22px;
+  border: 1px solid #e4ebf2;
+  border-radius: 12px;
+  background: white;
+  color: var(--av-text);
+  transition: transform .2s, box-shadow .2s;
+}
+
+.avenzo-quick-links a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px #102b4610;
+}
+
+.avenzo-quick-links span {
+  font-size: 26px;
+}
+
+.avenzo-quick-links strong {
+  font-size: 14px;
+}
+
+.avenzo-quick-links small {
+  color: #74849a;
+  font-size: 11px;
+}
+
+.home-section {
+  margin: 48px clamp(12px, 3vw, 42px);
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.section-heading h2 {
+  margin: 8px 0;
+  color: var(--av-navy);
+  font-size: clamp(23px, 3vw, 31px);
+}
+
+.section-heading p {
+  margin: 6px 0 0;
+  color: #728197;
+  font-size: 13px;
+}
+
+.section-heading > a {
+  color: var(--av-blue);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+body[data-page="home"] .category-grid,
+body[data-page="home"] .product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.avenzo-bottom-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin: 45px clamp(12px, 3vw, 42px);
+  padding: 32px;
+  border-radius: 15px;
+  background: #e8f2fb;
+}
+
+.avenzo-bottom-banner > div > span {
+  color: var(--av-blue);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.avenzo-bottom-banner h2 {
+  margin: 10px 0;
+  color: var(--av-navy);
+}
+
+.avenzo-bottom-banner p {
+  color: #63778b;
+  font-size: 13px;
+}
+
+.avenzo-bottom-banner > a {
+  padding: 14px 20px;
+  border-radius: 7px;
+  background: var(--av-blue);
+  color: white;
+  font-weight: 800;
+}
+
+.avenzo-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 35px clamp(16px, 4vw, 65px);
+  background: #0c2035;
+  color: #dce7f1;
+}
+
+.footer-brand {
+  color: white;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.avenzo-footer p {
+  color: #b2c2d2;
+  font-size: 12px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.footer-links a {
+  color: #e2edf7;
+  font-size: 12px;
+}
+
+.footer-copy {
+  width: 100%;
+  padding-top: 16px;
+  border-top: 1px solid #ffffff20;
+}
+
+@media (max-width: 950px) {
+  .avenzo-header { gap: 14px; }
+  .header-search { order: 2; max-width: none; }
+  .avenzo-nav { order: 3; }
+  .avenzo-hero { grid-template-columns: 1fr; }
+  .hero-visual { min-height: 280px; }
+  .avenzo-quick-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body[data-page="home"] .category-grid,
+  body[data-page="home"] .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 520px) {
+  .news-label { padding: 0 9px; font-size: 9px; }
+  .avenzo-header { padding: 15px; }
+  .avenzo-brand strong { font-size: 21px; }
+  .avenzo-nav { gap: 4px; }
+  .avenzo-nav a { padding: 9px 8px; font-size: 11px; }
+  .avenzo-nav .nav-signup { margin-left: 0; }
+  .avenzo-hero { margin: 13px; padding: 25px 20px; }
+  .hero-content h1 { font-size: 36px; }
+  .hero-visual { min-height: 230px; }
+  .visual-orbit { width: 210px; height: 210px; }
+  .orbit-two { width: 260px; height: 170px; }
+  .floating-card { padding: 8px; }
+  .floating-card strong { font-size: 9px; }
+  .floating-card small { font-size: 8px; }
+  .card-suppliers { right: 0; }
+  .avenzo-quick-links { gap: 9px; }
+  .avenzo-quick-links a { padding: 15px; }
+  body[data-page="home"] .category-grid,
+  body[data-page="home"] .product-grid { grid-template-columns: 1fr; }
+  .avenzo-bottom-banner { padding: 22px; }
 }
