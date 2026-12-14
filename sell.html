@@ -1,36 +1,297 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sell Products | AVENZO</title>
-  <link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .sell-wrap{max-width:1100px;margin:35px auto;padding:0 18px}
+    .sell-hero{background:linear-gradient(120deg,#123c70,#087e8b);color:white;padding:32px;border-radius:16px;margin-bottom:25px}
+    .sell-hero h1{font-size:30px;margin:0 0 10px}
+    .sell-hero p{margin:0;line-height:1.7}
+    .sell-layout{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:start}
+    .sell-card{background:white;border:1px solid #e3e8ef;border-radius:14px;padding:24px;box-shadow:0 5px 22px #132b4610}
+    .sell-card h2{font-size:20px;margin:0 0 20px;color:#163a60}
+    .field{margin-bottom:16px}
+    .field label{display:block;font-weight:600;font-size:14px;margin-bottom:7px;color:#28384c}
+    .field input,.field select,.field textarea{box-sizing:border-box;width:100%;padding:12px;border:1px solid #cfd8e3;border-radius:8px;font:inherit;background:#fff}
+    .field textarea{min-height:110px;resize:vertical}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .photo-box{border:2px dashed #9db4c9;background:#f6faff;border-radius:12px;padding:22px;text-align:center}
+    .photo-box input{max-width:100%}
+    .photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:15px}
+    .photo-grid img{width:100%;height:110px;object-fit:cover;border-radius:8px;border:1px solid #ddd}
+    .hint{font-size:12px;color:#66778b;line-height:1.6}
+    .submit-btn{width:100%;border:0;border-radius:9px;background:#f5a623;color:#152b40;font-weight:750;font-size:16px;padding:15px;cursor:pointer}
+    .submit-btn:hover{background:#ffc04f}
+    .preview{position:sticky;top:20px}
+    .preview-main{width:100%;height:240px;object-fit:contain;background:#f5f7fa;border-radius:10px}
+    .preview-title{font-size:20px;font-weight:700;margin:18px 0 8px}
+    .preview-price{font-size:25px;font-weight:800;color:#d16c13}
+    .preview-contact{background:#edf7fa;border-radius:10px;padding:15px;margin-top:18px;line-height:1.8;font-size:14px}
+    .status{display:none;margin-top:14px;padding:12px;border-radius:8px;background:#fff4dc;color:#79520c;font-size:14px}
+    @media(max-width:760px){.sell-layout{grid-template-columns:1fr}.preview{position:static}.two{grid-template-columns:1fr}.sell-hero h1{font-size:24px}}
+  </style>
 </head>
 <body data-page="sell">
-  <div id="site-header"></div>
-  <main class="container">
-    <h1 class="page-title">List Your Product</h1>
-    <p class="muted">Add accurate product details to help international buyers find you.</p>
-    <div class="panel">
-      <form id="product-form" class="form-grid">
-        <div class="field full"><label>Product name *</label><input name="name" required maxlength="120" placeholder="e.g. Handmade leather bags"></div>
-        <div class="field"><label>Price *</label><input name="price" type="number" min="0" step="0.01" required placeholder="e.g. 25"></div>
-        <div class="field"><label>Currency</label><select name="currency"><option>USD</option><option>PKR</option><option>GBP</option><option>EUR</option><option>CNY</option><option>AED</option></select></div>
-        <div class="field"><label>Category *</label><select name="category" required>
-          <option value="">Choose category</option>
-          <option>Electronics</option><option>Machinery</option><option>Clothing & Apparel</option>
-          <option>Home & Garden</option><option>Agriculture</option><option>Beauty & Personal Care</option>
-          <option>Automotive</option><option>Packaging</option><option>Construction</option>
-          <option>Sports & Outdoors</option><option>Food & Beverages</option><option>Other</option>
-        </select></div>
-        <div class="field"><label>Country *</label><input name="country" required placeholder="e.g. Pakistan"></div>
-        <div class="field"><label>Minimum order quantity (MOQ)</label><input name="moq" placeholder="e.g. 50 pieces"></div>
-        <div class="field full"><label>Product photo URL (HTTPS) *</label><input name="imageUrl" type="url" required placeholder="https://example.com/product-photo.jpg"><small class="muted">Use a direct HTTPS image link. Uploading a photo from your computer is not enabled in this version.</small></div>
-        <div class="field full"><label>Description *</label><textarea name="description" required maxlength="4000" placeholder="Describe quality, specifications, packaging and delivery details…"></textarea></div>
-        <div class="field full"><button type="submit">Publish Product</button><div id="status" class="status"></div></div>
+  <header id="site-header"></header>
+
+  <main class="sell-wrap">
+    <section class="sell-hero">
+      <h1>Sell Globally with AVENZO</h1>
+      <p>Showcase your products to international buyers. Add product photos, pricing, business information and supplier contact details.</p>
+    </section>
+
+    <div class="sell-layout">
+      <form class="sell-card" id="avenzo-sell-form">
+        <h2>Product Information</h2>
+
+        <div class="field">
+          <label for="productName">Product name *</label>
+          <input id="productName" name="title" required maxlength="120" placeholder="e.g. Premium Cotton T-Shirts">
+        </div>
+
+        <div class="two">
+          <div class="field">
+            <label for="category">Category *</label>
+            <select id="category" name="category" required>
+              <option value="">Choose category</option>
+              <option>Electronics</option><option>Clothing & Apparel</option>
+              <option>Home & Garden</option><option>Machinery</option>
+              <option>Beauty & Personal Care</option><option>Food & Agriculture</option>
+              <option>Automotive</option><option>Packaging</option>
+              <option>Furniture</option><option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="currency">Currency *</label>
+            <select id="currency" name="currency">
+              <option value="USD">USD ($)</option><option value="GBP">GBP (£)</option>
+              <option value="EUR">EUR (€)</option><option value="PKR">PKR (Rs.)</option>
+              <option value="CAD">CAD ($)</option><option value="AUD">AUD ($)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="two">
+          <div class="field">
+            <label for="price">Price per unit *</label>
+            <input id="price" name="price" type="number" min="0.01" step="0.01" required placeholder="e.g. 12.50">
+          </div>
+          <div class="field">
+            <label for="moq">Minimum order quantity (MOQ) *</label>
+            <input id="moq" name="moq" type="number" min="1" step="1" required placeholder="e.g. 50">
+          </div>
+        </div>
+
+        <div class="two">
+          <div class="field">
+            <label for="stock">Available stock</label>
+            <input id="stock" name="stock" type="number" min="0" step="1" placeholder="e.g. 1000">
+          </div>
+          <div class="field">
+            <label for="leadTime">Processing time</label>
+            <input id="leadTime" name="leadTime" placeholder="e.g. 7–14 days">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="description">Product description *</label>
+          <textarea id="description" name="description" required maxlength="5000" placeholder="Describe materials, size, specifications, quality and packaging..."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="photos">Product photo gallery *</label>
+          <div class="photo-box">
+            <p><strong>Select up to 8 product photos</strong></p>
+            <input id="photos" name="photos" type="file" accept="image/*" multiple required>
+            <p class="hint">Choose photos from your computer. Preview appears below. Use clear photos that you own or have permission to use.</p>
+            <div id="photo-grid" class="photo-grid"></div>
+          </div>
+        </div>
+
+        <h2 style="margin-top:28px">Supplier / Company Information</h2>
+
+        <div class="field">
+          <label for="company">Company or supplier name *</label>
+          <input id="company" name="company" required maxlength="120" placeholder="Your registered business name">
+        </div>
+
+        <div class="two">
+          <div class="field">
+            <label for="country">Supplier country *</label>
+            <select id="country" name="country" required>
+              <option value="">Select country</option>
+              <option>Pakistan</option><option>China</option><option>United Kingdom</option>
+              <option>United States</option><option>Canada</option><option>Australia</option>
+              <option>United Arab Emirates</option><option>Turkey</option><option>India</option>
+              <option>Germany</option><option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="city">City</label>
+            <input id="city" name="city" placeholder="City / region">
+          </div>
+        </div>
+
+        <div class="two">
+          <div class="field">
+            <label for="supplierEmail">Business email *</label>
+            <input id="supplierEmail" name="supplierEmail" type="email" required placeholder="sales@company.com">
+          </div>
+          <div class="field">
+            <label for="phone">Phone / WhatsApp</label>
+            <input id="phone" name="phone" type="tel" placeholder="+92... / international code">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="shipping">Shipping and delivery terms</label>
+          <input id="shipping" name="shipping" placeholder="e.g. Worldwide shipping; FOB / EXW">
+        </div>
+
+        <div class="field">
+          <label for="website">Company website (optional)</label>
+          <input id="website" name="website" type="url" placeholder="https://yourcompany.com">
+        </div>
+
+        <button class="submit-btn" type="submit">Submit Product for Listing</button>
+        <div id="form-status" class="status" role="status"></div>
+        <p class="hint">Submitting this form does not automatically publish a listing. Connect it to your Firebase database and configure the appropriate publishing permissions first.</p>
       </form>
+
+      <aside class="sell-card preview">
+        <h2>Live Product Preview</h2>
+        <img id="preview-main" class="preview-main" alt="Selected product preview" src="https://placehold.co/600x400/f1f5f9/64748b?text=Product+Photo">
+        <div id="preview-thumbs" class="photo-grid"></div>
+        <div class="preview-title" id="preview-title">Your product name</div>
+        <div class="preview-price" id="preview-price">Price will appear here</div>
+        <p id="preview-category" class="hint">Product category</p>
+        <p id="preview-moq">Minimum order quantity: —</p>
+        <p id="preview-description" class="hint">Your product description will appear here.</p>
+        <div class="preview-contact">
+          <strong>Supplier details</strong>
+          <div id="preview-company">Company: —</div>
+          <div id="preview-country">Country: —</div>
+          <div id="preview-email">Email: —</div>
+          <div id="preview-phone">Phone: —</div>
+          <div id="preview-shipping">Shipping: —</div>
+          <p class="hint">Preview only. Supplier details become visible to buyers after the listing is saved and published according to your site's rules.</p>
+        </div>
+      </aside>
     </div>
   </main>
-  <div id="site-footer"></div>
+
+  <footer id="site-footer"></footer>
+
+  <script>
+    const form = document.getElementById('avenzo-sell-form');
+    const photosInput = document.getElementById('photos');
+    const photoGrid = document.getElementById('photo-grid');
+    const thumbs = document.getElementById('preview-thumbs');
+    const mainPhoto = document.getElementById('preview-main');
+    const statusBox = document.getElementById('form-status');
+    let previewUrls = [];
+
+    const fieldMap = {
+      productName: 'preview-title',
+      description: 'preview-description',
+      category: 'preview-category',
+      moq: 'preview-moq',
+      company: 'preview-company',
+      country: 'preview-country',
+      supplierEmail: 'preview-email',
+      phone: 'preview-phone',
+      shipping: 'preview-shipping'
+    };
+
+    Object.entries(fieldMap).forEach(([inputId, outputId]) => {
+      document.getElementById(inputId).addEventListener('input', updatePreview);
+      document.getElementById(inputId).addEventListener('change', updatePreview);
+    });
+
+    ['price', 'currency'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updatePrice);
+      document.getElementById(id).addEventListener('change', updatePrice);
+    });
+
+    function updatePreview() {
+      const val = id => document.getElementById(id).value.trim();
+      document.getElementById('preview-title').textContent = val('productName') || 'Your product name';
+      document.getElementById('preview-description').textContent = val('description') || 'Your product description will appear here.';
+      document.getElementById('preview-category').textContent = val('category') || 'Product category';
+      document.getElementById('preview-moq').textContent = 'Minimum order quantity: ' + (val('moq') || '—');
+      document.getElementById('preview-company').textContent = 'Company: ' + (val('company') || '—');
+      document.getElementById('preview-country').textContent = 'Country: ' + (val('country') || '—');
+      document.getElementById('preview-email').textContent = 'Email: ' + (val('supplierEmail') || '—');
+      document.getElementById('preview-phone').textContent = 'Phone: ' + (val('phone') || '—');
+      document.getElementById('preview-shipping').textContent = 'Shipping: ' + (val('shipping') || '—');
+    }
+
+    function updatePrice() {
+      const price = Number(document.getElementById('price').value);
+      const currency = document.getElementById('currency').value;
+      const symbols = {USD:'$',GBP:'£',EUR:'€',PKR:'Rs. ',CAD:'C$',AUD:'A$'};
+      document.getElementById('preview-price').textContent =
+        price > 0 ? symbols[currency] + price.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}) + ' / unit' : 'Price will appear here';
+    }
+
+    photosInput.addEventListener('change', () => {
+      previewUrls.forEach(URL.revokeObjectURL);
+      previewUrls = [];
+      photoGrid.replaceChildren();
+      thumbs.replaceChildren();
+
+      const files = Array.from(photosInput.files || []);
+      if (files.length > 8) {
+        statusBox.style.display = 'block';
+        statusBox.textContent = 'Please select no more than 8 photos.';
+        photosInput.value = '';
+        return;
+      }
+      if (files.some(file => !file.type.startsWith('image/'))) {
+        statusBox.style.display = 'block';
+        statusBox.textContent = 'Only image files are allowed.';
+        photosInput.value = '';
+        return;
+      }
+      const totalSize = files.reduce((sum, file) => sum + file.size, 0);
+      if (totalSize > 20 * 1024 * 1024) {
+        statusBox.style.display = 'block';
+        statusBox.textContent = 'Please choose photos with a combined size under 20 MB.';
+        photosInput.value = '';
+        return;
+      }
+
+      statusBox.style.display = 'none';
+      files.forEach((file, index) => {
+        const url = URL.createObjectURL(file);
+        previewUrls.push(url);
+
+        const img = document.createElement('img');
+        img.src = url;
+        img.alt = 'Product photo ' + (index + 1);
+        img.title = 'Click to view as main photo';
+        img.style.cursor = 'pointer';
+        img.addEventListener('click', () => { mainPhoto.src = url; });
+        photoGrid.appendChild(img);
+
+        const thumb = img.cloneNode();
+        thumb.addEventListener('click', () => { mainPhoto.src = url; });
+        thumbs.appendChild(thumb);
+
+        if (index === 0) mainPhoto.src = url;
+      });
+    });
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      statusBox.style.display = 'block';
+      statusBox.textContent = 'Photo preview is ready, but product saving is not connected in this page yet. The Firebase app.js integration must be updated before listings can be saved online.';
+    });
+  </script>
+
+  <script type="module" src="app.js"></script>
 </body>
 </html>
