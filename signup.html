@@ -1,0 +1,27 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create Account | AVENZO</title>
+  <link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script>
+</head>
+<body data-page="signup">
+  <div id="site-header"></div>
+  <main class="container" style="max-width:620px">
+    <div class="panel">
+      <h1>Create your AVENZO account</h1>
+      <p class="muted">Join as a buyer or seller.</p>
+      <form id="signup-form" class="form-grid">
+        <div class="field full"><label>Full name *</label><input name="name" required maxlength="100" autocomplete="name"></div>
+        <div class="field full"><label>Email *</label><input name="email" type="email" required autocomplete="email"></div>
+        <div class="field full"><label>Password (at least 6 characters) *</label><input name="password" type="password" minlength="6" required autocomplete="new-password"></div>
+        <div class="field full"><button type="submit">Create Account</button><div id="status" class="status"></div></div>
+      </form>
+      <button id="google-signup" class="btn secondary" style="width:100%;margin-top:12px">Continue with Google</button>
+      <p class="muted">Already registered? <a href="login.html"><b>Sign in</b></a></p>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>
