@@ -3,228 +3,159 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <title>AVENZO | Global Trade Marketplace</title>
-
-  <meta name="description"
-        content="Discover products, connect with suppliers and grow your international business with AVENZO.">
-
-  <meta name="theme-color" content="#10243e">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AVENZO | Global Business Marketplace</title>
+  <meta name="description" content="AVENZO connects buyers, suppliers and businesses around the world. Founded by Mian Abdullah Gulzar.">
   <link rel="stylesheet" href="style.css">
-  <script type="module" src="app.js"></script>
 </head>
-
 <body data-page="home">
 
-  <!-- Header and navigation are loaded by app.js -->
-  <div id="site-header"></div>
+  <!-- TOP NEWS / ANNOUNCEMENT LINE -->
+  <div class="avenzo-news">
+    <div class="news-label">AVENZO NEWS</div>
+    <div class="news-window">
+      <div class="news-track">
+        <span>Welcome to AVENZO — Your Global Business Marketplace</span>
+        <span>Discover products and connect with suppliers worldwide</span>
+        <span>AVENZO Founder & Owner: Mian Abdullah Gulzar</span>
+        <span>Welcome to AVENZO — Your Global Business Marketplace</span>
+      </div>
+    </div>
+  </div>
 
-  <main class="container">
+  <!-- MAIN NAVIGATION -->
+  <header class="avenzo-header">
+    <a class="avenzo-brand" href="index.html">
+      <span class="brand-symbol">A</span>
+      <span>
+        <strong>AVENZO</strong>
+        <small>GLOBAL MARKETPLACE</small>
+      </span>
+    </a>
 
-    <!-- HERO SECTION -->
-    <section class="hero">
-      <div>
-        <div class="eyebrow">YOUR GLOBAL BUSINESS STARTS HERE</div>
+    <div class="header-search">
+      <input id="home-search" type="search"
+             placeholder="Search products, suppliers and companies">
+      <button type="button" onclick="document.getElementById('home-q')?.click()">
+        Search
+      </button>
+    </div>
 
-        <h1>
-          Source smarter.<br>
-          Trade worldwide.
-        </h1>
+    <nav class="avenzo-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="categories.html">Categories</a>
+      <a href="sell.html">Sell Products</a>
+      <a href="messages.html">Messages</a>
+      <a href="account.html">My Account</a>
+      <a class="nav-signup" href="signup.html">Join Free</a>
+    </nav>
+  </header>
 
+  <!-- MAIN BANNER / LARGE FRAME -->
+  <main>
+    <section class="avenzo-hero">
+      <div class="hero-content">
+        <span class="hero-tag">YOUR WORLD. YOUR MARKETPLACE.</span>
+        <h1>Discover Products.<br>Connect With Suppliers.</h1>
         <p>
-          Discover products, connect with suppliers and explore
-          business opportunities from around the world.
-          Welcome to AVENZO, your international marketplace.
+          Explore products, discover suppliers and build business
+          connections across international markets with AVENZO.
         </p>
 
-        <form id="home-search" class="searchbar">
-          <input
-            id="home-q"
-            type="search"
-            placeholder="What products are you looking for?"
-            aria-label="Search products"
-          >
-          <button type="submit">Search</button>
-        </form>
+        <div class="hero-actions">
+          <a class="hero-button primary" href="products.html">Explore Products</a>
+          <a class="hero-button secondary" href="sell.html">Start Selling</a>
+        </div>
 
-        <p>
-          <a class="btn secondary" href="products.html">
-            Explore Products
-          </a>
-
-          <a class="btn dark" href="sell.html">
-            Start Selling
-          </a>
-        </p>
-
-        <p class="muted" style="color:#e1efff">
-          Global opportunities. One marketplace.
-        </p>
+        <div class="hero-owner">
+          <span class="owner-avatar">A</span>
+          <span>
+            <small>FOUNDED BY</small>
+            <strong>Mian Abdullah Gulzar</strong>
+          </span>
+        </div>
       </div>
 
-      <div class="hero-art" aria-hidden="true">
-        🌐
+      <div class="hero-visual">
+        <div class="visual-orbit orbit-one"></div>
+        <div class="visual-orbit orbit-two"></div>
+        <div class="visual-globe">🌐</div>
+        <div class="floating-card card-products">
+          <span>📦</span>
+          <div><strong>Global Products</strong><small>Explore the marketplace</small></div>
+        </div>
+        <div class="floating-card card-suppliers">
+          <span>🤝</span>
+          <div><strong>Business Connections</strong><small>Meet suppliers and buyers</small></div>
+        </div>
+        <div class="floating-card card-world">
+          <span>🌍</span>
+          <div><strong>Worldwide Reach</strong><small>Discover new markets</small></div>
+        </div>
       </div>
     </section>
 
     <!-- QUICK LINKS -->
-    <section>
-      <div class="section-head">
-        <h2>Explore AVENZO</h2>
-      </div>
-
-      <div class="grid">
-
-        <a class="card" href="products.html">
-          <div class="card-body">
-            <div style="font-size:38px">🛍️</div>
-            <h3>Browse Products</h3>
-            <p class="muted">
-              Explore products listed by marketplace sellers.
-            </p>
-            <span class="pill">Explore →</span>
-          </div>
-        </a>
-
-        <a class="card" href="categories.html">
-          <div class="card-body">
-            <div style="font-size:38px">🗂️</div>
-            <h3>Categories</h3>
-            <p class="muted">
-              Find products by industry and category.
-            </p>
-            <span class="pill">Browse →</span>
-          </div>
-        </a>
-
-        <a class="card" href="sell.html">
-          <div class="card-body">
-            <div style="font-size:38px">🏪</div>
-            <h3>Sell Products</h3>
-            <p class="muted">
-              Sign in and create your product listing.
-            </p>
-            <span class="pill">Start Selling →</span>
-          </div>
-        </a>
-
-        <a class="card" href="signup.html">
-          <div class="card-body">
-            <div style="font-size:38px">🤝</div>
-            <h3>Join AVENZO</h3>
-            <p class="muted">
-              Create an account to get started.
-            </p>
-            <span class="pill">Sign Up →</span>
-          </div>
-        </a>
-
-      </div>
+    <section class="avenzo-quick-links">
+      <a href="products.html"><span>🛍️</span><strong>Browse Products</strong><small>Explore available listings</small></a>
+      <a href="categories.html"><span>▦</span><strong>Shop by Category</strong><small>Find products easily</small></a>
+      <a href="sell.html"><span>🏢</span><strong>Supplier Centre</strong><small>Submit a product listing</small></a>
+      <a href="messages.html"><span>✉️</span><strong>Business Messages</strong><small>Connect with users</small></a>
     </section>
 
-    <!-- CATEGORIES -->
-    <section>
-      <div class="section-head">
+    <!-- EXISTING PRODUCT SECTIONS -->
+    <section class="home-section">
+      <div class="section-heading">
         <div>
-          <h2>Shop by Category</h2>
-          <p class="muted">Discover products across different industries.</p>
+          <span class="section-kicker">EXPLORE THE MARKET</span>
+          <h2>Popular Categories</h2>
         </div>
-
         <a href="categories.html">View all categories →</a>
       </div>
-
-      <div id="category-grid" class="category-grid">
-        <a class="category" href="products.html?category=Electronics">
-          <span>📱</span>Electronics
-        </a>
-
-        <a class="category" href="products.html?category=Machinery">
-          <span>⚙️</span>Machinery
-        </a>
-
-        <a class="category" href="products.html?category=Clothing%20%26%20Apparel">
-          <span>👕</span>Clothing &amp; Apparel
-        </a>
-
-        <a class="category" href="products.html?category=Home%20%26%20Garden">
-          <span>🏡</span>Home &amp; Garden
-        </a>
-
-        <a class="category" href="products.html?category=Agriculture">
-          <span>🌾</span>Agriculture
-        </a>
-
-        <a class="category" href="products.html?category=Automotive">
-          <span>🚗</span>Automotive
-        </a>
-
-        <a class="category" href="products.html?category=Packaging">
-          <span>📦</span>Packaging
-        </a>
-
-        <a class="category" href="products.html?category=Other">
-          <span>🌐</span>Other Products
-        </a>
-      </div>
+      <div id="category-grid" class="category-grid"></div>
     </section>
 
-    <!-- LATEST PRODUCTS FROM FIRESTORE -->
-    <section>
-      <div class="section-head">
+    <section class="home-section">
+      <div class="section-heading">
         <div>
+          <span class="section-kicker">DISCOVER SOMETHING NEW</span>
           <h2>Latest Products</h2>
-          <p class="muted">
-            Products published by AVENZO sellers.
-          </p>
+          <p>Explore products listed on AVENZO.</p>
         </div>
-
         <a href="products.html">View all products →</a>
       </div>
-
-      <div id="product-grid" class="grid">
-        <div class="empty">Loading marketplace products…</div>
-      </div>
+      <div id="product-grid" class="product-grid"></div>
     </section>
 
-    <!-- SELLER PROMOTION -->
-    <section class="panel" style="margin-top:32px">
-      <div style="text-align:center;padding:15px">
-        <div style="font-size:42px">🌍</div>
-
-        <h2>Take Your Business Global</h2>
-
-        <p class="muted">
-          Create your account, showcase your products and connect
-          with potential buyers through AVENZO.
-        </p>
-
-        <p>
-          <a class="btn" href="signup.html">Create Free Account</a>
-          <a class="btn secondary" href="sell.html">List a Product</a>
-        </p>
+    <section class="avenzo-bottom-banner">
+      <div>
+        <span>GROW YOUR BUSINESS</span>
+        <h2>Bring Your Products to the World.</h2>
+        <p>Discover new opportunities with AVENZO Global Marketplace.</p>
       </div>
+      <a href="sell.html">List a Product →</a>
     </section>
-
-    <!-- BUYER PROMOTION -->
-    <section class="panel">
-      <div style="text-align:center;padding:10px">
-        <h2>Looking for a Product?</h2>
-
-        <p class="muted">
-          Browse the catalogue and contact sellers to discuss
-          product details, minimum quantities and pricing.
-        </p>
-
-        <a class="btn" href="products.html">Explore Marketplace</a>
-      </div>
-    </section>
-
   </main>
 
-  <!-- Footer is loaded by app.js -->
-  <div id="site-footer"></div>
+  <footer class="avenzo-footer">
+    <div>
+      <a class="footer-brand" href="index.html">AVENZO</a>
+      <p>Global Business Marketplace</p>
+      <p>Founded by Mian Abdullah Gulzar</p>
+    </div>
+    <div class="footer-links">
+      <a href="products.html">Products</a>
+      <a href="sell.html">Sell Products</a>
+      <a href="messages.html">Messages</a>
+      <a href="signup.html">Join AVENZO</a>
+    </div>
+    <p class="footer-copy">© <span id="current-year">2026</span> AVENZO. All rights reserved.</p>
+  </footer>
 
+  <script>
+    document.getElementById("current-year").textContent = new Date().getFullYear();
+  </script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
